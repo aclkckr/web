@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ClickCar — Quality Used Cars in Mirfield, West Yorkshire</title>
+  <meta name="description" content="ClickCar is an independent used car dealership at Unit 16, Bankfield Business Park, Mirfield, WF14 9DQ. Appointment-only showroom, 10:00am – 6:00pm Mon–Sun." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0D9488',
+              tealLight: '#00A896',
+              orange: '#F97316',
+              magenta: '#EC4899',
+              charcoal: '#111827',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111827;
+      scroll-behavior: smooth;
+    }
+
+    /* Smooth SPA section transitions */
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active nav indicator */
+    .nav-link.active {
+      color: #0D9488;
+      background-color: #F0FDFA;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 4px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0D9488, #F97316, #EC4899);
+    }
+
+    /* UK yellow registration plate styling */
+    .uk-plate {
+      background-color: #FACC15;
+      color: #111827;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px solid #111827;
+    }
+    .uk-plate::placeholder {
+      color: #422006;
+      opacity: 0.55;
+      letter-spacing: 0.06em;
+    }
+
+    /* Custom accordion icon rotation */
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[110] hidden max-w-sm rounded-xl border border-gray-200 bg-gray-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <div class="flex items-center gap-2.5">
+      <span id="toastDot" class="h-2.5 w-2.5 rounded-full bg-teal-400"></span>
+      <span id="toastMsg">Notification</span>
+    </div>
+  </div>
+
+  <!-- Sticky Pure-White Header -->
+  <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Larger Logo ONLY (no text underneath) -->
+      <button type="button" onclick="navigateTo('stock')" class="flex items-center gap-3 text-left focus:outline-none" aria-label="ClickCar Current Stock">
+        <svg class="h-14 w-14 shrink-0 sm:h-16 sm:w-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ClickCar Logo">
+          <path d="M50 8C73.196 8 92 26.804 92 50C92 61.5 87.3 71.9 79.8 79.5" stroke="#0D9488" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M74 84.5C67.1 89.2 58.9 92 50 92C26.804 92 8 73.196 8 50C8 42.1 10.2 34.7 14 28.4" stroke="#F97316" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M19.5 21C27.2 12.9 38 8 50 8" stroke="#EC4899" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M31 44L35.5 33.5C36.6 31 39 29.5 41.7 29.5H58.3C61 29.5 63.4 31 64.5 33.5L69 44" stroke="#0D9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="25" y="42" width="50" height="15" rx="6" fill="#00A896"/>
+          <circle cx="34.5" cy="49.5" r="3" fill="#FFFFFF"/>
+          <circle cx="65.5" cy="49.5" r="3" fill="#FFFFFF"/>
+          <path d="M46 57V72" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M46 58L61 75.5L53 76.5L50 84.5L46 58Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="text-3xl font-black tracking-tight text-gray-900 sm:text-4xl">
+          Click<span class="text-brand-teal">Car</span>
+        </span>
+      </button>
+
+      <!-- Larger Desktop Navigation -->
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <button type="button" onclick="navigateTo('stock')" data-nav="stock" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Current Stock</button>
+        <button type="button" onclick="navigateTo('sell')" data-nav="sell" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Sell Your Car</button>
+        <button type="button" onclick="navigateTo('warranties')" data-nav="warranties" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Warranties &amp; Prep</button>
+        <button type="button" onclick="navigateTo('gallery')" data-nav="gallery" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Gallery</button>
+        <button type="button" onclick="navigateTo('reviews')" data-nav="reviews" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Reviews</button>
+        <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link relative rounded-xl px-4 py-3 text-base font-bold text-gray-800 transition hover:bg-gray-50 hover:text-brand-teal">Contact Us</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center rounded-xl border-2 border-gray-200 p-3 text-gray-800 hover:bg-gray-50 lg:hidden" aria-label="Toggle Menu">
+        <svg id="menuIconOpen" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menuIconClose" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-gray-200 bg-white px-4 py-3 lg:hidden">
+      <div class="grid grid-cols-1 gap-1.5">
+        <button type="button" onclick="navigateTo('stock')" data-nav="stock" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Current Stock</button>
+        <button type="button" onclick="navigateTo('sell')" data-nav="sell" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Sell Your Car</button>
+        <button type="button" onclick="navigateTo('warranties')" data-nav="warranties" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Warranties &amp; Prep</button>
+        <button type="button" onclick="navigateTo('gallery')" data-nav="gallery" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Gallery</button>
+        <button type="button" onclick="navigateTo('reviews')" data-nav="reviews" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Reviews</button>
+        <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="mobile-nav-link rounded-xl px-4 py-3.5 text-left text-base font-bold text-gray-800 hover:bg-teal-50 hover:text-brand-teal">Contact Us</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================== -->
+    <!-- 1. CURRENT STOCK (DEFAULT LANDING VIEW / HOME)        -->
+    <!-- ===================================================== -->
+    <section id="page-stock" class="page-section active">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-brand-teal">ClickCar Stock Portfolio</p>
+            <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Current Stock</h1>
+            <p class="mt-1 text-sm text-gray-600">All vehicles prepared in-house at Mirfield. Viewings are strictly appointment-only (10:00am – 6:00pm, Mon–Sun).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="tel:01924209986" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-xs font-bold text-gray-900 hover:bg-gray-50">
+              Call 01924 209986
+            </a>
+            <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-teal px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-700">
+              WhatsApp 07466 934326
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Dynamic Filter Bar -->
+        <div class="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="filterMake" class="mb-1 block text-xs font-bold uppercase tracking-wider text-gray-600">Make</label>
+            <select id="filterMake" onchange="handleMakeChange()" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-900 focus:border-brand-teal focus:outline-none">
+              <option value="All">All Makes</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterModel" class="mb-1 block text-xs font-bold uppercase tracking-wider text-gray-600">Model</label>
+            <select id="filterModel" onchange="renderStock()" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-900 focus:border-brand-teal focus:outline-none">
+              <option value="All">All Models</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterPrice" class="mb-1 block text-xs font-bold uppercase tracking-wider text-gray-600">Max Budget</label>
+            <select id="filterPrice" onchange="renderStock()" class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-900 focus:border-brand-teal focus:outline-none">
+              <option value="999999">Any Price</option>
+              <option value="2500">Up to &pound;2,500</option>
+              <option value="5000">Up to &pound;5,000</option>
+              <option value="7500">Up to &pound;7,500</option>
+              <option value="10000">Up to &pound;10,000</option>
+              <option value="12500">Up to &pound;12,500</option>
+              <option value="15000">Up to &pound;15,000</option>
+              <option value="25000">Up to &pound;25,000</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="button" onclick="resetStockFilters()" class="w-full rounded-xl border-2 border-gray-900 bg-white px-4 py-2.5 text-sm font-bold text-gray-900 transition hover:bg-gray-900 hover:text-white">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+          <span id="stockCount" class="font-semibold text-gray-700">Loading stocklist...</span>
+        </div>
+
+        <!-- Stock Grid -->
+        <div id="stockGrid" class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. SELL YOUR CAR PAGE                                 -->
+    <!-- ===================================================== -->
+    <section id="page-sell" class="page-section">
+      <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-orange">Fast, Fair &amp; No Obligation</p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Sell Your Car to ClickCar</h1>
+          <p class="mx-auto mt-2 max-w-xl text-sm text-gray-600">
+            Send us your registration and details below and we’ll review your vehicle promptly.
+          </p>
+        </div>
+
+        <!-- Showroom Stock Suitability & Trade Network Highlight Box -->
+        <div class="mt-6 rounded-2xl border-2 border-teal-200 bg-teal-50/70 p-5 sm:p-6">
+          <h2 class="text-base font-extrabold text-gray-900">Showroom Stock Suitability &amp; Trade Network</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-gray-700">
+            Even if your vehicle isn't something we would stock ourselves, we have access to a large trade network where we're more than happy to obtain offers on vehicles we wouldn't directly buy.
+          </p>
+        </div>
+
+        <!-- Sell Your Car Form -->
+        <form id="sellCarForm" onsubmit="handleSellSubmit(event)" class="mt-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <div class="mb-6 rounded-2xl border border-gray-200 bg-gray-50 p-5 text-center">
+            <label for="sellReg" class="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-600">Registration Number *</label>
+            <div class="mx-auto flex max-w-xs overflow-hidden rounded-xl shadow-sm">
+              <div class="flex w-10 items-center justify-center bg-blue-700 text-[10px] font-bold text-white">UK</div>
+              <input type="text" id="sellReg" required maxlength="9" placeholder="AB12 CDE" oninput="this.value = this.value.toUpperCase()" class="uk-plate w-full rounded-r-xl px-4 py-3 text-center text-2xl focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="sellMakeModel" class="mb-1 block text-xs font-bold text-gray-700">Make &amp; Model *</label>
+              <input type="text" id="sellMakeModel" required placeholder="e.g. Ford Focus 1.0 EcoBoost" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+            </div>
+            <div>
+              <label for="sellYear" class="mb-1 block text-xs font-bold text-gray-700">Year *</label>
+              <input type="number" id="sellYear" required min="1990" max="2027" placeholder="e.g. 2018" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+            </div>
+            <div>
+              <label for="sellMileage" class="mb-1 block text-xs font-bold text-gray-700">Mileage *</label>
+              <input type="text" id="sellMileage" required placeholder="e.g. 62,000" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+            </div>
+            <div>
+              <label for="sellCondition" class="mb-1 block text-xs font-bold text-gray-700">Condition *</label>
+              <select id="sellCondition" required class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none">
+                <option value="Excellent">Excellent</option>
+                <option value="Good" selected>Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Needs Work">Needs Work</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="sellNotes" class="mb-1 block text-xs font-bold text-gray-700">Service History / Notes</label>
+              <textarea id="sellNotes" rows="3" placeholder="Service history, MOT date, keys, any faults or damage..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label for="sellName" class="mb-1 block text-xs font-bold text-gray-700">Your Name *</label>
+              <input type="text" id="sellName" required placeholder="Full name" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+            </div>
+            <div>
+              <label for="sellContact" class="mb-1 block text-xs font-bold text-gray-700">Phone / Email *</label>
+              <input type="text" id="sellContact" required placeholder="07... or email address" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" class="mt-6 w-full rounded-xl bg-brand-teal px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-700">
+            Prepare WhatsApp Valuation Enquiry
+          </button>
+        </form>
+
+        <!-- Confirmation Card -->
+        <div id="sellConfirmation" class="mt-6 hidden rounded-3xl border-2 border-teal-200 bg-teal-50/60 p-6">
+          <h3 class="text-lg font-extrabold text-gray-900">Your Enquiry is Ready</h3>
+          <p class="mt-0.5 text-xs text-gray-600">Tap below to open WhatsApp (07466 934326) with your details pre-filled, or copy them.</p>
+          <pre id="sellSummaryText" class="mt-4 whitespace-pre-wrap rounded-xl border border-gray-200 bg-white p-4 font-sans text-xs leading-relaxed text-gray-800"></pre>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a id="sellWhatsappBtn" href="#" target="_blank" rel="noopener" class="rounded-xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white hover:bg-emerald-700">Send on WhatsApp (07466 934326)</a>
+            <button type="button" onclick="copyTextById('sellSummaryText', 'Enquiry details copied!')" class="rounded-xl border border-gray-300 bg-white px-5 py-3 text-xs font-bold text-gray-900 hover:bg-gray-50">Copy Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. WARRANTIES & PREP PAGE                             -->
+    <!-- ===================================================== -->
+    <section id="page-warranties" class="page-section">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-teal">Standard Preparation &amp; Cover</p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900">Warranties &amp; Preparation</h1>
+          <p class="mt-2 text-sm text-gray-600">Every ClickCar vehicle goes through a structured preparation process before handover, backed by clear warranty options.</p>
+        </div>
+
+        <!-- 4-Step Prep Process -->
+        <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-xs font-extrabold text-brand-teal">01</span>
+            <h3 class="mt-3 text-base font-bold text-gray-900">HPI &amp; History Check</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gray-600">Verified mileage, finance, and write-off clearance before entering stock.</p>
+          </div>
+          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-brand-orange">02</span>
+            <h3 class="mt-3 text-base font-bold text-gray-900">Mechanical &amp; OBD Scan</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gray-600">Diagnostic fault-code check and visual inspection of key mechanical components.</p>
+          </div>
+          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pink-50 text-brand-magenta">03</span>
+            <h3 class="mt-3 text-base font-bold text-gray-900">Road Test &amp; Safety</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gray-600">Real-world road test plus tyres, brakes, lights, and MOT checks before collection.</p>
+          </div>
+          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-xs font-extrabold text-gray-900">04</span>
+            <h3 class="mt-3 text-base font-bold text-gray-900">Valet &amp; Handover</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-gray-600">Full showroom valet and clear paperwork walkthrough at collection.</p>
+          </div>
+        </div>
+
+        <!-- Warranty Options -->
+        <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <span class="rounded-full bg-gray-100 px-3 py-1 text-[11px] font-bold text-gray-700">Included Standard</span>
+            <h2 class="mt-4 text-2xl font-extrabold text-gray-900">Standard Included Cover</h2>
+            <p class="mt-2 text-sm text-gray-600">
+              Every retail vehicle comes with a minimum <strong>30-day dealer warranty</strong> plus a complimentary <strong>6-month Handler Protect</strong> standard warranty tier (subject to age and mileage limits).
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-teal">&#10003;</span>Minimum 30-day dealer warranty for faults present at sale</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-teal">&#10003;</span>Standard 6-month Handler Protect policy included free</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-orange">&bull;</span>Subject to standard age &amp; mileage contribution limits</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-orange">&bull;</span>Consumer Rights Act 2015 statutory rights unaffected</li>
+            </ul>
+          </div>
+
+          <div class="relative rounded-3xl border-2 border-brand-teal bg-white p-6 shadow-lg sm:p-8">
+            <span class="absolute -top-3 left-6 rounded-full bg-brand-teal px-3 py-1 text-[11px] font-bold text-white shadow-sm">Recommended Upgrade</span>
+            <h2 class="mt-4 text-2xl font-extrabold text-gray-900">Paid Full-Cover Upgrades</h2>
+            <p class="mt-2 text-sm text-gray-600">
+              Upgrade to <strong>100% cover on covered components</strong> across extended <strong>12, 24, or 36-month</strong> terms for long-term peace of mind.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-teal">&#10003;</span>100% cover on eligible mechanical &amp; electrical components</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-teal">&#10003;</span>Choice of 12, 24, or 36-month extended terms</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-teal">&#10003;</span>Standard age &amp; mileage contribution limits removed</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-brand-orange">&bull;</span>Ask us prior to handover for a vehicle-specific quote</li>
+            </ul>
+            <button type="button" onclick="navigateTo('contact')" class="mt-6 w-full rounded-xl bg-brand-teal py-3 text-sm font-bold text-white hover:bg-teal-700">
+              Ask About Warranty Upgrades
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4. GALLERY PAGE                                       -->
+    <!-- ===================================================== -->
+    <section id="page-gallery" class="page-section">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-magenta">Unit 16, Bankfield Business Park</p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900">Showroom &amp; Facility Gallery</h1>
+          <p class="mt-1.5 text-sm text-gray-600">Click any image to view larger. Replace these placeholders with your own Unit 16 photos whenever you’re ready.</p>
+        </div>
+
+        <div id="galleryGrid" class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 5. REVIEWS PAGE                                       -->
+    <!-- ===================================================== -->
+    <section id="page-reviews" class="page-section">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-brand-teal">&#10003; Verified ClickCar Feedback</span>
+            <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-gray-900">Customer Reviews</h1>
+            <div class="mt-2 flex items-center gap-3">
+              <span class="text-3xl font-extrabold text-gray-900" id="avgRatingText">5.0</span>
+              <div>
+                <div class="text-base tracking-wide text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="text-xs text-gray-600">Based on <span id="reviewCountText">6</span> testimonials</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="openReviewModal()" class="rounded-xl bg-brand-teal px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-700">
+            Leave a Review
+          </button>
+        </div>
+
+        <div id="reviewsGrid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 6. CONTACT US PAGE                                    -->
+    <!-- ===================================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-teal">Get in Touch</p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900">Contact ClickCar</h1>
+          <p class="mt-1.5 text-sm text-gray-600">All viewings—including Monday to Friday—are strictly by appointment so we can give you our full attention.</p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-5">
+            <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-teal">Address</p>
+              <p class="mt-1 text-sm font-bold text-gray-900">ClickCar</p>
+              <p class="text-sm text-gray-600">Unit 16, Bankfield Business Park<br />Mirfield<br />WF14 9DQ</p>
+              <a href="https://maps.google.com/?q=Unit+16+Bankfield+Business+Park+Mirfield+WF14+9DQ" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gray-900 px-4 py-2 text-xs font-bold text-white hover:bg-gray-800">
+                Get Directions (WF14 9DQ) &rarr;
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Landline</p>
+                <a href="tel:01924209986" class="mt-1 block text-lg font-extrabold text-gray-900 hover:text-brand-teal">01924 209986</a>
+              </div>
+              <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">WhatsApp</p>
+                <a id="contactCardWhatsapp" href="#" target="_blank" rel="noopener" class="mt-1 block text-lg font-extrabold text-emerald-700 hover:underline">07466 934326</a>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-brand-orange">Email</p>
+              <div class="mt-1 flex items-center justify-between gap-2">
+                <a href="mailto:info@click-car.co.uk" class="text-sm font-bold text-gray-900 hover:text-brand-teal">info@click-car.co.uk</a>
+                <button type="button" onclick="copyRawText('info@click-car.co.uk', 'Email copied!')" class="rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold text-gray-700 hover:bg-gray-200">Copy</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-orange-200 bg-orange-50/70 p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-orange-800">Opening Hours</p>
+              <p class="mt-1.5 text-sm font-extrabold text-gray-900">10:00am – 6:00pm, Monday to Sunday</p>
+              <p class="mt-1 text-xs font-bold text-orange-800">Appointment Based Only — ALL showroom hours, including Monday to Friday, are strictly by prior appointment.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+              <h2 class="text-xl font-extrabold text-gray-900">Quick Enquiry / Book an Appointment</h2>
+              <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="cName" class="mb-1 block text-xs font-bold text-gray-700">Name *</label>
+                  <input type="text" id="cName" required placeholder="Your name" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cPhone" class="mb-1 block text-xs font-bold text-gray-700">Phone *</label>
+                  <input type="tel" id="cPhone" required placeholder="07..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cVehicle" class="mb-1 block text-xs font-bold text-gray-700">Vehicle / Subject</label>
+                  <input type="text" id="cVehicle" placeholder="e.g. Appointment for Ford Focus" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="cMessage" class="mb-1 block text-xs font-bold text-gray-700">Message *</label>
+                  <textarea id="cMessage" required rows="4" placeholder="Preferred day/time (10am–6pm Mon–Sun) and any questions..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="mt-5 w-full rounded-xl bg-brand-teal px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-teal-700">
+                Prepare WhatsApp Enquiry
+              </button>
+            </form>
+
+            <div id="contactConfirmation" class="mt-5 hidden rounded-2xl border border-teal-200 bg-teal-50 p-5">
+              <p class="text-sm font-extrabold text-gray-900">Enquiry Ready!</p>
+              <pre id="contactSummaryText" class="mt-2 whitespace-pre-wrap rounded-xl border border-gray-200 bg-white p-3 font-sans text-xs text-gray-800"></pre>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a id="contactWhatsappBtn" href="#" target="_blank" rel="noopener" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700">Send on WhatsApp</a>
+                <button type="button" onclick="copyTextById('contactSummaryText', 'Enquiry copied!')" class="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-xs font-bold text-gray-900 hover:bg-gray-50">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Small Clean Legal Footer (triple-click copyright text to open hidden portal) -->
+  <footer class="mt-16 border-t border-gray-200 bg-gray-50">
+    <div id="footerLegalTrigger" class="mx-auto max-w-7xl px-4 py-8 text-center text-xs text-gray-500 sm:px-6 lg:px-8 select-none">
+      &copy; 2026 ClickCar Limited. All rights reserved. Unit 16, Bankfield Business Park, Mirfield, West Yorkshire, WF14 9DQ.
+    </div>
+  </footer>
+
+  <!-- Vehicle Details Modal -->
+  <div id="vehicleModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onclick="closeVehicleModal()">
+    <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl" onclick="event.stopPropagation()">
+      <div class="relative flex items-center justify-center bg-gray-900">
+        <img id="vmImage" src="" alt="Vehicle photo" onclick="openVehicleFullscreen(vmImageIndex)" title="Click to view full-screen" class="max-h-[55vh] w-full cursor-zoom-in object-contain" />
+        <button type="button" onclick="closeVehicleModal()" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-lg font-bold text-gray-900 shadow-md hover:bg-white" aria-label="Close">&times;</button>
+        <button type="button" onclick="openVehicleFullscreen(vmImageIndex)" class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/70 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm hover:bg-black/90" aria-label="View full screen">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          Full Screen
+        </button>
+        <span id="vmReg" class="uk-plate absolute bottom-3 left-3 rounded-md px-2.5 py-0.5 text-xs shadow"></span>
+        <span id="vmImgCounter" class="hidden absolute bottom-3 right-3 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white">1 / 1</span>
+        <button type="button" id="vmPrevBtn" onclick="stepVehicleModalImage(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl font-bold text-gray-900 shadow-md hover:bg-white" aria-label="Previous photo">&lsaquo;</button>
+        <button type="button" id="vmNextBtn" onclick="stepVehicleModalImage(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl font-bold text-gray-900 shadow-md hover:bg-white" aria-label="Next photo">&rsaquo;</button>
+      </div>
+      <div id="vmThumbnails" class="hidden gap-2 overflow-x-auto border-b border-gray-200 bg-gray-100 px-4 py-2.5"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p id="vmBadge" class="text-xs font-bold uppercase tracking-wider text-brand-teal"></p>
+            <h2 id="vmTitle" class="mt-1 text-2xl font-extrabold text-gray-900"></h2>
+            <p id="vmTagline" class="mt-1 text-sm font-medium text-brand-orange hidden"></p>
+          </div>
+          <p id="vmPrice" class="text-3xl font-extrabold text-brand-teal"></p>
+        </div>
+        <div id="vmSpecs" class="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-gray-50 p-4 text-xs sm:grid-cols-4"></div>
+        <div id="vmDescriptionWrap" class="mt-5 hidden rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
+          <p class="mb-1 text-xs font-bold uppercase tracking-wider text-gray-500">Description</p>
+          <p id="vmDescription" class="whitespace-pre-line text-sm leading-relaxed text-gray-700"></p>
+        </div>
+        <ul id="vmFeatures" class="mt-5 grid grid-cols-1 gap-2 text-xs text-gray-700 sm:grid-cols-2"></ul>
+        <div class="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-5">
+          <a id="vmWhatsapp" href="#" target="_blank" rel="noopener" class="inline-flex flex-1 items-center justify-center rounded-xl bg-emerald-600 px-4 py-3 text-xs font-bold text-white hover:bg-emerald-700">Enquire on WhatsApp</a>
+          <a href="tel:01924209986" class="inline-flex flex-1 items-center justify-center rounded-xl border border-gray-900 px-4 py-3 text-xs font-bold text-gray-900 hover:bg-gray-900 hover:text-white">Call 01924 209986</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/92 p-4" onclick="closeLightbox()">
+    <div class="relative flex max-h-[95vh] w-full max-w-6xl flex-col items-center justify-center" onclick="event.stopPropagation()">
+      <div class="mb-2 flex w-full items-center justify-between text-white">
+        <span id="lbCounter" class="text-xs font-bold text-gray-300"></span>
+        <button type="button" onclick="closeLightbox()" class="rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-bold text-white hover:bg-white/25">Close &times;</button>
+      </div>
+      <div class="relative flex w-full items-center justify-center">
+        <button type="button" id="lbPrevBtn" onclick="stepLightbox(-1)" class="hidden absolute left-2 top-1/2 z-10 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-2xl font-bold text-gray-900 shadow-lg hover:bg-white" aria-label="Previous photo">&lsaquo;</button>
+        <img id="lbImg" src="" alt="Gallery preview" class="max-h-[82vh] w-auto max-w-full rounded-xl object-contain shadow-2xl" />
+        <button type="button" id="lbNextBtn" onclick="stepLightbox(1)" class="hidden absolute right-2 top-1/2 z-10 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-2xl font-bold text-gray-900 shadow-lg hover:bg-white" aria-label="Next photo">&rsaquo;</button>
+      </div>
+      <p id="lbCaption" class="mt-3 text-center text-sm font-semibold text-white"></p>
+    </div>
+  </div>
+
+  <!-- Leave a Review Modal -->
+  <div id="reviewModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onclick="closeReviewModal()">
+    <form onsubmit="handleAddReview(event)" class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-gray-900">Leave a Review</h3>
+        <button type="button" onclick="closeReviewModal()" class="text-xl text-gray-400 hover:text-gray-700">&times;</button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <input type="text" id="revName" required placeholder="Your Name *" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+        <input type="text" id="revCar" required placeholder="Vehicle Purchased *" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+        <select id="revRating" class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none">
+          <option value="5">5 Stars — Excellent</option>
+          <option value="4">4 Stars — Very Good</option>
+          <option value="3">3 Stars — Good</option>
+        </select>
+        <textarea id="revText" required rows="3" placeholder="Tell others about your experience with ClickCar..." class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none"></textarea>
+      </div>
+      <button type="submit" class="mt-5 w-full rounded-xl bg-brand-teal py-3 text-sm font-bold text-white hover:bg-teal-700">Post Review</button>
+    </form>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- HIDDEN BACKDOOR PORTAL (NOT VISIBLE TO PUBLIC)        -->
+  <!-- Open via: #admin URL hash, Ctrl+Shift+A, or           -->
+  <!-- triple-clicking the footer copyright line.            -->
+  <!-- ===================================================== -->
+  <div id="adminLoginModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" onclick="closeAdminLogin()">
+    <form onsubmit="handleAdminLogin(event)" class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-brand-teal">ClickCar Backdoor</p>
+          <h3 class="text-lg font-extrabold text-gray-900">Stock Admin Login</h3>
+        </div>
+        <button type="button" onclick="closeAdminLogin()" class="text-xl text-gray-400 hover:text-gray-700">&times;</button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label for="adminUser" class="mb-1 block text-xs font-bold text-gray-700">Username</label>
+          <input type="text" id="adminUser" required autocomplete="off" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+        </div>
+        <div>
+          <label for="adminPass" class="mb-1 block text-xs font-bold text-gray-700">Password</label>
+          <input type="password" id="adminPass" required autocomplete="off" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm focus:border-brand-teal focus:outline-none" />
+        </div>
+        <p id="adminLoginError" class="hidden text-xs font-bold text-red-600">Invalid username or password.</p>
+      </div>
+      <button type="submit" class="mt-5 w-full rounded-xl bg-gray-900 py-3 text-sm font-bold text-white hover:bg-gray-800">Sign In</button>
+    </form>
+  </div>
+
+  <div id="adminPortalModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <!-- Portal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-900 px-6 py-4 text-white">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-teal-400">Admin Portal</p>
+          <h2 class="text-lg font-extrabold">Stocklist Manager (Live Netlify Sync)</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="startAddVehicle()" class="rounded-lg bg-brand-teal px-3 py-2 text-xs font-bold text-white hover:bg-teal-600">+ Add Vehicle</button>
+          <button type="button" onclick="exportStockJs()" class="rounded-lg bg-gray-700 px-3 py-2 text-xs font-bold text-white hover:bg-gray-600">Export Stock JS</button>
+          <button type="button" onclick="resetDefaultStock()" class="rounded-lg border border-gray-600 px-3 py-2 text-xs font-bold text-gray-200 hover:bg-gray-800">Reset Defaults</button>
+          <button type="button" onclick="closeAdminPortal()" class="ml-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700">Close</button>
+        </div>
+      </div>
+
+      <!-- Portal Body -->
+      <div class="grid flex-1 grid-cols-1 gap-6 overflow-y-auto p-6 lg:grid-cols-12">
+        <!-- Left: Vehicle List -->
+        <div class="space-y-2.5 lg:col-span-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Current Vehicles (<span id="adminStockCount">0</span>)</p>
+          <div id="adminVehicleList" class="space-y-2"></div>
+        </div>
+
+        <!-- Right: Add / Edit Form -->
+        <div class="lg:col-span-7">
+          <form id="adminVehicleForm" onsubmit="saveAdminVehicle(event)" class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <div class="mb-4 flex items-center justify-between">
+              <h3 id="adminFormTitle" class="text-base font-extrabold text-gray-900">Add New Vehicle</h3>
+              <button type="button" onclick="startAddVehicle()" class="text-xs font-bold text-brand-teal hover:underline">Clear / New</button>
+            </div>
+            <input type="hidden" id="editCarId" />
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="evMake" class="mb-1 block text-xs font-bold text-gray-700">Make *</label>
+                <input type="text" id="evMake" required placeholder="e.g. Ford" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evModel" class="mb-1 block text-xs font-bold text-gray-700">Model *</label>
+                <input type="text" id="evModel" required placeholder="e.g. Focus" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evTrim" class="mb-1 block text-xs font-bold text-gray-700">Trim *</label>
+                <input type="text" id="evTrim" required placeholder="e.g. 1.5 TDCi Zetec" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evReg" class="mb-1 block text-xs font-bold text-gray-700">Reg Plate *</label>
+                <input type="text" id="evReg" required placeholder="e.g. SH18 YTT" oninput="this.value=this.value.toUpperCase()" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm uppercase" />
+              </div>
+              <div>
+                <label for="evYear" class="mb-1 block text-xs font-bold text-gray-700">Year *</label>
+                <input type="number" id="evYear" required min="1980" max="2028" placeholder="2018" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evPrice" class="mb-1 block text-xs font-bold text-gray-700">Price (&pound;) *</label>
+                <input type="number" id="evPrice" required min="0" step="1" placeholder="7495" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evMileage" class="mb-1 block text-xs font-bold text-gray-700">Mileage *</label>
+                <input type="number" id="evMileage" required min="0" step="1" placeholder="64200" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evColour" class="mb-1 block text-xs font-bold text-gray-700">Colour *</label>
+                <input type="text" id="evColour" required placeholder="e.g. Deep Impact Blue" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="evFuel" class="mb-1 block text-xs font-bold text-gray-700">Fuel *</label>
+                <select id="evFuel" required class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Electric">Electric</option>
+                </select>
+              </div>
+              <div>
+                <label for="evTransmission" class="mb-1 block text-xs font-bold text-gray-700">Transmission *</label>
+                <select id="evTransmission" required class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
+                  <option value="Manual">Manual</option>
+                  <option value="Automatic">Automatic</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="evTagline" class="mb-1 block text-xs font-bold text-gray-700">Short Tagline</label>
+                <input type="text" id="evTagline" placeholder="e.g. Low mileage, full history, £20 road tax" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="evDescription" class="mb-1 block text-xs font-bold text-gray-700">Vehicle Description</label>
+                <textarea id="evDescription" rows="3" placeholder="Full vehicle write-up shown on the details popup..." class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"></textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="mb-1.5 block text-xs font-bold text-gray-700">Vehicle Photos <span class="font-normal text-gray-500">(first photo is the main cover image)</span></label>
+                <div class="space-y-2.5 rounded-xl border border-gray-200 bg-white p-3">
+                  <!-- Upload from device -->
+                  <label for="evImageUpload" class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-4 text-center transition hover:border-brand-teal hover:bg-teal-50/40">
+                    <svg class="h-6 w-6 text-brand-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span class="mt-1 text-xs font-bold text-gray-800">Upload photos from phone or computer</span>
+                    <span class="text-[11px] text-gray-500">Supports ~90+ photos per car (batched compression &amp; cloud/local media upload)</span>
+                    <input type="file" id="evImageUpload" accept="image/*" multiple class="hidden" onchange="handleAdminImageUpload(event)" />
+                  </label>
+                  <!-- Progress bar for large batches -->
+                  <div id="adminUploadProgressWrap" class="hidden space-y-1">
+                    <div class="flex justify-between text-[11px] font-semibold text-gray-700">
+                      <span id="adminUploadProgressLabel">Uploading photos...</span>
+                      <span id="adminUploadProgressPct">0%</span>
+                    </div>
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+                      <div id="adminUploadProgressBar" class="h-full w-0 bg-brand-teal transition-all duration-150"></div>
+                    </div>
+                  </div>
+                  <!-- Or add by URL -->
+                  <div class="flex gap-2">
+                    <input type="url" id="evImageUrlInput" placeholder="Or paste an image URL (https://...) and click Add" class="flex-1 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs focus:border-brand-teal focus:outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();addAdminImageUrl();}" />
+                    <button type="button" onclick="addAdminImageUrl()" class="shrink-0 rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-gray-800">Add URL</button>
+                  </div>
+                  <!-- Media settings bar (optional Cloudinary direct upload for huge galleries) -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-gray-50 px-3 py-2 text-[11px] text-gray-600">
+                    <span id="mediaStorageModeLabel">Storage: Netlify Blobs (auto-compressed)</span>
+                    <button type="button" onclick="toggleMediaSettings()" class="font-bold text-brand-teal hover:underline">Cloud Upload Settings</button>
+                  </div>
+                  <div id="mediaSettingsBox" class="hidden space-y-2 rounded-lg border border-teal-200 bg-teal-50/50 p-3 text-[11px]">
+                    <p class="font-bold text-gray-900">Optional Direct Cloud Upload (Recommended for 90+ photos/car)</p>
+                    <p class="text-gray-600">Storing 90 base64 images per car inside Netlify Blobs can hit request size limits. Add an unsigned Cloudinary cloud name &amp; preset below to upload photos straight to CDN and store lightweight URLs.</p>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <input type="text" id="cldCloudName" placeholder="Cloudinary Cloud Name" class="rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs" />
+                      <input type="text" id="cldUploadPreset" placeholder="Unsigned Upload Preset" class="rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs" />
+                    </div>
+                    <div class="flex justify-end gap-2">
+                      <button type="button" onclick="saveMediaSettings()" class="rounded bg-brand-teal px-3 py-1 text-xs font-bold text-white hover:bg-teal-700">Save Settings</button>
+                    </div>
+                  </div>
+                  <!-- Thumbnail preview grid -->
+                  <div id="adminImagePreviewGrid" class="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-5"></div>
+                  <p id="adminImageHint" class="text-[11px] text-gray-500">No photos added yet. A placeholder image will be used if left empty.</p>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="evFeatures" class="mb-1 block text-xs font-bold text-gray-700">Features (comma-separated)</label>
+                <input type="text" id="evFeatures" placeholder="Sat Nav, Bluetooth, Rear Sensors, HPI Clear" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="mt-4 w-full rounded-xl bg-brand-teal py-3 text-sm font-bold text-white hover:bg-teal-700">
+              Save &amp; Publish Live
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUM = '447466934326';
+    const LANDLINE_DISPLAY = '01924 209986';
+    const STOCK_API = '/.netlify/functions/stock';
+    const ADMIN_USER = 'adam.clickcar';
+    const ADMIN_PASS = 'Boobface0301';
+
+    let isAdminAuthed = false;
+    let sessionUser = '';
+    let sessionPass = '';
+
+    // Current Auto Trader stock (26 vehicles; Sale in progress excluded)
+    const DEFAULT_STOCK = [
+      {
+        "id": "dg65xka",
+        "make": "BMW",
+        "model": "1 Series",
+        "trim": "2.0 118d Sport Euro 6 (s/s) 3dr",
+        "tagline": "Grey Hatchback",
+        "description": "2015 BMW 1 Series 2.0 118d Sport Euro 6 (s/s) 3dr in Grey. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2015,
+        "reg": "DG65 XKA",
+        "price": 5649,
+        "mileage": 90000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Grey",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=BMW+1+Series",
+        "features": ["Hatchback", "3 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "fn62hkm",
+        "make": "Ford",
+        "model": "C-Max",
+        "trim": "1.6 TDCi Titanium Euro 5 5dr",
+        "tagline": "Black MPV",
+        "description": "2012 Ford C-Max 1.6 TDCi Titanium Euro 5 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2012,
+        "reg": "FN62 HKM",
+        "price": 3499,
+        "mileage": 92000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Ford+C-Max",
+        "features": ["MPV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ea12cjz",
+        "make": "Ford",
+        "model": "Focus",
+        "trim": "1.0T EcoBoost Titanium X Euro 5 (s/s) 5dr",
+        "tagline": "Black Hatchback",
+        "description": "2012 Ford Focus 1.0T EcoBoost Titanium X Euro 5 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2012,
+        "reg": "EA12 CJZ",
+        "price": 5699,
+        "mileage": 29000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Ford+Focus",
+        "features": ["Hatchback", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "mm14fyg",
+        "make": "Ford",
+        "model": "Focus",
+        "trim": "1.6 TDCi Zetec Euro 5 (s/s) 5dr",
+        "tagline": "Black Hatchback",
+        "description": "2014 Ford Focus 1.6 TDCi Zetec Euro 5 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2014,
+        "reg": "MM14 FYG",
+        "price": 4249,
+        "mileage": 69000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Ford+Focus",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "bf13fva",
+        "make": "Ford",
+        "model": "Focus",
+        "trim": "1.6 TDCi Zetec Euro 5 (s/s) 5dr",
+        "tagline": "Silver Hatchback",
+        "description": "2013 Ford Focus 1.6 TDCi Zetec Euro 5 (s/s) 5dr in Silver. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2013,
+        "reg": "BF13 FVA",
+        "price": 4739,
+        "mileage": 50000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Silver",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Ford+Focus",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ak65ubx",
+        "make": "Kia",
+        "model": "Rio",
+        "trim": "1.25 2 Euro 6 5dr",
+        "tagline": "Red Hatchback",
+        "description": "2015 Kia Rio 1.25 2 Euro 6 5dr in Red. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2015,
+        "reg": "AK65 UBX",
+        "price": 4999,
+        "mileage": 65000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Red",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Kia+Rio",
+        "features": ["Hatchback", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "bv14urj",
+        "make": "Kia",
+        "model": "Sportage",
+        "trim": "1.7 CRDi EcoDynamics 2 2WD Euro 5 (s/s) 5dr",
+        "tagline": "White SUV",
+        "description": "2014 Kia Sportage 1.7 CRDi EcoDynamics 2 2WD Euro 5 (s/s) 5dr in White. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2014,
+        "reg": "BV14 URJ",
+        "price": 3819,
+        "mileage": 95000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "White",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Kia+Sportage",
+        "features": ["SUV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "gu62nte",
+        "make": "Kia",
+        "model": "Sportage",
+        "trim": "2.0 CRDi KX-2 AWD Euro 5 5dr",
+        "tagline": "White SUV",
+        "description": "2012 Kia Sportage 2.0 CRDi KX-2 AWD Euro 5 5dr in White. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2012,
+        "reg": "GU62 NTE",
+        "price": 3429,
+        "mileage": 100000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "White",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Kia+Sportage",
+        "features": ["SUV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "fe16eoz",
+        "make": "Mazda",
+        "model": "3",
+        "trim": "2.2 SKYACTIV-D SE Nav Euro 6 (s/s) 5dr",
+        "tagline": "Blue Hatchback",
+        "description": "2016 Mazda 3 2.2 SKYACTIV-D SE Nav Euro 6 (s/s) 5dr in Blue. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "FE16 EOZ",
+        "price": 4999,
+        "mileage": 80000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Blue",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Mazda+3",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "oy15lup",
+        "make": "Mazda",
+        "model": "3",
+        "trim": "2.2 SKYACTIV-D SE-L Euro 6 (s/s) 5dr",
+        "tagline": "Red Hatchback",
+        "description": "2015 Mazda 3 2.2 SKYACTIV-D SE-L Euro 6 (s/s) 5dr in Red. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2015,
+        "reg": "OY15 LUP",
+        "price": 5349,
+        "mileage": 80000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Red",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Mazda+3",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "vu16pxy",
+        "make": "Nissan",
+        "model": "Pulsar",
+        "trim": "1.2 DIG-T N-Connecta Euro 6 (s/s) 5dr",
+        "tagline": "White Hatchback",
+        "description": "2016 Nissan Pulsar 1.2 DIG-T N-Connecta Euro 6 (s/s) 5dr in White. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "VU16 PXY",
+        "price": 5899,
+        "mileage": 47000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "White",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Pulsar",
+        "features": ["Hatchback", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "vk66whr",
+        "make": "Nissan",
+        "model": "Pulsar",
+        "trim": "1.6 DIG-T n-tec Euro 6 (s/s) 5dr",
+        "tagline": "Bronze Hatchback",
+        "description": "2016 Nissan Pulsar 1.6 DIG-T n-tec Euro 6 (s/s) 5dr in Bronze. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "VK66 WHR",
+        "price": 7499,
+        "mileage": 31800,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Bronze",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Pulsar",
+        "features": ["Hatchback", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ym16lne",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.2 DIG-T Acenta 2WD Euro 6 (s/s) 5dr",
+        "tagline": "Black SUV",
+        "description": "2016 Nissan Qashqai 1.2 DIG-T Acenta 2WD Euro 6 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "YM16 LNE",
+        "price": 6250,
+        "mileage": 50000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "pf65ukw",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.2 DIG-T N-Connecta 2WD Euro 6 (s/s) 5dr",
+        "tagline": "Red SUV",
+        "description": "2016 Nissan Qashqai 1.2 DIG-T N-Connecta 2WD Euro 6 (s/s) 5dr in Red. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "PF65 UKW",
+        "price": 5849,
+        "mileage": 70000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Red",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ls66uvm",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.5 dCi N-Connecta 2WD Euro 6 (s/s) 5dr",
+        "tagline": "Black SUV",
+        "description": "2016 Nissan Qashqai 1.5 dCi N-Connecta 2WD Euro 6 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "LS66 UVM",
+        "price": 5545,
+        "mileage": 99000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "nl17jgz",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.5 dCi N-Connecta 2WD Euro 6 (s/s) 5dr",
+        "tagline": "Black SUV",
+        "description": "2017 Nissan Qashqai 1.5 dCi N-Connecta 2WD Euro 6 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2017,
+        "reg": "NL17 JGZ",
+        "price": 6649,
+        "mileage": 75000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "mt11huv",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.6 Tekna 2WD Euro 5 5dr",
+        "tagline": "Grey SUV",
+        "description": "2011 Nissan Qashqai 1.6 Tekna 2WD Euro 5 5dr in Grey. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2011,
+        "reg": "MT11 HUV",
+        "price": 3837,
+        "mileage": 70000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Grey",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "vk13lyw",
+        "make": "Nissan",
+        "model": "Qashqai",
+        "trim": "1.6 dCi 360 2WD Euro 5 (s/s) 5dr",
+        "tagline": "Grey SUV",
+        "description": "2013 Nissan Qashqai 1.6 dCi 360 2WD Euro 5 (s/s) 5dr in Grey. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2013,
+        "reg": "VK13 LYW",
+        "price": 3150,
+        "mileage": 90000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Grey",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Nissan+Qashqai",
+        "features": ["SUV", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ky62zkx",
+        "make": "Peugeot",
+        "model": "208",
+        "trim": "1.4 HDi Allure Euro 5 3dr",
+        "tagline": "Blue Hatchback",
+        "description": "2012 Peugeot 208 1.4 HDi Allure Euro 5 3dr in Blue. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2012,
+        "reg": "KY62 ZKX",
+        "price": 2749,
+        "mileage": 80000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Blue",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Peugeot+208",
+        "features": ["Hatchback", "3 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "sk63aed",
+        "make": "Renault",
+        "model": "Clio",
+        "trim": "0.9 TCe Dynamique S MediaNav Euro 5 (s/s) 5dr",
+        "tagline": "Black Hatchback",
+        "description": "2013 Renault Clio 0.9 TCe Dynamique S MediaNav Euro 5 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2013,
+        "reg": "SK63 AED",
+        "price": 3670,
+        "mileage": 75000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Renault+Clio",
+        "features": ["Hatchback", "5 Doors", "Petrol", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ov62xso",
+        "make": "SEAT",
+        "model": "Ibiza",
+        "trim": "1.2 TDI Ecomotive CR SE Euro 5 (s/s) 5dr",
+        "tagline": "Green Hatchback",
+        "description": "2012 SEAT Ibiza 1.2 TDI Ecomotive CR SE Euro 5 (s/s) 5dr in Green. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2012,
+        "reg": "OV62 XSO",
+        "price": 3420,
+        "mileage": 80000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Green",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=SEAT+Ibiza",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "ea14ayz",
+        "make": "SEAT",
+        "model": "Ibiza",
+        "trim": "1.4 Toca Sport Coupe Euro 5 3dr",
+        "tagline": "Due in soon — register your interest",
+        "description": "2014 SEAT Ibiza 1.4 Toca Sport Coupe Euro 5 3dr in White. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2014,
+        "reg": "EA14 AYZ",
+        "price": 3249,
+        "mileage": 89000,
+        "fuel": "Petrol",
+        "transmission": "Manual",
+        "colour": "White",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=SEAT+Ibiza",
+        "features": ["Hatchback", "3 Doors", "Petrol", "Manual", "Due In Soon"]
+      },
+      {
+        "id": "dl66vax",
+        "make": "Vauxhall",
+        "model": "Astra",
+        "trim": "1.6 CDTi ecoFLEX Design Euro 6 (s/s) 5dr",
+        "tagline": "White Hatchback",
+        "description": "2016 Vauxhall Astra 1.6 CDTi ecoFLEX Design Euro 6 (s/s) 5dr in White. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "DL66 VAX",
+        "price": 3879,
+        "mileage": 95000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "White",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Vauxhall+Astra",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "bx16fvn",
+        "make": "Vauxhall",
+        "model": "Insignia",
+        "trim": "1.6 CDTi ecoFLEX Elite Nav Euro 6 (s/s) 5dr",
+        "tagline": "Black Hatchback",
+        "description": "2016 Vauxhall Insignia 1.6 CDTi ecoFLEX Elite Nav Euro 6 (s/s) 5dr in Black. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2016,
+        "reg": "BX16 FVN",
+        "price": 4739,
+        "mileage": 85000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Black",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Vauxhall+Insignia",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "sc65aoj",
+        "make": "Vauxhall",
+        "model": "Insignia",
+        "trim": "1.6 CDTi ecoFLEX SRi Euro 6 (s/s) 5dr",
+        "tagline": "Blue Hatchback",
+        "description": "2015 Vauxhall Insignia 1.6 CDTi ecoFLEX SRi Euro 6 (s/s) 5dr in Blue. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2015,
+        "reg": "SC65 AOJ",
+        "price": 3629,
+        "mileage": 90000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Blue",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Vauxhall+Insignia",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      },
+      {
+        "id": "da15rwe",
+        "make": "Vauxhall",
+        "model": "Insignia",
+        "trim": "2.0 CDTi ecoFLEX SRi Nav Euro 5 (s/s) 5dr",
+        "tagline": "Silver Hatchback",
+        "description": "2015 Vauxhall Insignia 2.0 CDTi ecoFLEX SRi Nav Euro 5 (s/s) 5dr in Silver. Prepared in-house at ClickCar, Unit 16, Bankfield Business Park, Mirfield.",
+        "year": 2015,
+        "reg": "DA15 RWE",
+        "price": 4249,
+        "mileage": 73000,
+        "fuel": "Diesel",
+        "transmission": "Manual",
+        "colour": "Silver",
+        "image": "https://placehold.co/800x520/F3F4F6/111827?text=Vauxhall+Insignia",
+        "features": ["Hatchback", "5 Doors", "Diesel", "Manual", "Ready to View"]
+      }
+    ];
+
+    let STOCK = JSON.parse(JSON.stringify(DEFAULT_STOCK));
+
+    async function loadStock() {
+      try {
+        const res = await fetch(STOCK_API, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            return data;
+          }
+        }
+      } catch (e) {
+        console.warn('Live Netlify stock endpoint unavailable, using defaults.');
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STOCK));
+    }
+
+    async function persistStock() {
+      try {
+        const res = await fetch(STOCK_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: sessionUser,
+            password: sessionPass,
+            stock: STOCK,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          showToast(err.error || 'Failed to publish live changes.');
+          return false;
+        }
+        return true;
+      } catch (e) {
+        showToast('Network error saving to Netlify.');
+        return false;
+      }
+    }
+
+    const GALLERY = [
+      { title: 'Unit 16 Showroom — Bankfield Business Park', image: 'https://placehold.co/800x520/F3F4F6/0D9488?text=Unit+16+Showroom' },
+      { title: 'Office Interior & Sales Desk', image: 'https://placehold.co/800x520/F3F4F6/111827?text=Office+Interior' },
+      { title: 'Exposed Brickwork & Acoustic Panels Setup', image: 'https://placehold.co/800x520/F3F4F6/F97316?text=Brickwork+%26+Acoustic+Panels' },
+      { title: 'Customer Waiting Area', image: 'https://placehold.co/800x520/F3F4F6/EC4899?text=Customer+Waiting+Area' },
+      { title: 'Vehicle Prep & Diagnostic Bay', image: 'https://placehold.co/800x520/F3F4F6/0D9488?text=Vehicle+Prep+Bay' },
+      { title: 'Mirfield Forecourt & Easy Parking', image: 'https://placehold.co/800x520/F3F4F6/111827?text=Mirfield+Forecourt' },
+    ];
+
+    const REVIEWS = [
+      { name: 'James H.', vehicle: 'Ford Focus Zetec', rating: 5, text: 'Really straightforward buying experience at Unit 16. The car was spotless, and the Handler Protect warranty was explained clearly.' },
+      { name: 'Priya K.', vehicle: 'Volkswagen Golf', rating: 5, text: 'Booked a Sunday appointment and drove away the same afternoon. Proper premises and a fair part-exchange price.' },
+      { name: 'Mark D.', vehicle: 'BMW 1 Series', rating: 5, text: 'Honest, friendly service. Everything from HPI check to warranty paperwork was ready for collection.' },
+      { name: 'Sophie W.', vehicle: 'Vauxhall Corsa', rating: 5, text: 'Ideal first car for my daughter. Appointment-only meant zero rushing and plenty of time to inspect everything.' },
+      { name: 'Liam B.', vehicle: 'Audi A3', rating: 5, text: 'Smooth handover and great communication over WhatsApp before I travelled to Mirfield.' },
+      { name: 'Hannah R.', vehicle: 'Nissan Qashqai', rating: 5, text: 'Very happy with the Qashqai and the whole ClickCar setup at Bankfield Business Park.' },
+    ];
+
+    function buildWhatsappUrl(message) {
+      return 'https://wa.me/' + WHATSAPP_NUM + '?text=' + encodeURIComponent(message);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === pageId);
+      });
+
+      const menu = document.getElementById('mobileMenu');
+      if (menu && !menu.classList.contains('hidden')) toggleMobileMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    }
+
+    // Dynamic Make & Model dropdowns populated ONLY from active STOCK
+    function populateMakeDropdown() {
+      const makeSelect = document.getElementById('filterMake');
+      const currentMake = makeSelect.value || 'All';
+      const makes = Array.from(new Set(STOCK.map(c => c.make))).sort();
+      makeSelect.innerHTML = '<option value="All">All Makes</option>' +
+        makes.map(m => `<option value="${m}">${m}</option>`).join('');
+      makeSelect.value = makes.includes(currentMake) ? currentMake : 'All';
+      populateModelDropdown(makeSelect.value);
+    }
+
+    function populateModelDropdown(selectedMake) {
+      const modelSelect = document.getElementById('filterModel');
+      const filtered = selectedMake === 'All' ? STOCK : STOCK.filter(c => c.make === selectedMake);
+      const models = Array.from(new Set(filtered.map(c => c.model))).sort();
+      modelSelect.innerHTML = '<option value="All">All Models</option>' +
+        models.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function handleMakeChange() {
+      const selectedMake = document.getElementById('filterMake').value;
+      populateModelDropdown(selectedMake);
+      renderStock();
+    }
+
+    function renderStock() {
+      const make = document.getElementById('filterMake').value;
+      const model = document.getElementById('filterModel').value;
+      const maxPrice = Number(document.getElementById('filterPrice').value);
+
+      const list = STOCK.filter(c => {
+        return (make === 'All' || c.make === make) &&
+               (model === 'All' || c.model === model) &&
+               Number(c.price) <= maxPrice;
+      });
+
+      document.getElementById('stockCount').textContent = `Showing ${list.length} of ${STOCK.length} vehicles in stock`;
+      const grid = document.getElementById('stockGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-gray-300 p-10 text-center text-sm text-gray-500">No vehicles match those filters. Tap Reset Filters to view all stock.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(car => {
+        const waMsg = `Hi ClickCar, I'd like to enquire about the ${car.year} ${car.make} ${car.model} ${car.trim} (${car.reg}) listed at £${Number(car.price).toLocaleString('en-GB')}.`;
+        const taglineHtml = car.tagline
+          ? `<p class="mt-2 text-xs font-medium text-brand-orange line-clamp-2">${car.tagline}</p>`
+          : '';
+        return `
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <div class="relative bg-gray-100">
+              <img src="${getPrimaryImage(car)}" alt="${car.make} ${car.model}" class="h-52 w-full object-cover" />
+              <span class="uk-plate absolute left-3 top-3 rounded px-2 py-0.5 text-[11px] shadow">${car.reg}</span>
+              ${getCarImages(car).length > 1 ? `<span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">${getCarImages(car).length} photos</span>` : ''}
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold leading-snug text-gray-900">${car.make} ${car.model}</h3>
+                  <p class="text-xs text-gray-500">${car.trim}</p>
+                </div>
+                <p class="shrink-0 text-xl font-extrabold text-brand-teal">&pound;${Number(car.price).toLocaleString('en-GB')}</p>
+              </div>
+              ${taglineHtml}
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-gray-700">
+                <div class="rounded-lg bg-gray-50 px-2.5 py-1.5"><strong class="text-gray-900">${car.year}</strong> Year</div>
+                <div class="rounded-lg bg-gray-50 px-2.5 py-1.5"><strong class="text-gray-900">${Number(car.mileage).toLocaleString('en-GB')}</strong> mi</div>
+                <div class="rounded-lg bg-gray-50 px-2.5 py-1.5">${car.fuel}</div>
+                <div class="rounded-lg bg-gray-50 px-2.5 py-1.5">${car.transmission}</div>
+              </div>
+              <div class="mt-5 flex gap-2.5 pt-1">
+                <button type="button" onclick="openVehicleModal('${car.id}')" class="flex-1 rounded-xl border border-gray-900 bg-white px-3 py-2.5 text-xs font-bold text-gray-900 hover:bg-gray-900 hover:text-white">
+                  View Details
+                </button>
+                <a href="${buildWhatsappUrl(waMsg)}" target="_blank" rel="noopener" class="flex-1 rounded-xl bg-brand-teal px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-teal-700">
+                  Enquire on WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function resetStockFilters() {
+      document.getElementById('filterMake').value = 'All';
+      populateModelDropdown('All');
+      document.getElementById('filterPrice').value = '999999';
+      renderStock();
+    }
+
+    let vmImages = [];
+    let vmImageIndex = 0;
+
+    function getCarImages(car) {
+      if (Array.isArray(car.images) && car.images.length > 0) return car.images;
+      if (car.image && car.image.trim()) return [car.image.trim()];
+      return [`https://placehold.co/800x520/F3F4F6/111827?text=${encodeURIComponent((car.make || 'ClickCar') + ' ' + (car.model || 'Vehicle'))}`];
+    }
+
+    function getPrimaryImage(car) {
+      return getCarImages(car)[0];
+    }
+
+    function updateVehicleModalImage() {
+      if (!vmImages.length) return;
+      document.getElementById('vmImage').src = vmImages[vmImageIndex];
+      const counter = document.getElementById('vmImgCounter');
+      const prevBtn = document.getElementById('vmPrevBtn');
+      const nextBtn = document.getElementById('vmNextBtn');
+      const thumbStrip = document.getElementById('vmThumbnails');
+
+      if (vmImages.length > 1) {
+        counter.textContent = `${vmImageIndex + 1} / ${vmImages.length}`;
+        counter.classList.remove('hidden');
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+        thumbStrip.classList.remove('hidden');
+        thumbStrip.classList.add('flex');
+        thumbStrip.innerHTML = vmImages.map((src, idx) => `
+          <button type="button" onclick="setVehicleModalImage(${idx})" class="shrink-0 overflow-hidden rounded-lg border-2 ${idx === vmImageIndex ? 'border-brand-teal ring-1 ring-brand-teal' : 'border-transparent opacity-70 hover:opacity-100'}">
+            <img src="${src}" alt="Photo ${idx + 1}" class="h-12 w-16 object-cover" />
+          </button>
+        `).join('');
+      } else {
+        counter.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbStrip.classList.add('hidden');
+        thumbStrip.classList.remove('flex');
+        thumbStrip.innerHTML = '';
+      }
+    }
+
+    function setVehicleModalImage(idx) {
+      if (!vmImages.length) return;
+      vmImageIndex = (idx + vmImages.length) % vmImages.length;
+      updateVehicleModalImage();
+    }
+
+    function stepVehicleModalImage(delta) {
+      setVehicleModalImage(vmImageIndex + delta);
+    }
+
+    function openVehicleModal(carId) {
+      const car = STOCK.find(c => c.id === carId);
+      if (!car) return;
+      vmImages = getCarImages(car);
+      vmImageIndex = 0;
+      updateVehicleModalImage();
+      document.getElementById('vmReg').textContent = car.reg;
+      document.getElementById('vmBadge').textContent = '30-Day Standard + 6-Month Handler Protect';
+      document.getElementById('vmTitle').textContent = `${car.year} ${car.make} ${car.model} ${car.trim}`;
+      document.getElementById('vmPrice').innerHTML = '&pound;' + Number(car.price).toLocaleString('en-GB');
+
+      const tagEl = document.getElementById('vmTagline');
+      if (car.tagline && car.tagline.trim()) {
+        tagEl.textContent = car.tagline.trim();
+        tagEl.classList.remove('hidden');
+      } else {
+        tagEl.classList.add('hidden');
+      }
+
+      const descWrap = document.getElementById('vmDescriptionWrap');
+      const descEl = document.getElementById('vmDescription');
+      if (car.description && car.description.trim()) {
+        descEl.textContent = car.description.trim();
+        descWrap.classList.remove('hidden');
+      } else {
+        descWrap.classList.add('hidden');
+      }
+
+      document.getElementById('vmSpecs').innerHTML = `
+        <div><span class="block text-gray-500">Mileage</span><strong class="text-gray-900">${Number(car.mileage).toLocaleString('en-GB')} mi</strong></div>
+        <div><span class="block text-gray-500">Fuel</span><strong class="text-gray-900">${car.fuel}</strong></div>
+        <div><span class="block text-gray-500">Gearbox</span><strong class="text-gray-900">${car.transmission}</strong></div>
+        <div><span class="block text-gray-500">Colour</span><strong class="text-gray-900">${car.colour}</strong></div>
+      `;
+      document.getElementById('vmFeatures').innerHTML = (car.features || [])
+        .map(f => `<li class="flex items-center gap-2"><span class="font-bold text-brand-teal">&#10003;</span>${f}</li>`).join('');
+      const waMsg = `Hi ClickCar, I'd like to enquire about the ${car.year} ${car.make} ${car.model} ${car.trim} (${car.reg}) at £${Number(car.price).toLocaleString('en-GB')}.`;
+      document.getElementById('vmWhatsapp').href = buildWhatsappUrl(waMsg);
+      const modal = document.getElementById('vehicleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVehicleModal() {
+      const modal = document.getElementById('vehicleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderGallery() {
+      document.getElementById('galleryGrid').innerHTML = GALLERY.map(item => `
+        <button type="button" onclick="openLightbox('${item.image}', '${item.title.replace(/'/g, "\\'")}')" class="group overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm transition hover:shadow-md">
+          <img src="${item.image}" alt="${item.title}" class="h-56 w-full object-cover transition duration-300 group-hover:scale-105" />
+          <div class="p-4 text-sm font-bold text-gray-900">${item.title}</div>
+        </button>
+      `).join('');
+    }
+
+    let lbImages = [];
+    let lbIndex = 0;
+
+    function openVehicleFullscreen(idx) {
+      if (!vmImages.length) return;
+      lbImages = [...vmImages];
+      lbIndex = (idx + lbImages.length) % lbImages.length;
+      const title = document.getElementById('vmTitle').textContent || '';
+      updateLightboxView(title);
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateLightboxView(captionText) {
+      document.getElementById('lbImg').src = lbImages[lbIndex];
+      document.getElementById('lbCaption').textContent = captionText || '';
+      const counter = document.getElementById('lbCounter');
+      const prevBtn = document.getElementById('lbPrevBtn');
+      const nextBtn = document.getElementById('lbNextBtn');
+      if (lbImages.length > 1) {
+        counter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+        prevBtn.classList.remove('hidden');
+        nextBtn.classList.remove('hidden');
+      } else {
+        counter.textContent = '';
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function stepLightbox(delta) {
+      if (lbImages.length <= 1) return;
+      lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
+      // Keep the vehicle modal synced too
+      if (vmImages.length === lbImages.length) {
+        vmImageIndex = lbIndex;
+        updateVehicleModalImage();
+      }
+      const caption = document.getElementById('lbCaption').textContent;
+      updateLightboxView(caption);
+    }
+
+    function openLightbox(img, caption) {
+      lbImages = [img];
+      lbIndex = 0;
+      updateLightboxView(caption);
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderReviews() {
+      document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(rev => `
+        <article class="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div class="text-sm tracking-wide text-amber-400">${'&#9733;'.repeat(rev.rating)}${'&#9734;'.repeat(5 - rev.rating)}</div>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-gray-700">&ldquo;${rev.text}&rdquo;</p>
+          <div class="mt-4 border-t border-gray-100 pt-3">
+            <p class="text-sm font-bold text-gray-900">${rev.name}</p>
+            <p class="text-xs text-brand-teal">${rev.vehicle}</p>
+          </div>
+        </article>
+      `).join('');
+      const avg = (REVIEWS.reduce((s, r) => s + r.rating, 0) / REVIEWS.length).toFixed(1);
+      document.getElementById('avgRatingText').textContent = avg;
+      document.getElementById('reviewCountText').textContent = REVIEWS.length;
+    }
+
+    function openReviewModal() {
+      const m = document.getElementById('reviewModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeReviewModal() {
+      const m = document.getElementById('reviewModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleAddReview(e) {
+      e.preventDefault();
+      REVIEWS.unshift({
+        name: document.getElementById('revName').value.trim(),
+        vehicle: document.getElementById('revCar').value.trim(),
+        rating: Number(document.getElementById('revRating').value),
+        text: document.getElementById('revText').value.trim(),
+      });
+      renderReviews();
+      e.target.reset();
+      closeReviewModal();
+      showToast('Review added to the page!');
+    }
+
+    function handleSellSubmit(e) {
+      e.preventDefault();
+      const summary = [
+        'SELL YOUR CAR ENQUIRY — ClickCar',
+        'Reg: ' + document.getElementById('sellReg').value.trim(),
+        'Make & Model: ' + document.getElementById('sellMakeModel').value.trim(),
+        'Year: ' + document.getElementById('sellYear').value.trim(),
+        'Mileage: ' + document.getElementById('sellMileage').value.trim(),
+        'Condition: ' + document.getElementById('sellCondition').value,
+        'History / Notes: ' + (document.getElementById('sellNotes').value.trim() || 'None listed'),
+        'Name: ' + document.getElementById('sellName').value.trim(),
+        'Contact: ' + document.getElementById('sellContact').value.trim(),
+      ].join('\n');
+
+      document.getElementById('sellSummaryText').textContent = summary;
+      document.getElementById('sellWhatsappBtn').href = buildWhatsappUrl(summary);
+      document.getElementById('sellConfirmation').classList.remove('hidden');
+      document.getElementById('sellConfirmation').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Enquiry ready — tap WhatsApp or Copy below.');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const summary = [
+        'CLICKCAR ENQUIRY / APPOINTMENT REQUEST',
+        'Name: ' + document.getElementById('cName').value.trim(),
+        'Phone: ' + document.getElementById('cPhone').value.trim(),
+        'Vehicle / Subject: ' + (document.getElementById('cVehicle').value.trim() || 'General'),
+        'Message: ' + document.getElementById('cMessage').value.trim(),
+      ].join('\n');
+
+      document.getElementById('contactSummaryText').textContent = summary;
+      document.getElementById('contactWhatsappBtn').href = buildWhatsappUrl(summary);
+      document.getElementById('contactConfirmation').classList.remove('hidden');
+      showToast('Enquiry ready to send on WhatsApp.');
+    }
+
+    function copyRawText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyTextById(id, msg) {
+      const el = document.getElementById(id);
+      if (el) copyRawText(el.textContent || el.value || '', msg);
+    }
+
+    // =====================================================
+    // HIDDEN BACKDOOR PORTAL FUNCTIONS
+    // =====================================================
+    function triggerAdminAccess() {
+      if (isAdminAuthed) {
+        openAdminPortal();
+      } else {
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+        const m = document.getElementById('adminLoginModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        setTimeout(() => document.getElementById('adminUser').focus(), 100);
+      }
+    }
+
+    function closeAdminLogin() {
+      const m = document.getElementById('adminLoginModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adminUser').value.trim();
+      const p = document.getElementById('adminPass').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdminAuthed = true;
+        sessionUser = u;
+        sessionPass = p;
+        closeAdminLogin();
+        openAdminPortal();
+        showToast('Logged in to ClickCar Admin Portal.');
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminPortal() {
+      renderAdminList();
+      startAddVehicle();
+      const m = document.getElementById('adminPortalModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAdminPortal() {
+      const m = document.getElementById('adminPortalModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function renderAdminList() {
+      document.getElementById('adminStockCount').textContent = STOCK.length;
+      const listEl = document.getElementById('adminVehicleList');
+      if (!STOCK.length) {
+        listEl.innerHTML = '<p class="rounded-xl border border-dashed border-gray-300 p-4 text-center text-xs text-gray-500">No vehicles in stock.</p>';
+        return;
+      }
+      listEl.innerHTML = STOCK.map(car => `
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-3">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-extrabold text-gray-900">${car.make} ${car.model} <span class="font-normal text-gray-500">${car.trim}</span></p>
+            <p class="text-xs text-gray-600">${car.reg} &bull; ${car.year} &bull; <strong class="text-brand-teal">&pound;${Number(car.price).toLocaleString('en-GB')}</strong></p>
+          </div>
+          <div class="flex shrink-0 gap-1.5">
+            <button type="button" onclick="editAdminVehicle('${car.id}')" class="rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-bold text-gray-800 hover:bg-teal-100 hover:text-brand-teal">Edit</button>
+            <button type="button" onclick="deleteAdminVehicle('${car.id}')" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let adminImages = [];
+
+    function renderAdminImagePreviews() {
+      const grid = document.getElementById('adminImagePreviewGrid');
+      const hint = document.getElementById('adminImageHint');
+      if (!adminImages.length) {
+        grid.innerHTML = '';
+        hint.textContent = 'No photos added yet. A placeholder image will be used if left empty.';
+        return;
+      }
+      hint.textContent = `${adminImages.length} photo${adminImages.length === 1 ? '' : 's'} attached. Click "Make Main" to set the cover image.`;
+      grid.innerHTML = adminImages.map((src, idx) => `
+        <div class="group relative overflow-hidden rounded-lg border ${idx === 0 ? 'border-brand-teal ring-1 ring-brand-teal' : 'border-gray-200'} bg-gray-100">
+          <img src="${src}" alt="Vehicle photo ${idx + 1}" class="h-20 w-full object-cover" />
+          ${idx === 0 ? '<span class="absolute left-1 top-1 rounded bg-brand-teal px-1.5 py-0.5 text-[9px] font-bold text-white shadow">MAIN</span>' : `<button type="button" onclick="makeAdminImageMain(${idx})" class="absolute left-1 top-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-bold text-white hover:bg-brand-teal">Make Main</button>`}
+          <button type="button" onclick="removeAdminImage(${idx})" class="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[11px] font-bold text-white shadow hover:bg-red-700" title="Remove">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    const MEDIA_CFG_KEY = 'clickcar_media_cfg_v1';
+    const MAX_IMAGES_PER_CAR = 150;
+
+    function getMediaConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(MEDIA_CFG_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function toggleMediaSettings() {
+      const box = document.getElementById('mediaSettingsBox');
+      const cfg = getMediaConfig();
+      document.getElementById('cldCloudName').value = cfg.cloudName || '';
+      document.getElementById('cldUploadPreset').value = cfg.uploadPreset || '';
+      box.classList.toggle('hidden');
+    }
+
+    function saveMediaSettings() {
+      const cloudName = document.getElementById('cldCloudName').value.trim();
+      const uploadPreset = document.getElementById('cldUploadPreset').value.trim();
+      localStorage.setItem(MEDIA_CFG_KEY, JSON.stringify({ cloudName, uploadPreset }));
+      updateMediaModeLabel();
+      document.getElementById('mediaSettingsBox').classList.add('hidden');
+      showToast(cloudName && uploadPreset ? 'Cloud CDN upload enabled.' : 'Using Netlify Blobs compressed upload.');
+    }
+
+    function updateMediaModeLabel() {
+      const cfg = getMediaConfig();
+      const el = document.getElementById('mediaStorageModeLabel');
+      if (!el) return;
+      if (cfg.cloudName && cfg.uploadPreset) {
+        el.textContent = `Storage: Cloudinary CDN (${cfg.cloudName})`;
+      } else {
+        el.textContent = 'Storage: Netlify Blobs (auto-compressed)';
+      }
+    }
+
+    function compressImageFileToBlob(file, maxWidth = 1280, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(
+              (blob) => (blob ? resolve(blob) : reject(new Error('Compression failed'))),
+              'image/jpeg',
+              quality
+            );
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onerror = reject;
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(blob);
+      });
+    }
+
+    async function uploadSinglePhoto(file, cfg) {
+      if (cfg.cloudName && cfg.uploadPreset) {
+        const blob = await compressImageFileToBlob(file, 1600, 0.8);
+        const fd = new FormData();
+        fd.append('file', blob, (file.name || 'photo') + '.jpg');
+        fd.append('upload_preset', cfg.uploadPreset);
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cfg.cloudName)}/image/upload`, {
+          method: 'POST',
+          body: fd,
+        });
+        if (!res.ok) throw new Error('Cloudinary upload failed');
+        const data = await res.json();
+        if (!data.secure_url) throw new Error('Missing URL');
+        return data.secure_url;
+      }
+      // Fallback: compact JPEG data URL for Netlify Blobs (smaller maxWidth for 90+ photo batches)
+      const blob = await compressImageFileToBlob(file, 800, 0.58);
+      return await blobToDataUrl(blob);
+    }
+
+    async function handleAdminImageUpload(e) {
+      const rawFiles = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+      if (!rawFiles.length) return;
+
+      const remainingSlots = MAX_IMAGES_PER_CAR - adminImages.length;
+      if (remainingSlots <= 0) {
+        showToast(`Limit of ${MAX_IMAGES_PER_CAR} photos per car reached.`);
+        e.target.value = '';
+        return;
+      }
+
+      const files = rawFiles.slice(0, remainingSlots);
+      const cfg = getMediaConfig();
+      const wrap = document.getElementById('adminUploadProgressWrap');
+      const bar = document.getElementById('adminUploadProgressBar');
+      const pct = document.getElementById('adminUploadProgressPct');
+      const label = document.getElementById('adminUploadProgressLabel');
+
+      wrap.classList.remove('hidden');
+      let done = 0;
+      let failed = 0;
+      const concurrency = cfg.cloudName && cfg.uploadPreset ? 5 : 3;
+
+      const updateProgress = () => {
+        const ratio = Math.round((done / files.length) * 100);
+        bar.style.width = ratio + '%';
+        pct.textContent = ratio + '%';
+        label.textContent = `Processing ${done} of ${files.length} photos...`;
+      };
+      updateProgress();
+
+      const queue = [...files];
+      const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+        while (queue.length) {
+          const file = queue.shift();
+          try {
+            const urlOrData = await uploadSinglePhoto(file, cfg);
+            adminImages.push(urlOrData);
+          } catch {
+            failed++;
+          } finally {
+            done++;
+            updateProgress();
+          }
+        }
+      });
+
+      await Promise.all(workers);
+      e.target.value = '';
+      renderAdminImagePreviews();
+      setTimeout(() => wrap.classList.add('hidden'), 1200);
+
+      if (failed > 0) {
+        showToast(`Added ${files.length - failed} photos (${failed} failed).`);
+      } else {
+        showToast(`Added ${files.length} photo${files.length === 1 ? '' : 's'} — click Save & Publish Live.`);
+      }
+    }
+
+    function addAdminImageUrl() {
+      const input = document.getElementById('evImageUrlInput');
+      const url = input.value.trim();
+      if (!url) return;
+      adminImages.push(url);
+      input.value = '';
+      renderAdminImagePreviews();
+    }
+
+    function removeAdminImage(idx) {
+      adminImages.splice(idx, 1);
+      renderAdminImagePreviews();
+    }
+
+    function makeAdminImageMain(idx) {
+      if (idx <= 0 || idx >= adminImages.length) return;
+      const [chosen] = adminImages.splice(idx, 1);
+      adminImages.unshift(chosen);
+      renderAdminImagePreviews();
+    }
+
+    function startAddVehicle() {
+      document.getElementById('adminVehicleForm').reset();
+      document.getElementById('editCarId').value = '';
+      document.getElementById('adminFormTitle').textContent = 'Add New Vehicle';
+      adminImages = [];
+      renderAdminImagePreviews();
+    }
+
+    function editAdminVehicle(id) {
+      const car = STOCK.find(c => c.id === id);
+      if (!car) return;
+      document.getElementById('editCarId').value = car.id;
+      document.getElementById('evMake').value = car.make || '';
+      document.getElementById('evModel').value = car.model || '';
+      document.getElementById('evTrim').value = car.trim || '';
+      document.getElementById('evReg').value = car.reg || '';
+      document.getElementById('evYear').value = car.year || '';
+      document.getElementById('evPrice').value = car.price || '';
+      document.getElementById('evMileage').value = car.mileage || '';
+      document.getElementById('evColour').value = car.colour || '';
+      document.getElementById('evFuel').value = car.fuel || 'Petrol';
+      document.getElementById('evTransmission').value = car.transmission || 'Manual';
+      document.getElementById('evTagline').value = car.tagline || '';
+      document.getElementById('evDescription').value = car.description || '';
+      document.getElementById('evFeatures').value = (car.features || []).join(', ');
+      if (Array.isArray(car.images) && car.images.length > 0) {
+        adminImages = [...car.images];
+      } else if (car.image && !car.image.includes('placehold.co')) {
+        adminImages = [car.image];
+      } else {
+        adminImages = [];
+      }
+      renderAdminImagePreviews();
+      document.getElementById('adminFormTitle').textContent = `Editing: ${car.make} ${car.model} (${car.reg})`;
+    }
+
+    async function saveAdminVehicle(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editCarId').value;
+      const featuresRaw = document.getElementById('evFeatures').value;
+      const features = featuresRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const fallbackImg = `https://placehold.co/800x520/F3F4F6/111827?text=${encodeURIComponent(document.getElementById('evMake').value.trim() + ' ' + document.getElementById('evModel').value.trim())}`;
+      const finalImages = adminImages.length > 0 ? [...adminImages] : [fallbackImg];
+
+      const previousStock = JSON.parse(JSON.stringify(STOCK));
+      const vehicle = {
+        id: editId || ('car-' + Date.now()),
+        make: document.getElementById('evMake').value.trim(),
+        model: document.getElementById('evModel').value.trim(),
+        trim: document.getElementById('evTrim').value.trim(),
+        reg: document.getElementById('evReg').value.trim().toUpperCase(),
+        year: Number(document.getElementById('evYear').value),
+        price: Number(document.getElementById('evPrice').value),
+        mileage: Number(document.getElementById('evMileage').value),
+        colour: document.getElementById('evColour').value.trim(),
+        fuel: document.getElementById('evFuel').value,
+        transmission: document.getElementById('evTransmission').value,
+        tagline: document.getElementById('evTagline').value.trim(),
+        description: document.getElementById('evDescription').value.trim(),
+        image: finalImages[0],
+        images: finalImages,
+        features: features,
+      };
+
+      if (editId) {
+        const idx = STOCK.findIndex(c => c.id === editId);
+        if (idx !== -1) STOCK[idx] = vehicle;
+      } else {
+        STOCK.unshift(vehicle);
+      }
+
+      const saved = await persistStock();
+      if (!saved) {
+        STOCK = previousStock;
+        return;
+      }
+
+      populateMakeDropdown();
+      renderStock();
+      renderAdminList();
+      startAddVehicle();
+      showToast(editId ? 'Vehicle updated & live!' : 'New vehicle published live!');
+    }
+
+    async function deleteAdminVehicle(id) {
+      const car = STOCK.find(c => c.id === id);
+      if (!car) return;
+      if (!confirm(`Remove ${car.year} ${car.make} ${car.model} (${car.reg}) from stocklist?`)) return;
+
+      const previousStock = JSON.parse(JSON.stringify(STOCK));
+      STOCK = STOCK.filter(c => c.id !== id);
+
+      const saved = await persistStock();
+      if (!saved) {
+        STOCK = previousStock;
+        return;
+      }
+
+      populateMakeDropdown();
+      renderStock();
+      renderAdminList();
+      if (document.getElementById('editCarId').value === id) startAddVehicle();
+      showToast('Vehicle removed & live.');
+    }
+
+    function exportStockJs() {
+      const code = 'const DEFAULT_STOCK = ' + JSON.stringify(STOCK, null, 2) + ';';
+      copyRawText(code, 'Updated DEFAULT_STOCK JS copied to clipboard!');
+    }
+
+    async function resetDefaultStock() {
+      if (!confirm('Reset stocklist back to the original default vehicles?')) return;
+      const previousStock = JSON.parse(JSON.stringify(STOCK));
+      STOCK = JSON.parse(JSON.stringify(DEFAULT_STOCK));
+
+      const saved = await persistStock();
+      if (!saved) {
+        STOCK = previousStock;
+        return;
+      }
+
+      populateMakeDropdown();
+      renderStock();
+      renderAdminList();
+      startAddVehicle();
+      showToast('Stocklist reset to defaults & live.');
+    }
+
+    // Keyboard shortcut: Ctrl+Shift+A or Cmd+Shift+A
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        triggerAdminAccess();
+      }
+    });
+
+    // URL hash trigger: #admin
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') triggerAdminAccess();
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('headerWhatsappBtn').href = buildWhatsappUrl('Hi ClickCar, I have a stock enquiry.');
+      document.getElementById('contactCardWhatsapp').href = buildWhatsappUrl('Hi ClickCar, I would like to book an appointment.');
+
+      updateMediaModeLabel();
+      STOCK = await loadStock();
+      populateMakeDropdown();
+      renderStock();
+      renderGallery();
+      renderReviews();
+      navigateTo('stock');
+
+      // Triple-click footer legal line trigger
+      const footerTrigger = document.getElementById('footerLegalTrigger');
+      if (footerTrigger) {
+        footerTrigger.addEventListener('click', (e) => {
+          if (e.detail === 3) triggerAdminAccess();
+        });
+      }
+
+      if (window.location.hash === '#admin') triggerAdminAccess();
+    });
+  </script>
+</body>
+</html>
