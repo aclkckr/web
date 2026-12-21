@@ -758,7 +758,7 @@
                   </div>
                   <!-- Thumbnail preview grid -->
                   <div id="adminImagePreviewGrid" class="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-5"></div>
-                  <p id="adminImageHint" class="text-[11px] text-gray-500">No photos added yet. A placeholder image will be used if left empty.</p>
+                  <p id="adminImageHint" class="text-[11px] text-gray-500">No photos added yet. A ClickCar 'Coming Soon' graphic will be shown until photos are uploaded.</p>
                 </div>
               </div>
               <div class="sm:col-span-2">
@@ -1556,7 +1556,9 @@
         return `
           <article class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             <div class="relative bg-gray-100">
-              <img src="${getPrimaryImage(car)}" alt="${car.make} ${car.model}" class="h-52 w-full object-cover" />
+              ${getCarImages(car).length
+                ? `<img src="${getPrimaryImage(car)}" alt="${car.make} ${car.model}" class="h-52 w-full object-cover" />`
+                : `<img src="${getComingSoonArtwork()}" alt="ClickCar vehicle coming soon" class="h-52 w-full object-cover" />`}
               <span class="uk-plate absolute left-3 top-3 rounded px-2 py-0.5 text-[11px] shadow">${car.reg}</span>
               ${getCarImages(car).length > 1 ? `<span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">${getCarImages(car).length} photos</span>` : ''}
             </div>
@@ -1599,19 +1601,62 @@
     let vmImages = [];
     let vmImageIndex = 0;
 
+    // Ignore legacy placehold.co entries so an old placeholder can never sit
+    // ahead of a newly uploaded R2 photo.
     function getCarImages(car) {
-      if (Array.isArray(car.images) && car.images.length > 0) return car.images;
-      if (car.image && car.image.trim()) return [car.image.trim()];
-      return [`https://placehold.co/800x520/F3F4F6/111827?text=${encodeURIComponent((car.make || 'ClickCar') + ' ' + (car.model || 'Vehicle'))}`];
+      const candidates = [
+        ...(Array.isArray(car.images) ? car.images : []),
+        ...(car.image ? [car.image] : [])
+      ];
+      return [...new Set(candidates
+        .filter(src => typeof src === 'string' && src.trim())
+        .map(src => src.trim())
+        .filter(src => !src.toLowerCase().includes('placehold.co')))];
+    }
+
+    // Branded no-photo artwork: a simple ClickCar-inspired vehicle graphic.
+    function getComingSoonArtwork() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#e5f7f4"/></linearGradient>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0D9488"/><stop offset=".55" stop-color="#F97316"/><stop offset="1" stop-color="#EC4899"/></linearGradient>
+        </defs>
+        <rect width="800" height="520" fill="url(#bg)"/>
+        <circle cx="400" cy="220" r="154" fill="none" stroke="url(#ring)" stroke-width="12" stroke-linecap="round" stroke-dasharray="690 280" transform="rotate(-42 400 220)"/>
+        <g transform="translate(170 155)">
+          <path d="M78 153l30-70c8-18 24-29 44-29h222c20 0 36 11 44 29l30 70" fill="#0D9488" opacity=".13"/>
+          <path d="M93 150l27-63c6-14 19-22 34-22h216c15 0 28 8 34 22l27 63" fill="none" stroke="#0D9488" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="57" y="143" width="510" height="112" rx="34" fill="#111827"/>
+          <rect x="76" y="157" width="472" height="70" rx="24" fill="#0D9488"/>
+          <path d="M179 158l26-65h164l27 65" fill="#d9f4ef"/>
+          <path d="M205 101h72v57H182zM291 101h68l24 57H291z" fill="#b8e8e1"/>
+          <circle cx="158" cy="255" r="43" fill="#111827"/><circle cx="158" cy="255" r="19" fill="#e5e7eb"/>
+          <circle cx="466" cy="255" r="43" fill="#111827"/><circle cx="466" cy="255" r="19" fill="#e5e7eb"/>
+          <path d="M84 191h35M505 191h35" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <text x="400" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="7" fill="#111827">COMING SOON</text>
+        <text x="400" y="488" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="3" fill="#0D9488">CLICKCAR</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     function getPrimaryImage(car) {
-      return getCarImages(car)[0];
+      return getCarImages(car)[0] || getComingSoonArtwork();
     }
 
     function updateVehicleModalImage() {
-      if (!vmImages.length) return;
-      document.getElementById('vmImage').src = vmImages[vmImageIndex];
+      const modalImage = document.getElementById('vmImage');
+      if (!vmImages.length) {
+        modalImage.src = getComingSoonArtwork();
+        modalImage.alt = 'ClickCar vehicle coming soon';
+        document.getElementById('vmImgCounter').classList.add('hidden');
+        document.getElementById('vmPrevBtn').classList.add('hidden');
+        document.getElementById('vmNextBtn').classList.add('hidden');
+        document.getElementById('vmThumbnails').classList.add('hidden');
+        return;
+      }
+      modalImage.src = vmImages[vmImageIndex];
+      modalImage.alt = 'Vehicle photo ' + (vmImageIndex + 1);
       const counter = document.getElementById('vmImgCounter');
       const prevBtn = document.getElementById('vmPrevBtn');
       const nextBtn = document.getElementById('vmNextBtn');
@@ -2366,7 +2411,7 @@
       const hint = document.getElementById('adminImageHint');
       if (!adminImages.length) {
         grid.innerHTML = '';
-        hint.textContent = 'No photos added yet. A placeholder image will be used if left empty.';
+        hint.textContent = 'No photos added yet. A ClickCar Coming Soon graphic will be shown until photos are uploaded.';
         return;
       }
       hint.textContent = `${adminImages.length} photo${adminImages.length === 1 ? '' : 's'} attached. Click "Make Main" to set the cover image.`;
@@ -2549,13 +2594,7 @@
       document.getElementById('evTagline').value = car.tagline || '';
       document.getElementById('evDescription').value = car.description || '';
       document.getElementById('evFeatures').value = (car.features || []).join(', ');
-      if (Array.isArray(car.images) && car.images.length > 0) {
-        adminImages = [...car.images];
-      } else if (car.image && !car.image.includes('placehold.co')) {
-        adminImages = [car.image];
-      } else {
-        adminImages = [];
-      }
+      adminImages = getCarImages(car);
       renderAdminImagePreviews();
       document.getElementById('adminFormTitle').textContent = `Editing: ${car.make} ${car.model} (${car.reg})`;
     }
@@ -2565,8 +2604,9 @@
       const editId = document.getElementById('editCarId').value;
       const featuresRaw = document.getElementById('evFeatures').value;
       const features = featuresRaw.split(',').map(s => s.trim()).filter(Boolean);
-      const fallbackImg = `https://placehold.co/800x520/F3F4F6/111827?text=${encodeURIComponent(document.getElementById('evMake').value.trim() + ' ' + document.getElementById('evModel').value.trim())}`;
-      const finalImages = adminImages.length > 0 ? [...adminImages] : [fallbackImg];
+      const finalImages = [...new Set(adminImages.filter(src =>
+        typeof src === 'string' && src.trim() && !src.toLowerCase().includes('placehold.co')
+      ).map(src => src.trim()))];
 
       const previousStock = JSON.parse(JSON.stringify(STOCK));
       const vehicle = {
@@ -2583,7 +2623,7 @@
         transmission: document.getElementById('evTransmission').value,
         tagline: document.getElementById('evTagline').value.trim(),
         description: document.getElementById('evDescription').value.trim(),
-        image: finalImages[0],
+        image: finalImages[0] || '',
         images: finalImages,
         features: features,
       };
