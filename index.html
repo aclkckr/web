@@ -610,8 +610,8 @@
     </form>
   </div>
 
-  <div id="adminPortalModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+  <div id="adminPortalModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/75 p-2 sm:p-4 backdrop-blur-sm">
+    <div class="flex h-[94vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
       <!-- Portal Header -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-gray-900 px-6 py-4 text-white">
         <div class="flex flex-wrap items-center gap-4">
@@ -638,7 +638,7 @@
       </div>
 
       <!-- Portal Body: Stocklist Manager -->
-      <div id="adminTabStock" class="grid flex-1 grid-cols-1 gap-6 overflow-y-auto p-6 lg:grid-cols-12">
+      <div id="adminTabStock" class="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto p-6 lg:grid-cols-12">
         <!-- Left: Vehicle List -->
         <div class="space-y-2.5 lg:col-span-5">
           <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Current Vehicles (<span id="adminStockCount">0</span>)</p>
@@ -769,8 +769,8 @@
       </div>
 
       <!-- Portal Body: Embedded Invoice Generator (full standalone functionality) -->
-      <div id="adminTabInvoice" class="hidden flex-1 flex-col overflow-hidden bg-gray-200">
-        <iframe id="adminInvoiceFrame" title="ClickCar Limited Invoice Generator" class="h-[78vh] w-full flex-1 border-0 bg-gray-200"></iframe>
+      <div id="adminTabInvoice" class="hidden min-h-0 flex-1 flex-col overflow-hidden bg-gray-200">
+        <iframe id="adminInvoiceFrame" title="ClickCar Limited Invoice Generator" class="block h-full w-full flex-1 border-0 bg-gray-200"></iframe>
       </div>
     </div>
   </div>
