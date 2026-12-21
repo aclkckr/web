@@ -2690,9 +2690,9 @@
       document.getElementById('contactCardWhatsapp').href = buildWhatsappUrl('Hi ClickCar, I would like to book an appointment.');
 
       updateMediaModeLabel();
-      STOCK = await loadStock();
-      REVIEWS = await loadReviews();
-      CUSTOMER_DEALS = await loadCustomerDeals();
+      try { STOCK = await loadStock(); } catch (e) { STOCK = JSON.parse(JSON.stringify(DEFAULT_STOCK)); }
+      try { REVIEWS = await loadReviews(); } catch (e) { REVIEWS = JSON.parse(JSON.stringify(DEFAULT_REVIEWS)); }
+      try { CUSTOMER_DEALS = await loadCustomerDeals(); } catch (e) { CUSTOMER_DEALS = []; }
       populateMakeDropdown();
       renderStock();
       renderGallery();
