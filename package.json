@@ -1,8 +1,9 @@
 {
-  "name": "clickcar-site",
-  "version": "1.0.0",
+  "name": "clickcar-web",
+  "private": true,
   "type": "module",
-  "dependencies": {
-    "@netlify/blobs": "^8.1.0"
-  }
+  "scripts": {
+    "deploy": "wrangler deploy --config wrangler.jsonc"
+  },
+  "dependencies": {}
 }
