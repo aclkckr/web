@@ -2288,8 +2288,7 @@
         return [d.updatedAt,d.customerName,d.phone,d.email,d.leadSource,d.reg,d.vehicle,d.purchasePrice,d.salePrice,d.prepCosts,net,d.paymentMethod,d.status,d.financeRef,d.notes]
           .map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',');
       });
-      const csv = [headers.join(','), ...rows].join('
-');
+      const csv = [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
