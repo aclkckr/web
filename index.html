@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ClickCar — Quality Used Cars in Mirfield, West Yorkshire</title>
   <meta name="description" content="ClickCar is an independent used car dealership at Unit 16, Bankfield Business Park, Mirfield, WF14 9DQ. Appointment-only showroom, 10:00am – 6:00pm Mon–Sun." />
+
+  <meta name="theme-color" content="#0f766e" />
+  <meta property="og:site_name" content="ClickCar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ClickCar — Quality Used Cars in Mirfield" />
+  <meta property="og:description" content="Browse quality used cars at ClickCar. Enquire directly about a vehicle or contact our team." />
+  <meta property="og:url" content="https://click-car.co.uk/" />
+  <meta property="og:image" content="https://click-car.co.uk/og-clickcar.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://click-car.co.uk/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,6 +98,13 @@
       transform: rotate(180deg);
     }
   </style>
+
+<style id="clickcar-quality-styles">
+#cc-cookie-banner{position:fixed;z-index:120;inset:auto 14px 14px;background:#102a2a;color:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 40px #0005;font:14px/1.5 Inter,system-ui,sans-serif}#cc-cookie-banner p{margin:4px 0 0;color:#d1e4e2}#cc-cookie-banner a{color:#7ee6d5;text-decoration:underline}.cc-cookie-inner{display:flex;gap:18px;align-items:center;justify-content:space-between;max-width:1100px;margin:auto}.cc-cookie-actions{display:flex;gap:8px;flex-wrap:wrap}.cc-cookie-actions button,.cc-theme-toggle,.cc-back-top{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.cc-cookie-actions button{background:#fff;color:#123}.cc-cookie-actions button:last-child{background:#0d9488;color:#fff}.cc-theme-toggle{position:fixed;z-index:80;right:14px;bottom:18px;background:#123;color:#fff;box-shadow:0 5px 18px #0003}.cc-back-top{position:fixed;z-index:80;right:16px;bottom:74px;background:#0d9488;color:#fff;font-size:22px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}.cc-back-top.visible{opacity:1;pointer-events:auto;transform:none}.cc-dark body{background:#101b1b;color:#e8f0ef}.cc-dark body main,.cc-dark body section{color:inherit}.cc-dark .bg-white{background-color:#172727!important}.cc-dark .text-gray-900,.cc-dark .text-gray-800{color:#edf5f4!important}.cc-dark .text-gray-700,.cc-dark .text-gray-600{color:#c5d3d1!important}.cc-dark .border-gray-200,.cc-dark .border-gray-300{border-color:#38504e!important}.cc-dark .bg-gray-50{background-color:#1d3030!important}.cc-dark input,.cc-dark textarea,.cc-dark select{background-color:#172727;color:#edf5f4;border-color:#49615f}.cc-dark .cc-theme-toggle{background:#f4f7f6;color:#102a2a}
+@media(max-width:640px){.cc-cookie-inner{display:block}.cc-cookie-actions{margin-top:12px}.cc-cookie-actions button{flex:1}.cc-theme-toggle{right:12px;bottom:12px}.cc-back-top{right:12px;bottom:66px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body class="bg-white text-gray-900 antialiased selection:bg-teal-100 selection:text-teal-900">
 
@@ -3329,23 +3348,6 @@
       copyRawText(code, 'Updated DEFAULT_STOCK JS copied to clipboard!');
     }
 
-    async function resetDefaultStock() {
-      if (!confirm('Reset stocklist back to the original default vehicles?')) return;
-      const previousStock = JSON.parse(JSON.stringify(STOCK));
-      STOCK = JSON.parse(JSON.stringify(DEFAULT_STOCK));
-
-      const saved = await persistStock();
-      if (!saved) {
-        STOCK = previousStock;
-        return;
-      }
-
-      populateMakeDropdown();
-      renderStock();
-      renderAdminList();
-      startAddVehicle();
-      showToast('Stocklist reset to defaults & live.');
-    }
 
     // Keyboard shortcut: Ctrl+Shift+A or Cmd+Shift+A
     window.addEventListener('keydown', (e) => {
@@ -3387,5 +3389,53 @@
       if (window.location.hash === '#admin') triggerAdminAccess();
     });
   </script>
+
+<script id="clickcar-quality-layer">
+(() => {
+  const $ = (s, r=document) => r.querySelector(s);
+  const setMeta = (name, content, property=false) => {
+    const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;
+    let el = $(selector); if (!el) { el=document.createElement('meta'); property?el.setAttribute('property',name):el.setAttribute('name',name); document.head.appendChild(el); }
+    el.setAttribute('content', content);
+  };
+  const vehicleId = new URLSearchParams(location.search).get('vehicle');
+  if (vehicleId) {
+    const updateVehicleMeta = () => {
+      const stock = window.STOCK || [];
+      const car = stock.find(x => String(x.id) === vehicleId);
+      if (!car) return;
+      const title = `${car.year || ''} ${car.make || ''} ${car.model || ''} ${car.trim || ''} | ClickCar`.replace(/\s+/g,' ').trim();
+      const desc = String(car.description || car.tagline || `View this ${car.make} ${car.model} at ClickCar.`).replace(/<[^>]*>/g,' ').slice(0,155);
+      document.title=title; setMeta('description',desc); setMeta('og:title',title,true); setMeta('og:description',desc,true);
+      setMeta('og:url',location.href,true); setMeta('og:type','product',true);
+      const image=(car.images && car.images[0]) || car.image || 'https://click-car.co.uk/og-clickcar.svg'; setMeta('og:image',image,true);
+      let canonical=$('link[rel="canonical"]'); if(canonical) canonical.href=location.href;
+    };
+    document.addEventListener('DOMContentLoaded',()=>setTimeout(updateVehicleMeta,900));
+    window.addEventListener('load',()=>setTimeout(updateVehicleMeta,1200));
+  }
+  // Cookie consent: necessary storage only until a visitor chooses analytics.
+  const consentKey='clickcar_cookie_consent_v1';
+  const consent=localStorage.getItem(consentKey);
+  if(!consent){
+    const banner=document.createElement('section'); banner.id='cc-cookie-banner'; banner.setAttribute('role','dialog'); banner.setAttribute('aria-label','Cookie preferences');
+    banner.innerHTML='<div class="cc-cookie-inner"><div><strong>Cookie choices</strong><p>We use essential storage to make this website work. Optional analytics cookies will only be enabled if you agree. <a href="/privacy.html">Privacy policy</a>.</p></div><div class="cc-cookie-actions"><button type="button" data-choice="necessary">Essential only</button><button type="button" data-choice="all">Accept analytics</button></div></div>';
+    document.body.appendChild(banner);
+    banner.addEventListener('click',e=>{const b=e.target.closest('button[data-choice]');if(!b)return;localStorage.setItem(consentKey,b.dataset.choice);banner.remove();window.dispatchEvent(new CustomEvent('clickcar:cookie-consent',{detail:b.dataset.choice}));});
+  }
+  // Dark-mode preference, no dependency on external libraries.
+  const darkKey='clickcar_theme'; const applyTheme=v=>{document.documentElement.classList.toggle('cc-dark',v==='dark');};
+  applyTheme(localStorage.getItem(darkKey)||'light');
+  const themeBtn=document.createElement('button'); themeBtn.type='button'; themeBtn.className='cc-theme-toggle'; themeBtn.textContent=document.documentElement.classList.contains('cc-dark')?'☀ Light':'◐ Dark'; themeBtn.setAttribute('aria-label','Toggle dark mode');
+  themeBtn.addEventListener('click',()=>{const next=document.documentElement.classList.contains('cc-dark')?'light':'dark';localStorage.setItem(darkKey,next);applyTheme(next);themeBtn.textContent=next==='dark'?'☀ Light':'◐ Dark';});
+  document.body.appendChild(themeBtn);
+  // Accessible back-to-top control.
+  const topBtn=document.createElement('button');topBtn.className='cc-back-top';topBtn.type='button';topBtn.textContent='↑';topBtn.setAttribute('aria-label','Back to top');topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(topBtn);
+  window.addEventListener('scroll',()=>topBtn.classList.toggle('visible',window.scrollY>500),{passive:true});
+  // Ensure public enquiry/contact links use the dealership sales address.
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(/info@click-car\.co\.uk/i.test(a.href))a.href=a.href.replace(/info@click-car\.co\.uk/i,'sales@click-car.co.uk');});
+})();
+</script>
+
 </body>
 </html>

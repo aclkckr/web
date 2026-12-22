@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /#admin
+Disallow: /?admin
+Sitemap: https://click-car.co.uk/sitemap.xml
