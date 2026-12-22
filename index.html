@@ -2912,10 +2912,22 @@
           <div class="mt-3 grid gap-1 text-sm text-gray-700 sm:grid-cols-2"><p>Phone: ${c.phone?`<a class="font-bold text-teal-700" href="tel:${escapeHtml(c.phone)}">${escapeHtml(c.phone)}</a>`:'—'}</p><p>Email: ${c.email?`<a class="text-teal-700" href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`:'—'}</p><p>Vehicle price: ${v.price?formatGBP(v.price):'—'}</p><p>Reference: ${escapeHtml(l.externalId||l.id||'—')}</p></div>
           <p class="mt-2 whitespace-pre-wrap text-sm text-gray-600">${escapeHtml(l.message||l.enquiry||'No message supplied.')}</p>
           <div class="mt-3 grid gap-2 sm:grid-cols-[180px_1fr]"><select aria-label="Lead status" onchange="updateVehicleLeadStatus('${id}',this.value)" class="rounded-lg border px-2 py-2 text-xs">${options}</select><input id="leadNote-${escapeHtml(String(l.id))}" value="${escapeHtml(note)}" placeholder="Private admin notes" class="min-w-0 rounded-lg border px-3 py-2 text-xs" /></div>
-          <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="saveLeadNote('${id}')" class="rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white">Save notes</button>${c.email?`<a href="mailto:${escapeHtml(c.email)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Email customer</a>`:''}${c.phone?`<a href="tel:${escapeHtml(c.phone)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Call customer</a>`:''}<button type="button" onclick="preparePlatformReply('${id}')" class="rounded-lg border border-teal-200 px-3 py-2 text-xs font-bold text-teal-800">Prepare platform reply</button></div>
+          <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="saveLeadNote('${id}')" class="rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white">Save notes</button>${c.email?`<a href="mailto:${escapeHtml(c.email)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Email customer</a>`:''}${c.phone?`<a href="tel:${escapeHtml(c.phone)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Call customer</a>`:''}<button type="button" onclick="preparePlatformReply('${id}')" class="rounded-lg border border-teal-200 px-3 py-2 text-xs font-bold text-teal-800">Prepare platform reply</button><button type="button" onclick="deleteVehicleLead('${id}')" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete lead</button></div>
           ${l.replyDraft?`<div class="mt-3 rounded-lg bg-gray-50 p-3"><p class="text-[10px] font-bold uppercase text-gray-500">Saved reply draft · not sent</p><p class="mt-1 whitespace-pre-wrap text-xs text-gray-700">${escapeHtml(l.replyDraft)}</p></div>`:''}
         </article>`;
       }).join('');
+    }
+    async function deleteVehicleLead(id){
+      const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));
+      if(!lead)return;
+      const customer=lead.customer?.name||'this customer enquiry';
+      if(!confirm(`Permanently delete the lead for ${customer}? This cannot be undone.`))return;
+      try{
+        await adminApi(`/leads/${encodeURIComponent(id)}`,{method:'DELETE'});
+        vehicleLeadsCache=vehicleLeadsCache.filter(x=>String(x.id)!==String(id));
+        renderVehicleLeads();
+        showToast('Lead deleted.');
+      }catch(e){showToast(e.message);}
     }
     async function updateVehicleLeadStatus(id,status){try{const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));await adminApi('/leads',{method:'PUT',body:JSON.stringify({id,status,adminNotes:lead?.adminNotes||''})});if(lead)lead.status=status;renderVehicleLeads();showToast('Lead status updated.');}catch(e){showToast(e.message);}}
     async function saveLeadNote(id){const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));const field=document.getElementById('leadNote-'+id);if(!lead||!field)return;try{await adminApi('/leads',{method:'PUT',body:JSON.stringify({id,status:lead.status||'New',adminNotes:field.value})});lead.adminNotes=field.value;showToast('Private lead notes saved.');}catch(e){showToast(e.message);}}
@@ -2951,8 +2963,7 @@
           const done = d.logbookStatus === 'completed';
           return `<article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><div class="font-extrabold text-gray-900">${escapeHtml(d.customerName)} <span class="text-teal-700">· ${escapeHtml(d.reg)}</span></div><div class="text-sm text-gray-600">${escapeHtml(d.vehicle || '')}</div><div class="mt-1 text-xs text-gray-500">Invoice ${escapeHtml(d.invoiceNumber)} · Issued ${escapeHtml(String(d.invoiceIssuedAt).slice(0,10))}</div></div><span class="rounded-full px-3 py-1 text-xs font-extrabold ${done?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-700'}">${done?'COMPLETED':'NOT COMPLETED'}</span></div>
-            <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end"><label class="block text-xs font-bold text-gray-700">Logbook reference number (optional if photo supplied)<input id="logbook-${escapeHtml(d.id)}" value="${escapeHtml(d.logbookReference || '')}" placeholder="Enter reference number" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"></label><div class="flex flex-wrap gap-2">${done?`<button type="button" data-id="${escapeHtml(d.id)}" onclick="setLogbookStatus(this.dataset.id,false)" class="rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-800">Reopen</button>`:`<button type="button" data-id="${escapeHtml(d.id)}" onclick="saveLogbookReference(this.dataset.id)" class="rounded-lg bg-gray-800 px-3 py-2 text-xs font-bold text-white">Save number</button><button type="button" data-id="${escapeHtml(d.id)}" onclick="setLogbookStatus(this.dataset.id,true)" class="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Mark completed</button>`}</div></div>
-            <div class="mt-3 rounded-lg border border-dashed border-gray-300 p-3"><label class="block text-xs font-bold text-gray-700">Or upload a photo of the logbook<input id="logbook-photo-${escapeHtml(d.id)}" type="file" accept="image/jpeg,image/png,image/webp,image/avif" capture="environment" class="mt-2 block w-full text-xs" onchange="uploadLogbookPhoto('${escapeHtml(d.id)}',this)"></label><p class="mt-1 text-[11px] text-gray-500">Private staff evidence only · JPEG, PNG, WebP or AVIF · max 10 MB</p>${d.logbookPhotoKey?`<p class="mt-2 text-xs font-semibold text-emerald-700">Photo uploaded${d.logbookPhotoUploadedAt?' · '+escapeHtml(String(d.logbookPhotoUploadedAt).slice(0,10)):''}</p><button type="button" class="mt-1 text-xs font-bold text-teal-700 underline" onclick="viewLogbookPhoto('${escapeHtml(d.id)}')">View uploaded photo</button>`:''}</div>
+            <div class="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end"><label class="block text-xs font-bold text-gray-700">Logbook reference number<input id="logbook-${escapeHtml(d.id)}" value="${escapeHtml(d.logbookReference || '')}" placeholder="Enter reference number" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"></label><div class="flex flex-wrap gap-2">${done?`<button type="button" data-id="${escapeHtml(d.id)}" onclick="setLogbookStatus(this.dataset.id,false)" class="rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-800">Reopen</button>`:`<button type="button" data-id="${escapeHtml(d.id)}" onclick="saveLogbookReference(this.dataset.id)" class="rounded-lg bg-gray-800 px-3 py-2 text-xs font-bold text-white">Save reference</button><button type="button" data-id="${escapeHtml(d.id)}" onclick="setLogbookStatus(this.dataset.id,true)" class="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white">Mark completed</button>`}</div></div>
             ${done?`<p class="mt-2 text-xs text-emerald-700">Completed ${escapeHtml(d.logbookCompletedAt || '')} by ${escapeHtml(d.logbookCompletedBy || 'Staff')}</p>`:''}
           </article>`;
         }).join('');
@@ -2976,36 +2987,11 @@
       catch (e) { showToast(e.message || 'Could not save logbook reference.'); }
     }
 
-    async function uploadLogbookPhoto(id, input) {
-      const file = input?.files?.[0]; if (!file) return;
-      if (!r2SessionToken) { showToast('Please sign in again.'); return; }
-      if (file.size > 10 * 1024 * 1024) { showToast('Photo must be 10 MB or smaller.'); input.value=''; return; }
-      try {
-        const form = new FormData(); form.append('file', file); form.append('dealId', id);
-        const response = await fetch(`${R2_WORKER_URL.replace(/\/$/, '')}/deal-logbook-upload`, { method:'POST', headers:{ 'Authorization':`Bearer ${r2SessionToken}` }, body:form });
-        const result = await response.json(); if (!response.ok || !result.key) throw new Error(result.error || 'Photo upload failed.');
-        await workflowRequest(id, 'save-logbook-photo', { photoKey: result.key });
-        await refreshCompletedDeals(); showToast('Private logbook photo uploaded.');
-      } catch (e) { showToast(e.message || 'Could not upload logbook photo.'); input.value=''; }
-    }
-
-    async function viewLogbookPhoto(id) {
-      const deal = CUSTOMER_DEALS.find(x => String(x.id) === String(id)); if (!deal?.logbookPhotoKey) return;
-      try {
-        const response = await fetch(`${R2_WORKER_URL.replace(/\/$/, '')}/deal-logbook-image?key=${encodeURIComponent(deal.logbookPhotoKey)}`, { headers:{ 'Authorization':`Bearer ${r2SessionToken}` } });
-        if (!response.ok) throw new Error('Could not load private logbook photo.');
-        const blob = await response.blob(); const objectUrl = URL.createObjectURL(blob);
-        const win = window.open('', '_blank'); if (!win) { URL.revokeObjectURL(objectUrl); throw new Error('Allow pop-ups to view the photo.'); }
-        win.document.write(`<title>Private ClickCar logbook photo</title><img src="${objectUrl}" style="max-width:100%;height:auto;display:block;margin:auto">`);
-        win.addEventListener('beforeunload', () => URL.revokeObjectURL(objectUrl));
-      } catch (e) { showToast(e.message); }
-    }
-
     async function setLogbookStatus(id, complete) {
       const deal = CUSTOMER_DEALS.find(x => String(x.id) === String(id));
       if (!deal) { await refreshCompletedDeals(); return; }
       const ref = (document.getElementById('logbook-' + id)?.value || deal.logbookReference || '').trim();
-      if (complete && !ref && !deal.logbookPhotoKey) { showToast('Enter a reference number or upload a logbook photo first.'); return; }
+      if (complete && !ref) { showToast('Enter and save the logbook reference before completing it.'); return; }
       if (complete && !confirm('Mark this logbook as COMPLETED?')) return;
       try {
         await workflowRequest(id, complete ? 'complete-logbook' : 'reopen-logbook', complete ? { reference: ref } : {});
