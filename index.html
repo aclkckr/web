@@ -2912,10 +2912,38 @@
           <div class="mt-3 grid gap-1 text-sm text-gray-700 sm:grid-cols-2"><p>Phone: ${c.phone?`<a class="font-bold text-teal-700" href="tel:${escapeHtml(c.phone)}">${escapeHtml(c.phone)}</a>`:'—'}</p><p>Email: ${c.email?`<a class="text-teal-700" href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>`:'—'}</p><p>Vehicle price: ${v.price?formatGBP(v.price):'—'}</p><p>Reference: ${escapeHtml(l.externalId||l.id||'—')}</p></div>
           <p class="mt-2 whitespace-pre-wrap text-sm text-gray-600">${escapeHtml(l.message||l.enquiry||'No message supplied.')}</p>
           <div class="mt-3 grid gap-2 sm:grid-cols-[180px_1fr]"><select aria-label="Lead status" onchange="updateVehicleLeadStatus('${id}',this.value)" class="rounded-lg border px-2 py-2 text-xs">${options}</select><input id="leadNote-${escapeHtml(String(l.id))}" value="${escapeHtml(note)}" placeholder="Private admin notes" class="min-w-0 rounded-lg border px-3 py-2 text-xs" /></div>
-          <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="saveLeadNote('${id}')" class="rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white">Save notes</button>${c.email?`<a href="mailto:${escapeHtml(c.email)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Email customer</a>`:''}${c.phone?`<a href="tel:${escapeHtml(c.phone)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Call customer</a>`:''}<button type="button" onclick="preparePlatformReply('${id}')" class="rounded-lg border border-teal-200 px-3 py-2 text-xs font-bold text-teal-800">Prepare platform reply</button><button type="button" onclick="deleteVehicleLead('${id}')" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete lead</button></div>
+          <div class="mt-2 grid gap-2 sm:grid-cols-[1fr_auto]"><select id="leadVehicle-${escapeHtml(String(l.id))}" class="min-w-0 rounded-lg border px-3 py-2 text-xs"><option value="">Assign to stock vehicle…</option>${STOCK.map(car=>`<option value="${escapeHtml(car.id)}" ${String(l.assignedVehicleId||'')===String(car.id)?'selected':''}>${escapeHtml([car.reg,car.make,car.model].filter(Boolean).join(' · '))}</option>`).join('')}</select><button type="button" onclick="assignLeadVehicle('${id}')" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-800">Save vehicle</button></div>
+          ${l.assignedVehicle?`<p class="mt-1 text-xs font-semibold text-teal-800">Assigned: ${escapeHtml([l.assignedVehicle.reg,l.assignedVehicle.make,l.assignedVehicle.model].filter(Boolean).join(' · '))}</p>`:''}
+          <div class="mt-2 flex flex-wrap gap-2"><button type="button" onclick="importLeadCustomer('${id}')" class="rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white">Import customer to vehicle &amp; Customers</button><button type="button" onclick="saveLeadNote('${id}')" class="rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white">Save notes</button>${c.email?`<a href="mailto:${escapeHtml(c.email)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Email customer</a>`:''}${c.phone?`<a href="tel:${escapeHtml(c.phone)}" class="rounded-lg border px-3 py-2 text-xs font-bold text-gray-700">Call customer</a>`:''}<button type="button" onclick="preparePlatformReply('${id}')" class="rounded-lg border border-teal-200 px-3 py-2 text-xs font-bold text-teal-800">Prepare platform reply</button><button type="button" onclick="deleteVehicleLead('${id}')" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete lead</button></div>
           ${l.replyDraft?`<div class="mt-3 rounded-lg bg-gray-50 p-3"><p class="text-[10px] font-bold uppercase text-gray-500">Saved reply draft · not sent</p><p class="mt-1 whitespace-pre-wrap text-xs text-gray-700">${escapeHtml(l.replyDraft)}</p></div>`:''}
         </article>`;
       }).join('');
+    }
+    async function assignLeadVehicle(id){
+      const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));
+      const field=document.getElementById('leadVehicle-'+id);
+      if(!lead||!field)return;
+      try{
+        await adminApi('/leads',{method:'PUT',body:JSON.stringify({id,status:lead.status||'New',adminNotes:lead.adminNotes||'',assignedVehicleId:field.value})});
+        const car=STOCK.find(x=>String(x.id)===String(field.value));
+        lead.assignedVehicleId=field.value;
+        lead.assignedVehicle=car?{id:car.id,reg:car.reg,make:car.make,model:car.model}:null;
+        renderVehicleLeads();showToast(car?'Lead linked to stock vehicle.':'Vehicle assignment cleared.');
+      }catch(e){showToast(e.message);}
+    }
+    async function importLeadCustomer(id){
+      const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));
+      const vehicleId=document.getElementById('leadVehicle-'+id)?.value||lead?.assignedVehicleId||'';
+      if(!lead||!vehicleId){showToast('Assign the lead to a stock vehicle first.');return;}
+      if(!confirm(`Import ${lead.customer?.name||'this customer'} into Customers and link them to the selected vehicle?`))return;
+      try{
+        await adminApi('/lead-import',{method:'POST',body:JSON.stringify({leadId:id,vehicleId})});
+        await syncCustomerDealsWithCloud();
+        renderCustomerDealsList();
+        lead.assignedVehicleId=vehicleId;
+        lead.assignedVehicle=lead.assignedVehicle||null;
+        renderVehicleLeads();showToast('Customer imported and linked to the vehicle.');
+      }catch(e){showToast(e.message);}
     }
     async function deleteVehicleLead(id){
       const lead=vehicleLeadsCache.find(x=>String(x.id)===String(id));
@@ -3507,6 +3535,7 @@
             </div>
             <div class="mt-3 flex flex-wrap items-center justify-end gap-1.5 border-t border-gray-100 pt-2.5">
               <button type="button" onclick="editAdminVehicle('${safeId}')" class="rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-700 hover:bg-teal-100 hover:text-brand-teal">Edit</button>
+              <button type="button" onclick="manageVehicleLogbook('${safeId}')" class="rounded-lg bg-indigo-50 px-3 py-1.5 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100">Private logbook</button>
               <button type="button" onclick="editVehicleFinance('${safeId}')" class="rounded-lg bg-teal-50 px-3 py-1.5 text-[11px] font-bold text-teal-800 hover:bg-teal-100">Costs</button>
               <button type="button" onclick="toggleVehicleWebsiteVisibility('${safeId}')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold ${car.showOnWebsite === false ? 'bg-teal-100 text-teal-900' : 'bg-gray-100 text-gray-700'}">${car.showOnWebsite === false ? 'Show on website' : 'Hide from website'}</button>
               <button type="button" onclick="toggleVehicleReserved('${safeId}')" class="rounded-lg ${reserved ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-gray-100 text-gray-700 hover:bg-amber-100 hover:text-amber-900'} px-3 py-1.5 text-[11px] font-bold">${reserved ? 'Mark available' : 'Mark reserved'}</button>
@@ -3516,6 +3545,33 @@
       }).join('');
     }
 
+    const vehiclePrivateCache = new Map();
+    async function loadVehiclePrivate(id){
+      const data=await adminApi('/vehicle-private?vehicleId='+encodeURIComponent(id));
+      vehiclePrivateCache.set(String(id),data);return data;
+    }
+    async function manageVehicleLogbook(id){
+      const car=STOCK.find(x=>String(x.id)===String(id));if(!car)return;
+      try{
+        const data=await loadVehiclePrivate(id);
+        const ref=prompt(`Private logbook reference for ${car.reg||car.make+' '+car.model}:`,data.logbook_reference||'');
+        if(ref===null)return;
+        await adminApi('/vehicle-private',{method:'PUT',body:JSON.stringify({vehicleId:id,logbookReference:ref})});
+        if(!vehiclePrivateCache.has(String(id)))vehiclePrivateCache.set(String(id),{});
+        const current=vehiclePrivateCache.get(String(id));current.logbook_reference=ref;
+        const upload=confirm('Would you also like to upload or replace a photograph of this logbook?');
+        if(upload){
+          const picker=document.createElement('input');picker.type='file';picker.accept='image/jpeg,image/png,image/webp,image/avif';
+          picker.onchange=async()=>{const file=picker.files?.[0];if(!file)return;if(file.size>10*1024*1024){showToast('Photo must be 10 MB or smaller.');return;}
+            const form=new FormData();form.append('vehicleId',id);form.append('file',file);
+            const response=await fetch(`${R2_WORKER_URL.replace(/\/$/,'')}/vehicle-logbook-upload`,{method:'POST',headers:{Authorization:`Bearer ${r2SessionToken}`},body:form});
+            const result=await response.json().catch(()=>({}));if(!response.ok){showToast(result.error||'Photo upload failed.');return;}
+            await adminApi('/vehicle-private',{method:'PUT',body:JSON.stringify({vehicleId:id,logbookReference:ref,logbookPhotoKey:result.key})});
+            current.logbook_photo_key=result.key;showToast('Private logbook photo saved.');
+          };picker.click();
+        }else showToast('Private logbook reference saved.');
+      }catch(e){showToast(e.message||'Could not update private logbook details.');}
+    }
     async function toggleVehicleReserved(id) {
       const car = STOCK.find(item => String(item.id) === String(id));
       if (!car) return;
