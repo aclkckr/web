@@ -980,8 +980,8 @@
                 <p id="evLookupStatus" class="mt-1 text-xs text-gray-500" role="status">Enter a registration and select Find vehicle. Vehicle details are supplied by Experian.</p>
               </div>
               <div>
-                <label for="evYear" class="mb-1 block text-xs font-bold text-gray-700">Year *</label>
-                <input type="number" id="evYear" required min="1980" max="2028" placeholder="2018" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+                <label for="evRegistrationDate" class="mb-1 block text-xs font-bold text-gray-700">Date of registration *</label>
+                <input type="date" id="evRegistrationDate" required class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
               </div>
               <div>
                 <label for="evPrice" class="mb-1 block text-xs font-bold text-gray-700">Price (&pound;) *</label>
@@ -2863,7 +2863,12 @@
       setTimeout(()=>{
         const frame=document.getElementById('adminInvoiceFrame'); const doc=frame?.contentDocument;
         if(!doc) return;
-        Object.entries(inv.payload?.fields||{}).forEach(([key,value])=>{const el=doc.getElementById(key);if(el){if(el.type==='checkbox')el.checked=!!value;else el.value=value==null?'':String(value);}});
+        frame.contentWindow.currentSavedInvoiceId = inv.id;
+        if (typeof frame.contentWindow.loadSavedInvoiceIntoGenerator === 'function') {
+          frame.contentWindow.loadSavedInvoiceIntoGenerator(inv.payload || {}, inv.id);
+        } else {
+          Object.entries(inv.payload?.fields||{}).forEach(([key,value])=>{const el=doc.getElementById(key);if(el){if(el.type==='checkbox')el.checked=!!value;else el.value=value==null?'':String(value);}});
+        }
         ['calc','syncTermsPage','updateSuggestedFilename'].forEach(fn=>{if(typeof frame.contentWindow[fn]==='function')frame.contentWindow[fn]();});
       },250);
     }
@@ -2873,12 +2878,13 @@
       if(msg.type==='CLICKCAR_INVOICE_VEHICLE_LOOKUP') {
         const reg=String(msg.reg||'').replace(/\s+/g,'').toUpperCase();
         const vehicle=(STOCK||[]).find(v=>String(v.reg||'').replace(/\s+/g,'').toUpperCase()===reg);
-        event.source.postMessage({type:'CLICKCAR_INVOICE_VEHICLE_RESULT',vehicle:vehicle?{...vehicle,vin:vehicle.vin||vehicle.VIN||'',firstRegistrationDate:vehicle.firstRegistrationDate||vehicle.dateOfFirstRegistration||vehicle.first_reg||''}:null},'*');
+        event.source.postMessage({type:'CLICKCAR_INVOICE_VEHICLE_RESULT',vehicle:vehicle?{...vehicle,vin:vehicle.vin||vehicle.VIN||'',firstRegistrationDate:vehicle.registration_date||vehicle.registrationDate||vehicle.firstRegistrationDate||vehicle.dateOfFirstRegistration||vehicle.first_reg||''}:null},'*');
       }
       if(msg.type==='CLICKCAR_SAVE_SALES_INVOICE') {
         try {
           if(!ensureAdminSession()) throw new Error('Your admin session has expired. Sign in again.');
-          const res=await fetch(`${R2_WORKER_URL.replace(/\/$/,'')}/sales-invoices`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${r2SessionToken}`},body:JSON.stringify({payload:msg.payload})});
+          const editingId = msg.payload?.id || null;
+          const res=await fetch(`${R2_WORKER_URL.replace(/\/$/,'')}/sales-invoices`,{method:editingId?'PUT':'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${r2SessionToken}`},body:JSON.stringify(editingId?{id:editingId,payload:msg.payload}:{payload:msg.payload})});
           const result=await res.json().catch(()=>({}));
           if(!res.ok) throw new Error(result.error||'Server rejected the invoice.');
           event.source.postMessage({type:'CLICKCAR_INVOICE_SAVE_RESULT',success:true},'*');
@@ -3854,7 +3860,7 @@
         const setIfValue = (id, value) => { if (value !== null && value !== undefined && String(value).trim()) document.getElementById(id).value = value; };
         setIfValue('evReg', data.reg || reg);
         setIfValue('evMake', data.make); setIfValue('evModel', data.model);
-        setIfValue('evYear', data.year); setIfValue('evColour', data.colour);
+        setIfValue('evRegistrationDate', data.registrationDate || (data.year ? `${data.year}-01-01` : '')); setIfValue('evColour', data.colour);
         setIfValue('evFuel', data.fuel); setIfValue('evTransmission', data.transmission);
         // DVLA model description is supplied as the model; trim stays editable because it may not be separately identified.
         status.textContent = `Details found${data.vin ? ' · VIN returned' : ''}. Check the details and enter the trim, mileage and price.`;
@@ -3881,7 +3887,7 @@
       document.getElementById('evModel').value = car.model || '';
       document.getElementById('evTrim').value = car.trim || '';
       document.getElementById('evReg').value = car.reg || '';
-      document.getElementById('evYear').value = car.year || '';
+      document.getElementById('evRegistrationDate').value = car.registration_date || car.registrationDate || (car.year ? `${car.year}-01-01` : '');
       document.getElementById('evPrice').value = car.price || '';
       document.getElementById('evMileage').value = car.mileage || '';
       document.getElementById('evColour').value = car.colour || '';
@@ -3913,7 +3919,8 @@
         model: document.getElementById('evModel').value.trim(),
         trim: document.getElementById('evTrim').value.trim(),
         reg: document.getElementById('evReg').value.trim().toUpperCase(),
-        year: Number(document.getElementById('evYear').value),
+        year: Number((document.getElementById('evRegistrationDate').value || '').slice(0,4)),
+        registrationDate: document.getElementById('evRegistrationDate').value,
         price: Number(document.getElementById('evPrice').value),
         mileage: Number(document.getElementById('evMileage').value),
         colour: document.getElementById('evColour').value.trim(),
