@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="ClickCar's vehicle returns, faults, repairs and refunds policy, including vehicle reservations, home viewing, delivery and customer statutory rights.">
+  <meta name="theme-color" content="#102a36">
+  <title>Vehicle Returns, Faults, Repairs &amp; Refunds | ClickCar</title>
+  <!-- Set this canonical URL to the final live page URL if your website uses a different route. -->
+  <link rel="canonical" href="https://www.click-car.co.uk/vehicle-returns-and-faults">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a36;
+      --navy-2: #173b49;
+      --teal: #18a6a0;
+      --teal-dark: #087f7b;
+      --ink: #1d2933;
+      --muted: #667580;
+      --line: #e4eaed;
+      --paper: #ffffff;
+      --wash: #f3f7f8;
+      --soft-teal: #e9f7f6;
+      --radius: 18px;
+      --shadow: 0 16px 44px rgba(16,42,54,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--navy); }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--teal);
+    }
+    .topbar-inner {
+      width: min(100% - 36px, 1040px);
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.55rem;
+      font-weight: 850;
+      letter-spacing: -.055em;
+    }
+    .brand span { color: #55d2ca; }
+    .top-contact {
+      color: #e8f3f5;
+      font-size: .9rem;
+      text-decoration: none;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: clamp(42px, 7vw, 76px) 18px 62px;
+    }
+    .hero-inner { width: min(100%, 900px); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #79e0d9;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--teal);
+    }
+    h1 {
+      max-width: 760px;
+      margin: 13px 0 14px;
+      font-size: clamp(2rem, 5.4vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0;
+      color: #d2e1e5;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 25px;
+      color: #c0d4d9;
+      font-size: .88rem;
+    }
+    .layout {
+      width: min(100% - 36px, 1040px);
+      margin: -28px auto 64px;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .contents, .policy, .contact-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contents {
+      padding: 22px 18px;
+      position: sticky;
+      top: 18px;
+    }
+    .contents h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: .95rem;
+      letter-spacing: -.01em;
+    }
+    .contents ol { margin: 0; padding-left: 19px; }
+    .contents li { padding: 4px 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+    .contents a { color: #40545e; text-decoration: none; }
+    .contents a:hover { color: var(--teal-dark); text-decoration: underline; }
+    .policy { padding: clamp(22px, 4.5vw, 48px); }
+    .intro-note {
+      background: var(--soft-teal);
+      border-left: 4px solid var(--teal);
+      padding: 17px 19px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 30px;
+      color: #24434a;
+    }
+    .intro-note strong { color: var(--navy); }
+    section { padding: 0 0 24px; margin: 0 0 25px; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    section h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.2rem, 2.5vw, 1.48rem);
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+    section h3 {
+      margin: 20px 0 8px;
+      color: var(--navy-2);
+      font-size: 1.02rem;
+      line-height: 1.4;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin: 5px 0; padding-left: 2px; }
+    .key-statement {
+      margin: 16px 0;
+      padding: 17px 19px;
+      background: #f0f8f8;
+      border: 1px solid #cfe9e7;
+      border-radius: 12px;
+      color: var(--navy);
+      font-weight: 750;
+    }
+    .contact-card {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--navy);
+      color: #fff;
+    }
+    .contact-card h2 { margin: 0 0 7px; font-size: 1.35rem; }
+    .contact-card p { color: #c9dadd; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .contact-links a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      border-radius: 9px;
+      background: var(--teal);
+      color: #062e32;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .contact-links a.secondary {
+      background: transparent;
+      border: 1px solid #52717b;
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 0 18px 34px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    @media (max-width: 780px) {
+      .topbar-inner { min-height: 66px; }
+      .top-contact { font-size: .82rem; }
+      .layout { grid-template-columns: 1fr; margin-top: -22px; gap: 14px; }
+      .contents { position: static; padding: 18px 20px; }
+      .contents ol { columns: 2; column-gap: 24px; }
+      .contents li { break-inside: avoid; }
+      .policy { padding: 24px 20px; }
+    }
+    @media (max-width: 430px) {
+      .topbar-inner { width: min(100% - 28px, 1040px); }
+      .brand { font-size: 1.35rem; }
+      .top-contact { max-width: 135px; white-space: normal; text-align: right; line-height: 1.3; }
+      .layout { width: min(100% - 22px, 1040px); }
+      .contents ol { columns: 1; }
+      .hero { padding-bottom: 52px; }
+      .meta { gap: 6px 14px; }
+      .contact-links { display: grid; grid-template-columns: 1fr; }
+      .contact-links a { width: 100%; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .hero { background: #fff; color: #111; }
+      .hero p, .meta, .top-contact { color: #333; }
+      .layout { display: block; width: 100%; margin: 0; }
+      .contents { display: none; }
+      .policy, .contact-card { box-shadow: none; border: 0; }
+      .contact-card { background: #fff; color: #111; padding-left: 0; }
+      .contact-card p { color: #333; }
+      .contact-links { display: none; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://www.click-car.co.uk" aria-label="ClickCar home">Click<span>Car</span></a>
+      <a class="top-contact" href="tel:01924209986">Call 01924 209986</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Customer information</div>
+      <h1>Vehicle Returns, Faults, Repairs &amp; Refunds Policy</h1>
+      <p>Our approach to vehicle preparation, reporting faults, repairs, reservations, home viewing, delivery and refunds.</p>
+      <div class="meta">
+        <span>ClickCar</span>
+        <span>Effective date: [Insert publication date]</span>
+        <span>Consumer rights protected</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="layout">
+    <nav class="contents" aria-label="Policy contents">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#condition">Vehicle condition &amp; PDI</a></li>
+        <li><a href="#first-30-days">First 30 days</a></li>
+        <li><a href="#after-30-days">Faults after 30 days</a></li>
+        <li><a href="#refunds">Refunds &amp; deductions</a></li>
+        <li><a href="#reporting">Reporting faults</a></li>
+        <li><a href="#driving">Continued driving</a></li>
+        <li><a href="#third-party">Third-party repairs</a></li>
+        <li><a href="#diesel">Diesel &amp; emissions</a></li>
+        <li><a href="#change-mind">Change of mind</a></li>
+        <li><a href="#reservations">Reservations &amp; delivery</a></li>
+        <li><a href="#distance">Distance/off-premises sales</a></li>
+        <li><a href="#responsibilities">Customer responsibilities</a></li>
+        <li><a href="#contact">Contact ClickCar</a></li>
+        <li><a href="#statutory-rights">Statutory rights</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <article class="policy">
+        <div class="intro-note">
+          <strong>Our inspection-before-purchase process:</strong>
+          ClickCar does not collect or transfer the vehicle purchase funds, whether at the dealership or on delivery, until the customer has personally viewed and test-driven the vehicle and expressly agreed to proceed with the purchase.
+        </div>
+
+        <section id="condition">
+          <h2>1. Vehicle Condition, Preparation and Pre-Delivery Inspection</h2>
+          <p>At ClickCar, we aim to ensure that every vehicle is prepared and presented to a satisfactory standard before being supplied to a customer.</p>
+          <p>Vehicles undergo a pre-delivery inspection (PDI) before collection or delivery. This inspection is intended to identify obvious faults, defects or safety concerns and to confirm that the vehicle is prepared for handover.</p>
+          <p>A PDI is a record of the checks carried out at the time. It does not guarantee that a vehicle is free from every possible fault, nor does it remove or limit a customer's statutory rights.</p>
+          <p>All used vehicles are sold taking account of their age, mileage, price, service history, condition and any information specifically disclosed to the customer before purchase.</p>
+          <p>Customers are encouraged to inspect the vehicle, ask questions and take a test drive before agreeing to purchase.</p>
+        </section>
+
+        <section id="first-30-days">
+          <h2>2. The First 30 Days – Short-Term Right to Reject</h2>
+          <p>Under the Consumer Rights Act 2015, a customer may have a statutory short-term right to reject a vehicle within 30 days of taking ownership if the vehicle does not conform to the contract.</p>
+          <p>This may include circumstances where the vehicle is not of satisfactory quality, is not fit for a purpose made known to the seller, or is not as described.</p>
+          <p>A fault does not have to make a vehicle completely unroadworthy or cause a catastrophic failure for statutory rights to apply.</p>
+          <p>If a customer believes that a vehicle has a fault, they should contact ClickCar as soon as reasonably possible, explaining the issue and providing any available supporting information.</p>
+          <p>Where a valid short-term right to reject applies, the customer may be entitled to a full refund in accordance with the law. ClickCar will not apply a deduction for use or mileage to a valid rejection under the first 30-day short-term right to reject.</p>
+          <p>Each case will be considered on its facts and in accordance with the customer's statutory rights.</p>
+        </section>
+
+        <section id="after-30-days">
+          <h2>3. Faults After the First 30 Days</h2>
+          <p>If a fault becomes apparent after the first 30 days, the customer's rights will depend on the circumstances and the applicable consumer legislation.</p>
+          <p>Where a fault is reported within the first six months after delivery, the law generally presumes that the fault was present or developing at the time of delivery unless ClickCar can establish otherwise, or the presumption is inconsistent with the nature of the goods or the fault.</p>
+          <p>Where a vehicle does not conform to the contract, ClickCar will generally be entitled to an opportunity to repair or replace it, where appropriate and in accordance with the Consumer Rights Act 2015.</p>
+          <p>ClickCar will normally seek to arrange one reasonable repair opportunity for the relevant fault. The repair must be carried out within a reasonable time and without significant inconvenience to the customer.</p>
+          <p>If the repair is unsuccessful, the fault reoccurs, or the applicable legal requirements for a repair are not met, the customer may become entitled to a price reduction or final right to reject the vehicle.</p>
+          <p>There are circumstances in which a customer may be entitled to reject without first accepting a repair. ClickCar will consider the customer's legal rights and the particular circumstances of each case.</p>
+          <p>Nothing in this policy removes or restricts any statutory remedy available to a customer.</p>
+        </section>
+
+        <section id="refunds">
+          <h2>4. Refunds and Deductions for Vehicle Use</h2>
+          <p>Where a customer is legally entitled to a refund following rejection of a vehicle, ClickCar will calculate the refund in accordance with the applicable legislation.</p>
+          <p>For a valid rejection within the first 30 days, no deduction for use or mileage will be made.</p>
+          <p>Where a final right to reject applies after the first 30 days, the Consumer Rights Act 2015 allows a deduction for use of a motor vehicle in circumstances where the law permits it.</p>
+          <p>ClickCar may consider a reasonable deduction reflecting the customer's use of the vehicle. As an indication, ClickCar may consider a figure of £0.40 per mile driven after delivery, where legally permissible and appropriate to the circumstances.</p>
+          <p>This figure is indicative only and is not an automatic charge or a fixed penalty. Any deduction must be lawful, reasonable and calculated in accordance with the customer's statutory rights.</p>
+          <p>ClickCar will take account of the circumstances, the nature of the fault, the vehicle's use and the relevant legal requirements. No deduction will be made where the law does not permit one.</p>
+        </section>
+
+        <section id="reporting">
+          <h2>5. Reporting Faults and Arranging Inspections</h2>
+          <p>Customers should report any suspected fault to ClickCar as soon as reasonably possible.</p>
+          <p>When reporting a fault, customers should provide as much information as possible, including:</p>
+          <ul>
+            <li>Vehicle registration.</li>
+            <li>Date the issue first became apparent.</li>
+            <li>A description of the symptoms.</li>
+            <li>Any dashboard warning lights or messages.</li>
+            <li>Photographs, videos or diagnostic reports, where available.</li>
+            <li>Details of any recovery or repair work already undertaken.</li>
+          </ul>
+          <p>ClickCar may reasonably request an opportunity to inspect the vehicle and investigate the reported issue before agreeing the appropriate remedy.</p>
+          <p>Where appropriate, ClickCar may arrange an inspection by a suitably qualified repairer or specialist.</p>
+          <p>Customers should cooperate with reasonable inspection arrangements so that the cause of the issue can be established.</p>
+          <p>ClickCar will not use an inspection request to delay or frustrate a valid statutory remedy.</p>
+
+          <h3 id="driving">5.1 Continued Driving After a Fault Becomes Apparent</h3>
+          <p>If a warning light, unusual noise, loss of performance, overheating, fluid leak or other fault becomes apparent, the customer should stop driving as soon as it is safe to do so if continuing could create a safety risk or cause further damage.</p>
+          <p>Customers should not continue using a vehicle where it is unsafe or where they have been advised that continued driving may worsen the problem.</p>
+          <p>The customer should contact ClickCar for guidance. Where necessary, the vehicle should be recovered rather than driven.</p>
+
+          <h3>5.2 Additional Damage Caused by Continued Use</h3>
+          <p>Where a customer continues to drive a vehicle after becoming aware of a fault, despite a reasonable warning that doing so may cause further damage or create a safety risk, ClickCar may consider whether any additional damage was caused or contributed to by that continued use.</p>
+          <p>If evidence establishes that additional damage resulted from the customer's actions or failure to take reasonable precautions, ClickCar may distinguish that additional damage from the original fault when assessing responsibility and any remedy.</p>
+          <p>For example, an original mechanical fault and subsequent damage caused by continued driving may need to be considered separately.</p>
+          <p>ClickCar will not automatically reject a claim for an original fault simply because the vehicle was driven after the issue first appeared. Each issue will be assessed on the available evidence and in accordance with the customer's statutory rights.</p>
+        </section>
+
+        <section id="third-party">
+          <h2>6. Third-Party Repairs and Warranty Claims</h2>
+          <p>Customers should contact ClickCar before arranging non-urgent repairs or authorising a third party to carry out work on a vehicle where they believe the issue may be covered by their statutory rights or a warranty supplied with the vehicle.</p>
+          <p>Where a warranty applies, customers should also follow the warranty provider's reasonable notification and authorisation requirements.</p>
+          <p>This allows ClickCar and, where applicable, the warranty provider to:</p>
+          <ul>
+            <li>Understand the reported fault.</li>
+            <li>Arrange an appropriate inspection.</li>
+            <li>Establish the cause of the issue.</li>
+            <li>Agree an appropriate repair route.</li>
+            <li>Avoid unnecessary or duplicated repair costs.</li>
+          </ul>
+          <p>Except where urgent action is reasonably necessary to protect safety or prevent further damage, customers should give ClickCar a reasonable opportunity to inspect and arrange an appropriate repair before incurring third-party repair costs.</p>
+          <p>ClickCar cannot guarantee reimbursement for repairs arranged without prior notification or authorisation. Any request for reimbursement will be considered on its individual circumstances and applicable legal obligations.</p>
+          <p>A failure to follow a warranty process does not, by itself, remove statutory consumer rights.</p>
+          <p>Nothing in this section prevents a customer from taking reasonable emergency action where necessary for safety or to prevent further damage.</p>
+        </section>
+
+        <section id="diesel">
+          <h2>7. Diesel Vehicles, DPF, EGR and Emissions Systems</h2>
+          <p>Customers purchasing diesel vehicles should consider whether the vehicle is suitable for their intended use.</p>
+          <p>Diesel vehicles fitted with a diesel particulate filter (DPF) and related emissions equipment may require appropriate driving conditions to allow regeneration.</p>
+          <p>Repeated short journeys, prolonged low-speed use and certain driving patterns can prevent successful DPF regeneration and may contribute to blockages or related problems.</p>
+          <p>Customers should familiarise themselves with the manufacturer's guidance and warning indicators for the vehicle.</p>
+          <p>ClickCar cannot accept responsibility for faults or damage caused by misuse, neglect, inappropriate use or failure to follow reasonable manufacturer guidance after purchase, where the evidence establishes that the customer's actions caused the issue.</p>
+          <p>However, this section does not exclude responsibility for an original or developing fault for which ClickCar is legally responsible under the Consumer Rights Act 2015 or other applicable legislation.</p>
+          <p>Each complaint will be assessed on its individual facts and evidence.</p>
+        </section>
+
+        <section id="change-mind">
+          <h2>8. No Voluntary Change-of-Mind Returns or Exchanges</h2>
+          <p>ClickCar does not offer a general voluntary change-of-mind return or exchange scheme for vehicles purchased at the dealership.</p>
+          <p>Customers are therefore encouraged to take the opportunity to inspect and test-drive a vehicle and ask any questions before agreeing to purchase.</p>
+          <p>This policy does not affect any statutory cancellation rights that may apply to a distance or off-premises contract, nor does it affect a customer's statutory rights where a vehicle is faulty, not as described or otherwise does not conform to the contract.</p>
+          <p>Any rights relating to a reservation, home-viewing or delivery arrangement will be explained in the relevant booking terms.</p>
+        </section>
+
+        <section id="reservations">
+          <h2>9. Vehicle Reservations, Home Viewing, Delivery and Payment</h2>
+          <p>Customers may reserve a vehicle online, by telephone or through another agreed booking method by paying a reservation fee.</p>
+          <p>Where applicable, a separate delivery or home-viewing charge may also be payable.</p>
+          <p>These payments are for reserving the vehicle and arranging the agreed viewing or delivery service. They are not a part-payment of the vehicle purchase price and do not, by themselves, mean that the customer has purchased the vehicle.</p>
+          <div class="key-statement">ClickCar does not collect or transfer the vehicle purchase funds, whether at the dealership or on delivery, until the customer has personally viewed and test-driven the vehicle and expressly agreed to proceed with the purchase.</div>
+          <p>This process applies equally to customers who:</p>
+          <ul>
+            <li>Visit ClickCar's dealership to view and test-drive a vehicle.</li>
+            <li>Arrange for a vehicle to be delivered to their home for viewing and test-driving.</li>
+            <li>Initially reserve a vehicle online or by telephone.</li>
+          </ul>
+          <p>For home-viewing appointments, ClickCar may arrange delivery of the vehicle to the customer's address. The customer will have the opportunity to:</p>
+          <ul>
+            <li>Personally inspect the vehicle and complete a walk-around.</li>
+            <li>Assess its general condition and specification.</li>
+            <li>Ask questions about its history, condition and features.</li>
+            <li>Undertake an appropriate test drive, subject to insurance and other applicable requirements.</li>
+            <li>Decide whether they are satisfied and wish to proceed with the purchase.</li>
+          </ul>
+          <p><strong>The customer is under no obligation to purchase the vehicle simply because they have paid a reservation fee or a home-viewing or delivery charge.</strong></p>
+          <p>If the customer decides not to proceed after viewing and test-driving the vehicle, no vehicle purchase balance will be payable and the vehicle purchase will not be completed.</p>
+          <p>The reservation fee and any delivery or home-viewing charge will be subject to the terms clearly provided to the customer when the booking is made. Those terms will explain the circumstances in which each payment is refundable or may be retained, including what happens if the customer decides not to proceed.</p>
+          <p>Once the customer has viewed and test-driven the vehicle and expressly agreed to purchase it, the vehicle sales documentation will be completed and payment arrangements for the vehicle will be made.</p>
+          <p>Nothing in this section excludes any statutory cancellation, refund or other consumer rights applicable to the reservation, delivery or vehicle purchase arrangements.</p>
+        </section>
+
+        <section id="distance">
+          <h2>10. Distance and Off-Premises Viewing and Sales Arrangements</h2>
+          <p>ClickCar offers customers the opportunity to reserve vehicles remotely and, where agreed, arrange home viewing and delivery.</p>
+          <p>The purpose of this service is to allow customers to inspect and test-drive a vehicle before making a final purchasing decision.</p>
+          <p>A reservation and viewing arrangement is separate from the vehicle purchase itself. The payment of a reservation fee or delivery charge does not mean that the customer has paid for or completed the purchase of the vehicle.</p>
+          <p>ClickCar's intended sales process is that the vehicle purchase is not concluded until the customer has personally viewed and test-driven the vehicle and expressly agreed to proceed.</p>
+          <p>This applies whether the customer attends the dealership or views the vehicle at their home.</p>
+          <p>The legal classification of a transaction depends on the actual circumstances, including when and where a binding purchase contract is concluded. Where a vehicle purchase contract is concluded remotely or at the customer's home, applicable distance-selling or off-premises consumer protection legislation may apply.</p>
+          <p>Where such legislation applies, ClickCar will provide the required pre-contract information and honour all applicable statutory cancellation rights.</p>
+          <p>ClickCar does not use its reservation, delivery or home-viewing process to exclude or avoid consumer protection legislation.</p>
+        </section>
+
+        <section id="responsibilities">
+          <h2>11. Customer Responsibilities</h2>
+          <p>Customers are expected to:</p>
+          <ul>
+            <li>Provide accurate information when reporting a fault.</li>
+            <li>Stop driving where continuing would be unsafe or could cause further damage.</li>
+            <li>Contact ClickCar promptly when a fault becomes apparent.</li>
+            <li>Allow reasonable access to inspect a vehicle where required.</li>
+            <li>Follow reasonable manufacturer guidance for the operation and maintenance of the vehicle.</li>
+            <li>Keep any relevant service records, repair invoices, diagnostic reports and supporting evidence.</li>
+            <li>Follow any applicable warranty notification and authorisation requirements.</li>
+          </ul>
+          <p>These responsibilities are intended to help establish the cause of a fault and ensure that issues are dealt with fairly and efficiently.</p>
+          <p>They do not remove or restrict any statutory consumer rights.</p>
+        </section>
+
+        <section id="contact">
+          <h2>12. Contacting ClickCar</h2>
+          <p>If you experience a problem with a vehicle purchased from ClickCar, or wish to discuss a reservation, repair, return or refund, please contact us using the details below.</p>
+          <p><strong>ClickCar</strong><br>
+          Email: <a href="mailto:sales@click-car.co.uk">sales@click-car.co.uk</a><br>
+          Telephone: <a href="tel:01924209986">01924 209986</a><br>
+          Website: <a href="https://www.click-car.co.uk">www.click-car.co.uk</a></p>
+          <p>When contacting us about a vehicle fault, please include the vehicle registration and a clear description of the issue.</p>
+          <p>We will review the information provided and advise you of the appropriate next steps.</p>
+        </section>
+
+        <section id="statutory-rights">
+          <h2>13. Your Statutory Rights</h2>
+          <p>This policy is intended to explain ClickCar's approach to vehicle faults, repairs, returns and refunds.</p>
+          <p>Nothing in this policy is intended to exclude, restrict or limit any rights or remedies that a customer has under the Consumer Rights Act 2015, the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, or any other applicable consumer protection legislation.</p>
+          <p>Where this policy and a customer's statutory rights differ, the customer's statutory rights will take precedence.</p>
+          <p>Customers who have concerns about a vehicle are encouraged to contact ClickCar so that the matter can be reviewed and an appropriate resolution considered.</p>
+        </section>
+
+        <aside class="contact-card" aria-label="ClickCar contact details">
+          <h2>Need to speak to ClickCar?</h2>
+          <p>Contact our team about a vehicle fault, reservation, repair, return or refund.</p>
+          <div class="contact-links">
+            <a href="tel:01924209986">Call 01924 209986</a>
+            <a class="secondary" href="mailto:sales@click-car.co.uk">Email sales@click-car.co.uk</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> ClickCar. All rights reserved.</p>
+    <p>Unit 16, Bankfield Business Park, Mirfield, West Yorkshire, WF14 9DQ.</p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
