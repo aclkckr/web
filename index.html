@@ -880,6 +880,7 @@
             <button type="button" id="adminTabLeadsBtn" onclick="switchAdminTab('leads')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Vehicle Enquiries</button>
             <button type="button" id="adminTabFinanceBtn" onclick="switchAdminTab('finance')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Stock Finance</button>
             <button type="button" id="adminTabSocialBtn" onclick="switchAdminTab('social')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Social Studio</button>
+            <button type="button" id="adminTabAutoTraderBtn" onclick="switchAdminTab('autotrader')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Auto Trader Access</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1101,6 +1102,12 @@
  <section class="rounded-2xl border bg-white p-4 lg:col-span-3"><div class="flex items-center justify-between"><h3 class="font-extrabold">Campaign workspace</h3><span id="socialCampaignCount" class="text-xs text-gray-500">0 campaigns</span></div><div id="socialCampaignList" class="mt-3 space-y-3"><p class="text-sm text-gray-500">Loading saved campaigns…</p></div></section></div>
  <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Content rules:</strong> Use genuine stock photos and walkaround footage only. No generated vehicle imagery or retouching. Captions must only state facts present in the vehicle record. Dewsbury and Batley are excluded from local hashtags. Standard reel target: 15–20 seconds. Main admin approval will be required before publishing.</div>
  </div>
+<div id="adminTabAutoTrader" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Portal connection</p><h2 class="text-2xl font-black text-gray-900">Auto Trader Access</h2><p class="mt-1 text-sm text-gray-600">Daily portal sign-in check with a secure manual 2FA hand-off.</p></div><button onclick="loadAutoTraderAccess()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh status</button></div>
+  <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">CONNECTION STATUS</p><p id="atAccessStatus" class="mt-2 text-lg font-extrabold text-gray-900">Not checked</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST CHECK</p><p id="atAccessChecked" class="mt-2 text-sm font-bold text-gray-900">—</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST SUCCESS</p><p id="atAccessSuccess" class="mt-2 text-sm font-bold text-gray-900">—</p></div></div>
+  <section class="rounded-2xl border bg-white p-5"><h3 class="font-extrabold">Verification required</h3><p id="atAccessMessage" class="mt-1 text-sm text-gray-600">If Auto Trader requests 2FA, enter the code sent to your mobile here. Codes are not saved.</p><div class="mt-4 flex flex-wrap gap-2"><input id="atTwoFactorCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter 2FA code" class="w-full max-w-xs rounded-xl border border-gray-300 px-3 py-2.5 text-sm"><button onclick="submitAutoTrader2FA()" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Submit code</button><button onclick="startAutoTraderLogin()" class="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold">Try login now</button></div><p id="atAccessError" class="mt-3 hidden text-sm font-semibold text-red-700"></p></section>
+  <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Interim integration:</strong> Browser Run sessions are temporary. A 2FA challenge must be completed promptly (within the displayed verification window). This checks and authenticates the portal; it does not yet extract Retail Rating or comparable listings. The official Auto Trader API remains the preferred long-term data connection.</div>
+</div>
 <div id="adminTabLeads" class="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 p-4 sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><h3 class="text-base font-extrabold text-gray-900">Leads &amp; Enquiries</h3><p class="text-xs text-gray-500">One inbox for ClickCar, Auto Trader, Cazoo, eBay, Meta and Google leads.</p></div>
@@ -2907,7 +2914,7 @@
     });
 
     function switchAdminTab(tab) {
-      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social'];
+      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social', 'autotrader'];
       tabs.forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         const el = document.getElementById('adminTab' + cap);
@@ -2944,11 +2951,25 @@
         loadVehicleFinanceAdmin();
       } else if (tab === 'social') {
         loadSocialCampaigns();
+      } else if (tab === 'autotrader') {
+        loadAutoTraderAccess();
       } else if (tab === 'invoice') {
         ensureInvoiceFrame();
         if (invoiceFrameLoaded && pendingInvoicePrefill) applyPendingInvoicePrefill();
       }
     }
+
+    async function loadAutoTraderAccess(){
+      const statusEl=document.getElementById('atAccessStatus'); if(!statusEl)return;
+      const err=document.getElementById('atAccessError'); if(err){err.classList.add('hidden');err.textContent='';}
+      try{const data=await adminApi('/autotrader/access/status');const st=data.state||{};const labels={not_checked:'Not checked',logged_in:'Portal login confirmed',awaiting_2fa:'Waiting for your 2FA code',login_attention:'Login needs attention',error:'Connection error'};statusEl.textContent=labels[st.status]||st.status||'Unknown';
+        document.getElementById('atAccessChecked').textContent=st.lastCheckedAt?new Date(st.lastCheckedAt).toLocaleString('en-GB'):'—';
+        document.getElementById('atAccessSuccess').textContent=st.lastSuccessAt?new Date(st.lastSuccessAt).toLocaleString('en-GB'):'—';
+        document.getElementById('atAccessMessage').textContent=st.status==='awaiting_2fa'?'Auto Trader is waiting for the verification code sent to your mobile. Enter it below before the challenge expires.':(st.lastError||'If Auto Trader requests 2FA, enter the code sent to your mobile here.');
+      }catch(e){statusEl.textContent='Unable to load';if(err){err.textContent=e.message;err.classList.remove('hidden');}}
+    }
+    async function startAutoTraderLogin(){const err=document.getElementById('atAccessError');try{if(err){err.classList.add('hidden');err.textContent='';}document.getElementById('atAccessStatus').textContent='Starting login…';const data=await adminApi('/autotrader/access/start',{method:'POST',body:'{}'});document.getElementById('atAccessMessage').textContent=data.message||'Login check started.';await loadAutoTraderAccess();}catch(e){if(err){err.textContent=e.message;err.classList.remove('hidden');}await loadAutoTraderAccess();}}
+    async function submitAutoTrader2FA(){const code=document.getElementById('atTwoFactorCode').value.trim();const err=document.getElementById('atAccessError');try{if(err){err.classList.add('hidden');err.textContent='';}if(!code)throw new Error('Enter the verification code sent to your mobile.');const data=await adminApi('/autotrader/access/2fa',{method:'POST',body:JSON.stringify({code})});document.getElementById('atTwoFactorCode').value='';document.getElementById('atAccessMessage').textContent=data.message||'Verification submitted.';await loadAutoTraderAccess();}catch(e){if(err){err.textContent=e.message;err.classList.remove('hidden');}}}
 
     const VEHICLE_FINANCE_API = `${R2_WORKER_URL.replace(/\/$/, '')}/vehicle-finance`;
     const vehicleFinanceCache = new Map();
