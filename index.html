@@ -2916,7 +2916,7 @@
     function switchAdminTab(tab) {
       const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social', 'autotrader'];
       tabs.forEach(t => {
-        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        const cap = t === 'autotrader' ? 'AutoTrader' : t.charAt(0).toUpperCase() + t.slice(1);
         const el = document.getElementById('adminTab' + cap);
         const btn = document.getElementById('adminTab' + cap + 'Btn');
         const hdr = document.getElementById('admin' + cap + 'HeaderActions');
