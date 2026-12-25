@@ -270,6 +270,11 @@
 .cc-dark .cc-custom-card{background:#102321!important}
 </style>
 
+
+<style id="clickcar-admin-sidebar-social">
+@media(min-width:1024px){#adminPortalModal>div{position:relative!important;padding-left:258px!important}#adminPortalModal>div>div:first-child{position:absolute!important;inset:0 auto 0 0!important;width:258px!important;height:100%!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:18px!important;padding:24px 16px!important;background:#111827!important;border-right:1px solid #263548!important}#adminPortalModal>div>div:first-child>div:first-child{display:block!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;background:transparent!important;padding:0!important;margin-top:22px!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child button{text-align:left!important;padding:12px 13px!important;border-radius:10px!important;font-size:13px!important}#adminPortalModal>div>div:first-child>div:last-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;margin-top:auto!important}#adminPortalModal>div>div:first-child>div:last-child>div{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}#adminPortalModal>div>div:first-child>div:last-child button{width:100%!important;text-align:left!important}#adminPortalModal>div>div:first-child>div:last-child>button{margin:0!important}}
+@media(max-width:1023px){#adminPortalModal>div>div:first-child>div:first-child>div:last-child{overflow-x:auto!important;max-width:100%!important;flex-wrap:nowrap!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child button{white-space:nowrap!important}}
+</style>
 </head>
 <body class="bg-white text-gray-900 antialiased selection:bg-teal-100 selection:text-teal-900">
 
@@ -874,6 +879,7 @@
             <button type="button" id="adminTabInvoiceBtn" onclick="switchAdminTab('invoice')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Invoice Generator</button>
             <button type="button" id="adminTabLeadsBtn" onclick="switchAdminTab('leads')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Vehicle Enquiries</button>
             <button type="button" id="adminTabFinanceBtn" onclick="switchAdminTab('finance')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Stock Finance</button>
+            <button type="button" id="adminTabSocialBtn" onclick="switchAdminTab('social')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Social Studio</button>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1088,7 +1094,14 @@
       </div>
 
       <!-- Vehicle enquiry inbox -->
-      <div id="adminTabLeads" class="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 p-4 sm:p-6">
+      <div id="adminTabSocial" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+ <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-teal-700">ClickCar marketing</p><h2 class="text-2xl font-black text-gray-900">Social Studio</h2><p class="mt-1 text-sm text-gray-600">Prepare honest, vehicle-specific campaigns for Facebook, Instagram and TikTok.</p></div><button onclick="loadSocialCampaigns()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh campaigns</button></div>
+ <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">FACEBOOK</p><p class="mt-1 font-bold">Draft post</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">INSTAGRAM</p><p class="mt-1 font-bold">Reel + carousel</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">TIKTOK</p><p class="mt-1 font-bold">15–20 sec vertical video</p><span class="text-xs text-amber-700">Account not connected</span></div></div>
+ <div class="grid gap-4 lg:grid-cols-5"><section class="rounded-2xl border bg-white p-4 lg:col-span-2"><h3 class="font-extrabold">Create campaign draft</h3><p class="mt-1 text-xs text-gray-500">Choose an existing vehicle. Original media is never altered by generative AI.</p><label class="mt-4 block text-xs font-bold">Vehicle</label><select id="socialVehicleSelect" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="">Select vehicle…</option></select><label class="mt-3 block text-xs font-bold">Walkaround video URL (optional)</label><input id="socialVideoUrl" type="url" placeholder="https://…" class="mt-1 w-full rounded-xl border p-3 text-sm"><label class="mt-3 block text-xs font-bold">Campaign notes (optional)</label><textarea id="socialNotes" rows="3" placeholder="Verified points to emphasise" class="mt-1 w-full rounded-xl border p-3 text-sm"></textarea><button onclick="createSocialDraft()" class="mt-4 w-full rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Create campaign draft</button><p class="mt-2 text-xs text-gray-500">This framework saves drafts; AI generation and publishing integrations are intentionally not connected yet.</p></section>
+ <section class="rounded-2xl border bg-white p-4 lg:col-span-3"><div class="flex items-center justify-between"><h3 class="font-extrabold">Campaign workspace</h3><span id="socialCampaignCount" class="text-xs text-gray-500">0 campaigns</span></div><div id="socialCampaignList" class="mt-3 space-y-3"><p class="text-sm text-gray-500">Loading saved campaigns…</p></div></section></div>
+ <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Content rules:</strong> Use genuine stock photos and walkaround footage only. No generated vehicle imagery or retouching. Captions must only state facts present in the vehicle record. Dewsbury and Batley are excluded from local hashtags. Standard reel target: 15–20 seconds. Main admin approval will be required before publishing.</div>
+ </div>
+<div id="adminTabLeads" class="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 p-4 sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><h3 class="text-base font-extrabold text-gray-900">Leads &amp; Enquiries</h3><p class="text-xs text-gray-500">One inbox for ClickCar, Auto Trader, Cazoo, eBay, Meta and Google leads.</p></div>
           <button type="button" onclick="loadVehicleLeads()" class="rounded-lg border bg-white px-3 py-2 text-xs font-bold">Refresh inbox</button>
@@ -2894,7 +2907,7 @@
     });
 
     function switchAdminTab(tab) {
-      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance'];
+      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social'];
       tabs.forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         const el = document.getElementById('adminTab' + cap);
@@ -2929,6 +2942,8 @@
         loadVehicleLeads();
       } else if (tab === 'finance') {
         loadVehicleFinanceAdmin();
+      } else if (tab === 'social') {
+        loadSocialCampaigns();
       } else if (tab === 'invoice') {
         ensureInvoiceFrame();
         if (invoiceFrameLoaded && pendingInvoicePrefill) applyPendingInvoicePrefill();
@@ -4068,6 +4083,12 @@
   // Ensure public enquiry/contact links use the dealership sales address.
   document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(/info@click-car\.co\.uk/i.test(a.href))a.href=a.href.replace(/info@click-car\.co\.uk/i,'sales@click-car.co.uk');});
 })();
+
+// ClickCar Social Studio draft framework (publishing/AI integrations intentionally disconnected).
+let socialCampaignsCache=[];
+async function loadSocialCampaigns(){const host=document.getElementById('socialCampaignList');if(!host)return;host.innerHTML='<p class="text-sm text-gray-500">Loading campaigns…</p>';try{socialCampaignsCache=await adminApi('/social-campaigns');renderSocialCampaigns();}catch(e){host.innerHTML=`<p class="rounded-xl bg-red-50 p-3 text-sm text-red-700">${escapeHtml(e.message)}</p>`;}}
+function renderSocialCampaigns(){const host=document.getElementById('socialCampaignList');if(!host)return;const count=document.getElementById('socialCampaignCount');if(count)count.textContent=`${socialCampaignsCache.length} campaigns`;const sel=document.getElementById('socialVehicleSelect');if(sel&&sel.options.length<=1){sel.innerHTML='<option value="">Select vehicle…</option>'+STOCK.filter(v=>!v.reserved&&v.showOnWebsite!==false).map(v=>`<option value="${String(v.id).replace(/\"/g,'')} ">${escapeHtml([v.make,v.model,v.trim].filter(Boolean).join(' '))} · ${escapeHtml(v.reg||'')} · ${formatGBP(v.price)}</option>`).join('');}if(!socialCampaignsCache.length){host.innerHTML='<p class="rounded-xl border border-dashed p-6 text-center text-sm text-gray-500">No campaigns yet. Select a vehicle to create your first draft.</p>';return;}host.innerHTML=socialCampaignsCache.map(c=>`<article class="rounded-xl border border-gray-200 p-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><p class="font-bold text-gray-900">${escapeHtml(c.vehicleName||'Vehicle campaign')}</p><p class="text-xs text-gray-500">${new Date(c.updatedAt||c.createdAt).toLocaleString('en-GB')}</p></div><span class="rounded-full bg-amber-50 px-2 py-1 text-xs font-bold text-amber-800">${escapeHtml(c.status||'Draft')}</span></div><p class="mt-2 text-xs text-gray-600">${escapeHtml(c.notes||'Campaign draft awaiting AI media and caption generation.')}</p><p class="mt-2 text-xs text-gray-500">Platforms: Facebook · Instagram · TikTok</p></article>`).join('');}
+async function createSocialDraft(){const id=document.getElementById('socialVehicleSelect')?.value.trim();if(!id){showToast('Select a vehicle first.');return;}const v=STOCK.find(x=>String(x.id)===id);if(!v){showToast('Vehicle no longer exists in stock.');return;}const payload={vehicleId:id,vehicleName:[v.make,v.model,v.trim].filter(Boolean).join(' '),registration:v.reg||'',price:Number(v.price)||0,mileage:Number(v.mileage)||0,year:v.year||null,colour:v.colour||'',fuel:v.fuel||'',transmission:v.transmission||'',description:v.description||'',tagline:v.tagline||'',photos:Array.isArray(v.images)?v.images:(v.image?[v.image]:[]),videoUrl:document.getElementById('socialVideoUrl').value.trim(),notes:document.getElementById('socialNotes').value.trim(),platforms:['facebook','instagram','tiktok'],status:'draft',rules:{originalMediaOnly:true,noUnverifiedClaims:true,excludeLocations:['Dewsbury','Batley'],targetVideoSeconds:18}};try{await adminApi('/social-campaigns',{method:'POST',body:JSON.stringify(payload)});document.getElementById('socialNotes').value='';document.getElementById('socialVideoUrl').value='';await loadSocialCampaigns();showToast('Campaign draft saved.');}catch(e){showToast(e.message);}}
 </script>
 
 </body>
