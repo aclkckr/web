@@ -872,6 +872,7 @@
             <h2 class="text-lg font-extrabold">ClickCar Backdoor</h2>
           </div>
           <div class="flex flex-wrap items-center gap-1 rounded-xl bg-gray-800 p-1">
+            <button type="button" id="adminTabValuationBtn" onclick="switchAdminTab('valuation')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white"><span aria-hidden="true">🚘</span> VRM Valuation</button>
             <button type="button" id="adminTabStockBtn" onclick="switchAdminTab('stock')" class="rounded-lg bg-brand-teal px-3 py-1.5 text-xs font-bold text-white transition">Stocklist Manager</button>
             <button type="button" id="adminTabReviewsBtn" onclick="switchAdminTab('reviews')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Reviews <span id="adminPendingBadge" class="ml-1 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-extrabold text-gray-950 hidden">0</span></button>
             <button type="button" id="adminTabCustomersBtn" onclick="switchAdminTab('customers')" class="rounded-lg px-3 py-1.5 text-xs font-bold text-gray-300 transition hover:text-white">Customers &amp; Deals</button>
@@ -995,6 +996,10 @@
                 <input type="number" id="evPrice" required min="0" step="1" placeholder="7495" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
               </div>
               <div>
+                <label for="evTradePrice" class="mb-1 block text-xs font-bold text-gray-700">Trade valuation (£)</label>
+                <input type="number" id="evTradePrice" min="0" step="1" placeholder="Optional — enter verified trade value" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
                 <label for="evMileage" class="mb-1 block text-xs font-bold text-gray-700">Mileage *</label>
                 <input type="number" id="evMileage" required min="0" step="1" placeholder="64200" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm" />
               </div>
@@ -1108,6 +1113,35 @@
   <section class="rounded-2xl border bg-white p-5"><h3 class="font-extrabold">Security check &amp; verification</h3><p id="atAccessMessage" class="mt-1 text-sm text-gray-600">ClickCar will distinguish CAPTCHA/security checks from genuine SMS 2FA prompts. CAPTCHA challenges must be completed by you in the live browser.</p><div class="mt-4 flex flex-wrap gap-2"><a id="atLiveViewLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white">Open live browser to complete CAPTCHA</a><button id="atResumeBtn" onclick="resumeAutoTraderLogin()" class="hidden rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">I have completed the CAPTCHA</button></div><div id="atOtpControls" class="mt-4 hidden flex-wrap gap-2"><input id="atTwoFactorCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter SMS 2FA code" class="w-full max-w-xs rounded-xl border border-gray-300 px-3 py-2.5 text-sm"><button onclick="submitAutoTrader2FA()" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Submit 2FA code</button></div><div class="mt-4 flex flex-wrap gap-2"><button onclick="startAutoTraderLogin()" class="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold">Try login now</button></div><p id="atAccessError" class="mt-3 hidden text-sm font-semibold text-red-700"></p></section>
   <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Human verification:</strong> If Auto Trader presents a CAPTCHA, ClickCar pauses and gives you a secure live-browser link. Complete the challenge yourself, return here and select “I have completed the CAPTCHA”. Only a positively identified verification-code page triggers the SMS 2FA email and push notification. ClickCar does not solve or bypass CAPTCHA.</div>
 </div>
+
+<div id="adminTabValuation" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Stock intelligence</p><h2 class="text-2xl font-black text-gray-900">VRM Valuation</h2><p class="mt-1 text-sm text-gray-600">Enter a registration and mileage to research the vehicle and its market, or use Market check on any vehicle in your stocklist.</p></div>
+    <span class="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800">Manual research · API-ready</span>
+  </div>
+  <section class="rounded-2xl border border-gray-200 bg-white p-5">
+    <form id="vrmValuationForm" onsubmit="runVrmValuation(event)" class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle registration</span><input id="vrmValuationReg" name="registration" autocomplete="off" maxlength="10" required placeholder="e.g. AB12 CDE" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-extrabold uppercase tracking-wider text-gray-900"></label>
+      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Current mileage</span><input id="vrmValuationMileage" name="mileage" type="number" min="0" max="500000" required placeholder="e.g. 65000" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-bold text-gray-900"></label>
+      <button id="vrmValuationSubmit" type="submit" class="rounded-xl bg-orange-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-orange-700">Research vehicle</button>
+    </form>
+    <p class="mt-3 text-xs leading-relaxed text-gray-500">The registration is used to identify the vehicle. Mileage is used to filter comparable listings to within ±10,000 miles. Do not use this as a formal trade valuation.</p>
+    <p id="vrmValuationError" class="mt-3 hidden rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700"></p>
+  </section>
+  <div id="vrmValuationResults" class="hidden space-y-4">
+    <div class="rounded-2xl border border-gray-200 bg-white p-5">
+      <div class="flex flex-wrap items-start justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle identified</p><h3 id="vrmVehicleTitle" class="mt-1 text-xl font-black text-gray-900">—</h3><p id="vrmVehicleMeta" class="mt-1 text-sm text-gray-600">—</p></div><span id="vrmResearchStatus" class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">Research required</span></div>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-3">
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER RETAIL</p><p id="vrmAtRetail" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Requires Auto Trader valuation data / portal result.</p></article>
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER TRADE</p><p id="vrmAtTrade" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Not inferred from advertised prices.</p></article>
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">DESIRABILITY</p><p id="vrmDesirability" class="mt-2 text-2xl font-black text-gray-900">Pending</p><p id="vrmDesirabilityNote" class="mt-1 text-xs text-gray-500">Requires comparable-market evidence.</p></article>
+    </div>
+    <section class="rounded-2xl border border-gray-200 bg-white p-5"><div class="flex items-center justify-between gap-2"><h3 class="font-extrabold text-gray-900">Comparable vehicles &amp; public market evidence</h3><span id="vrmCompCount" class="text-xs font-semibold text-gray-500">0 results</span></div><div id="vrmComparables" class="mt-3 space-y-3"><p class="text-sm text-gray-500">No comparable listings loaded yet.</p></div></section>
+    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-bold text-amber-900">Valuation integrity</p><p class="mt-1 text-xs leading-relaxed text-amber-900">Advertised prices are asking prices, not completed sale prices. Auto Trader recommended retail and trade figures must come from an authorised Auto Trader valuation result; ClickCar will not invent or estimate those figures from listing prices. Comparable matching must use the exact derivative, year and mileage band before a desirability score is calculated.</p></section>
+  </div>
+</div>
+
 <div id="adminTabLeads" class="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 p-4 sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><h3 class="text-base font-extrabold text-gray-900">Leads &amp; Enquiries</h3><p class="text-xs text-gray-500">One inbox for ClickCar, Auto Trader, Cazoo, eBay, Meta and Google leads.</p></div>
@@ -2914,7 +2948,7 @@
     });
 
     function switchAdminTab(tab) {
-      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social', 'autotrader'];
+      const tabs = ['stock', 'reviews', 'customers', 'completed', 'invoice', 'leads', 'finance', 'social', 'autotrader', 'valuation'];
       tabs.forEach(t => {
         const cap = t === 'autotrader' ? 'AutoTrader' : t.charAt(0).toUpperCase() + t.slice(1);
         const el = document.getElementById('adminTab' + cap);
@@ -3024,6 +3058,62 @@
         document.getElementById('atAccessMessage').textContent=data.message||'Verification submitted.';
         await loadAutoTraderAccess();
       }catch(e){if(err){err.textContent=e.message;err.classList.remove('hidden');}}
+    }
+
+
+    async function runVrmValuation(event) {
+      event.preventDefault();
+      const regEl=document.getElementById('vrmValuationReg');
+      const mileageEl=document.getElementById('vrmValuationMileage');
+      const errorEl=document.getElementById('vrmValuationError');
+      const submit=document.getElementById('vrmValuationSubmit');
+      const reg=String(regEl?.value||'').replace(/\s+/g,'').toUpperCase();
+      const mileage=Number(mileageEl?.value);
+      if(!/^[A-Z0-9]{2,8}$/.test(reg)){errorEl.textContent='Enter a valid UK vehicle registration.';errorEl.classList.remove('hidden');return;}
+      if(!Number.isFinite(mileage)||mileage<0||mileage>500000){errorEl.textContent='Enter a valid mileage.';errorEl.classList.remove('hidden');return;}
+      errorEl.classList.add('hidden');submit.disabled=true;submit.textContent='Researching…';
+      const results=document.getElementById('vrmValuationResults');results.classList.remove('hidden');
+      document.getElementById('vrmVehicleTitle').textContent=reg;
+      document.getElementById('vrmVehicleMeta').textContent=`Mileage entered: ${mileage.toLocaleString('en-GB')} miles`;
+      document.getElementById('vrmResearchStatus').textContent='Looking up public evidence…';
+      document.getElementById('vrmComparables').innerHTML='<p class="text-sm text-gray-500">Searching public sources…</p>';
+      try {
+        const data=await adminApi('/vehicle-valuation/research',{method:'POST',body:JSON.stringify({registration:reg,mileage})});
+        const vehicle=data.vehicle||{};
+        document.getElementById('vrmVehicleTitle').textContent=vehicle.description||reg;
+        document.getElementById('vrmVehicleMeta').textContent=[vehicle.year,vehicle.derivative,`${mileage.toLocaleString('en-GB')} miles`].filter(Boolean).join(' · ')||'Vehicle identity not confirmed';
+        if (activeStockMarketCheckId) {
+          const stockCar = STOCK.find(item => String(item.id) === activeStockMarketCheckId);
+          if (stockCar) {
+            let stockNote = document.getElementById('vrmStockComparisonNote');
+            if (!stockNote) {
+              stockNote = document.createElement('div');
+              stockNote.id = 'vrmStockComparisonNote';
+              stockNote.className = 'rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-orange-900';
+              results.insertBefore(stockNote, results.children[1] || null);
+            }
+            const trade = stockCar.tradePrice ?? stockCar.trade_price ?? stockCar.tradeValuation ?? stockCar.trade_value ?? stockCar.autotraderTrade;
+            stockNote.textContent = `Existing stock vehicle · Current advertised retail: ${formatGBP(stockCar.price || 0)} · Recorded trade value: ${trade == null || trade === '' ? 'not recorded' : formatGBP(trade)}. Compare these figures with the market evidence below before changing the stock price.`;
+          }
+        } else {
+          const oldNote = document.getElementById('vrmStockComparisonNote');
+          if (oldNote) oldNote.remove();
+        }
+        document.getElementById('vrmResearchStatus').textContent=data.statusLabel||'Research results';
+        document.getElementById('vrmAtRetail').textContent=data.autoTrader?.retail||'Not available';
+        document.getElementById('vrmAtTrade').textContent=data.autoTrader?.trade||'Not available';
+        document.getElementById('vrmDesirability').textContent=data.desirability?.score!=null?`${data.desirability.score}/100`:'Pending';
+        document.getElementById('vrmDesirabilityNote').textContent=data.desirability?.explanation||'Insufficient verified comparable evidence to score this vehicle.';
+        const comps=Array.isArray(data.comparables)?data.comparables:[];
+        const links=Array.isArray(data.researchLinks)?data.researchLinks:[];
+        document.getElementById('vrmCompCount').textContent=`${comps.length} public search leads`;
+        const compHtml=comps.map(c=>`<article class="rounded-xl border border-gray-200 p-3"><div class="flex flex-wrap justify-between gap-2"><a class="font-bold text-teal-800 underline" href="${escapeHtml(c.url||'#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title||'Public search result')}</a><strong>${escapeHtml(c.price||'Price not extracted')}</strong></div><p class="mt-1 text-xs text-gray-600">${escapeHtml(c.source||'Public source')} · ${escapeHtml(c.details||'Not verified as an exact-spec comparable')}</p></article>`).join('');
+        const linksHtml=links.length?`<div class="mt-4 border-t pt-3"><p class="mb-2 text-xs font-bold uppercase text-gray-500">Open market searches</p><div class="flex flex-wrap gap-3">${links.map(x=>`<a class="text-sm font-bold text-teal-800 underline" target="_blank" rel="noopener noreferrer" href="${escapeHtml(x.url)}">${escapeHtml(x.source)}</a>`).join('')}</div></div>`:'';
+        document.getElementById('vrmComparables').innerHTML=(compHtml||'<p class="text-sm text-gray-500">No public search results were returned.</p>')+linksHtml;
+      } catch(err) {
+        errorEl.textContent=err.message||'Vehicle research failed.';errorEl.classList.remove('hidden');
+        document.getElementById('vrmResearchStatus').textContent='Research unavailable';
+      } finally {submit.disabled=false;submit.textContent='Research vehicle';}
     }
 
     const VEHICLE_FINANCE_API = `${R2_WORKER_URL.replace(/\/$/, '')}/vehicle-finance`;
@@ -3671,37 +3761,80 @@
         listEl.innerHTML = '<div class="rounded-2xl border border-dashed border-gray-300 bg-white p-7 text-center"><p class="text-sm font-bold text-gray-700">No vehicles found</p><p class="mt-1 text-xs text-gray-500">Try changing your search or filters.</p><button type="button" onclick="resetAdminStockFilters()" class="mt-3 rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-200">Clear filters</button></div>';
         return;
       }
-      listEl.innerHTML = filtered.map(car => {
-        const reserved = Number(car.reserved) === 1 || car.reserved === true;
-        const safeId = String(car.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        return `
-          <article class="rounded-2xl border ${reserved ? 'border-amber-200 bg-amber-50/40' : 'border-gray-200 bg-white'} p-3 shadow-sm transition hover:border-teal-200 hover:shadow-md">
-            <div class="flex items-start gap-3">
-              <div class="relative h-[66px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-gray-100">
-                <img src="${getPrimaryImage(car)}" alt="${car.make} ${car.model}" class="h-full w-full object-cover" />
-                ${reserved ? '<span class="absolute inset-0 flex items-center justify-center bg-black/30 text-[9px] font-black tracking-widest text-white">RESERVED</span>' : ''}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <p class="truncate text-sm font-extrabold text-gray-900">${car.make} ${car.model}</p>
-                  ${reserved ? '<span class="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-amber-800">Reserved</span>' : '<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-emerald-700">Available</span>'}
-                  ${car.showOnWebsite === false ? '<span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-gray-600">Hidden online</span>' : '<span class="rounded-full bg-teal-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-teal-700">Website live</span>'}
-                  ${car.showOnWebsite === false ? '<span class="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-gray-600">Hidden online</span>' : '<span class="rounded-full bg-teal-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-teal-700">Website live</span>'}
-                </div>
-                <p class="mt-0.5 truncate text-[11px] text-gray-500">${car.trim || ''}</p>
-                <p class="mt-1 text-[11px] text-gray-600">${car.reg || ''} · ${car.year || ''} · <strong class="text-brand-teal">£${Number(car.price || 0).toLocaleString('en-GB')}</strong></p>
-              </div>
-            </div>
-            <div class="mt-3 flex flex-wrap items-center justify-end gap-1.5 border-t border-gray-100 pt-2.5">
-              <button type="button" onclick="editAdminVehicle('${safeId}')" class="rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-700 hover:bg-teal-100 hover:text-brand-teal">Edit</button>
-              <button type="button" onclick="manageVehicleLogbook('${safeId}')" class="rounded-lg bg-indigo-50 px-3 py-1.5 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100">Private logbook</button>
-              <button type="button" onclick="editVehicleFinance('${safeId}')" class="rounded-lg bg-teal-50 px-3 py-1.5 text-[11px] font-bold text-teal-800 hover:bg-teal-100">Costs</button>
-              <button type="button" onclick="toggleVehicleWebsiteVisibility('${safeId}')" class="rounded-lg px-3 py-1.5 text-[11px] font-bold ${car.showOnWebsite === false ? 'bg-teal-100 text-teal-900' : 'bg-gray-100 text-gray-700'}">${car.showOnWebsite === false ? 'Show on website' : 'Hide from website'}</button>
-              <button type="button" onclick="toggleVehicleReserved('${safeId}')" class="rounded-lg ${reserved ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-gray-100 text-gray-700 hover:bg-amber-100 hover:text-amber-900'} px-3 py-1.5 text-[11px] font-bold">${reserved ? 'Mark available' : 'Mark reserved'}</button>
-              <button type="button" onclick="deleteAdminVehicle('${safeId}')" class="rounded-lg bg-red-50 px-3 py-1.5 text-[11px] font-bold text-red-600 hover:bg-red-100">Delete</button>
-            </div>
-          </article>`;
-      }).join('');
+      const daysInStock = car => {
+        const raw = car.stockAddedAt || car.dateAdded || car.dateInStock || car.createdAt || car.created_at || car.addedAt;
+        if (!raw) return '—';
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return '—';
+        return String(Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000)));
+      };
+      const tradeValue = car => car.tradePrice ?? car.trade_price ?? car.tradeValuation ?? car.trade_value ?? car.autotraderTrade ?? null;
+      listEl.innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+          <table class="w-full min-w-[850px] border-collapse text-left text-xs">
+            <thead class="sticky top-0 z-10 bg-gray-100 text-[10px] font-extrabold uppercase tracking-wide text-gray-600">
+              <tr>
+                <th class="px-2.5 py-3">Vehicle</th>
+                <th class="px-2.5 py-3">VRM</th>
+                <th class="px-2.5 py-3 text-right">Mileage</th>
+                <th class="px-2.5 py-3 text-right">Days in stock</th>
+                <th class="px-2.5 py-3 text-right">Retail price</th>
+                <th class="px-2.5 py-3 text-right">Trade price</th>
+                <th class="px-2.5 py-3 text-right">Status</th>
+                <th class="px-2.5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              ${filtered.map(car => {
+                const reserved = Number(car.reserved) === 1 || car.reserved === true;
+                const safeId = String(car.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const trade = tradeValue(car);
+                return `<tr class="group ${reserved ? 'bg-amber-50/40' : 'bg-white'} hover:bg-teal-50/50">
+                  <td class="px-2.5 py-2">
+                    <div class="flex min-w-[210px] items-center gap-2.5">
+                      <img src="${getPrimaryImage(car)}" alt="" class="h-10 w-14 shrink-0 rounded-md bg-gray-100 object-cover" onerror="this.style.visibility='hidden'">
+                      <div class="min-w-0"><p class="max-w-[230px] truncate text-xs font-extrabold text-gray-900">${escapeHtml(car.make || '')} ${escapeHtml(car.model || '')}</p><p class="max-w-[230px] truncate text-[10px] text-gray-500">${escapeHtml(car.trim || '')} · ${escapeHtml(car.year || '')}</p></div>
+                    </div>
+                  </td>
+                  <td class="whitespace-nowrap px-2.5 py-2 font-bold tracking-wide text-gray-800">${escapeHtml(car.reg || '—')}</td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right tabular-nums text-gray-700">${Number(car.mileage || 0).toLocaleString('en-GB')}</td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right tabular-nums text-gray-700">${daysInStock(car)}</td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right font-bold tabular-nums text-gray-900">${formatGBP(car.price || 0)}</td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right font-semibold tabular-nums text-gray-700">${trade == null || trade === '' ? '—' : formatGBP(trade)}</td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right"><span class="rounded-full px-2 py-1 text-[9px] font-bold ${reserved ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${reserved ? 'Reserved' : 'Available'}</span></td>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right">
+                    <div class="flex items-center justify-end gap-1">
+                      <button type="button" onclick="marketCheckStockVehicle('${safeId}')" class="rounded-md bg-orange-50 px-2 py-1.5 text-[10px] font-extrabold text-orange-800 hover:bg-orange-100">Market check</button>
+                      <button type="button" onclick="editAdminVehicle('${safeId}')" class="rounded-md bg-gray-100 px-2 py-1.5 text-[10px] font-bold text-gray-700 hover:bg-gray-200">Edit</button>
+                      <button type="button" onclick="manageVehicleLogbook('${safeId}')" title="Private logbook" class="rounded-md bg-indigo-50 px-2 py-1.5 text-[10px] font-bold text-indigo-800">Logbook</button>
+                      <button type="button" onclick="editVehicleFinance('${safeId}')" title="Costs" class="rounded-md bg-teal-50 px-2 py-1.5 text-[10px] font-bold text-teal-800">Costs</button>
+                      <button type="button" onclick="toggleVehicleWebsiteVisibility('${safeId}')" title="${car.showOnWebsite === false ? 'Show on website' : 'Hide from website'}" class="rounded-md bg-gray-100 px-2 py-1.5 text-[10px] font-bold text-gray-700">${car.showOnWebsite === false ? 'Show' : 'Hide'}</button>
+                      <button type="button" onclick="toggleVehicleReserved('${safeId}')" title="${reserved ? 'Mark available' : 'Mark reserved'}" class="rounded-md px-2 py-1.5 text-[10px] font-bold ${reserved ? 'bg-amber-100 text-amber-900' : 'bg-gray-100 text-gray-700'}">${reserved ? 'Unreserve' : 'Reserve'}</button>
+                      <button type="button" onclick="deleteAdminVehicle('${safeId}')" title="Delete vehicle" class="rounded-md bg-red-50 px-2 py-1.5 text-[10px] font-bold text-red-600">Del</button>
+                    </div>
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="px-1 pt-1 text-[10px] text-gray-400">Trade price is shown only where a trade value is already recorded. Use Market check to review current public market evidence for any stock vehicle.</p>`;
+
+    }
+
+    let activeStockMarketCheckId = null;
+    function marketCheckStockVehicle(id) {
+      const car = STOCK.find(item => String(item.id) === String(id));
+      if (!car) { showToast('Vehicle not found in stock.'); return; }
+      if (!car.reg) { showToast('Add a registration to this vehicle before running a market check.'); editAdminVehicle(String(id)); return; }
+      activeStockMarketCheckId = String(id);
+      switchAdminTab('valuation');
+      const reg = document.getElementById('vrmValuationReg');
+      const mileage = document.getElementById('vrmValuationMileage');
+      if (reg) reg.value = car.reg;
+      if (mileage) mileage.value = Number(car.mileage || 0) || '';
+      const form = document.getElementById('vrmValuationForm');
+      if (form) runVrmValuation({ preventDefault: () => {} });
     }
 
     const vehiclePrivateCache = new Map();
@@ -3980,6 +4113,7 @@
       document.getElementById('evReg').value = car.reg || '';
       document.getElementById('evRegistrationDate').value = car.registration_date || car.registrationDate || (car.year ? `${car.year}-01-01` : '');
       document.getElementById('evPrice').value = car.price || '';
+      document.getElementById('evTradePrice').value = car.tradePrice ?? car.trade_price ?? car.tradeValuation ?? '';
       document.getElementById('evMileage').value = car.mileage || '';
       document.getElementById('evColour').value = car.colour || '';
       document.getElementById('evFuel').value = car.fuel || 'Petrol';
@@ -4013,6 +4147,8 @@
         year: Number((document.getElementById('evRegistrationDate').value || '').slice(0,4)),
         registrationDate: document.getElementById('evRegistrationDate').value,
         price: Number(document.getElementById('evPrice').value),
+        tradePrice: document.getElementById('evTradePrice').value === '' ? null : Number(document.getElementById('evTradePrice').value),
+        addedAt: (editId ? (STOCK.find(c => String(c.id) === String(editId))?.addedAt || STOCK.find(c => String(c.id) === String(editId))?.createdAt) : null) || new Date().toISOString(),
         mileage: Number(document.getElementById('evMileage').value),
         colour: document.getElementById('evColour').value.trim(),
         fuel: document.getElementById('evFuel').value,
