@@ -907,9 +907,9 @@
       </div>
 
       <!-- Portal Body: Stocklist Manager -->
-      <div id="adminTabStock" class="grid min-h-0 flex-1 grid-cols-1 gap-6 overflow-y-auto p-4 sm:p-6 lg:grid-cols-12">
+      <div id="adminTabStock" class="hidden min-h-0 flex-1 flex flex-col gap-4 overflow-auto p-4 sm:p-6">
         <!-- Left: searchable, filterable stock inventory -->
-        <div class="space-y-3 lg:col-span-5">
+        <div class="w-full min-w-0 space-y-3">
           <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
             <div class="flex items-center justify-between gap-3">
               <div>
@@ -955,12 +955,68 @@
               <button type="button" onclick="resetAdminStockFilters()" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-gray-500 transition hover:bg-gray-100 hover:text-gray-900">Clear filters</button>
             </div>
           </section>
-          <div id="adminVehicleList" class="max-h-[calc(100dvh-18rem)] space-y-2 overflow-y-auto pr-1"></div>
+          <div id="adminVehicleList" class="w-full min-w-0 space-y-2 overflow-x-auto pr-1"></div>
         </div>
 
-        <!-- Right: Add / Edit Form -->
-        <div class="lg:col-span-7">
-          <form id="adminVehicleForm" onsubmit="saveAdminVehicle(event)" class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+
+      </div>
+
+      <!-- Vehicle enquiry inbox -->
+      <div id="adminTabSocial" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+ <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-teal-700">ClickCar marketing</p><h2 class="text-2xl font-black text-gray-900">Social Studio</h2><p class="mt-1 text-sm text-gray-600">Prepare honest, vehicle-specific campaigns for Facebook, Instagram and TikTok.</p></div><button onclick="loadSocialCampaigns()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh campaigns</button></div>
+ <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">FACEBOOK</p><p class="mt-1 font-bold">Draft post</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">INSTAGRAM</p><p class="mt-1 font-bold">Reel + carousel</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">TIKTOK</p><p class="mt-1 font-bold">15–20 sec vertical video</p><span class="text-xs text-amber-700">Account not connected</span></div></div>
+ <div class="grid gap-4 lg:grid-cols-5"><section class="rounded-2xl border bg-white p-4 lg:col-span-2"><h3 class="font-extrabold">Create campaign draft</h3><p class="mt-1 text-xs text-gray-500">Choose any vehicle already in your current stock list, including vehicles not newly added. Original media is never altered by generative AI.</p><label class="mt-4 block text-xs font-bold">Vehicle</label><select id="socialVehicleSelect" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="">Select vehicle…</option></select><label class="mt-3 block text-xs font-bold">Walkaround video URL (optional)</label><input id="socialVideoUrl" type="url" placeholder="https://…" class="mt-1 w-full rounded-xl border p-3 text-sm"><label class="mt-3 block text-xs font-bold">Campaign notes (optional)</label><textarea id="socialNotes" rows="3" placeholder="Verified points to emphasise" class="mt-1 w-full rounded-xl border p-3 text-sm"></textarea><button onclick="createSocialDraft()" class="mt-4 w-full rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Create campaign draft</button><p class="mt-2 text-xs text-gray-500">Generate platform-specific draft captions and a shot-by-shot video plan. AI, video rendering and publishing integrations are separate connections.</p></section>
+ <section class="rounded-2xl border bg-white p-4 lg:col-span-3"><div class="flex items-center justify-between"><h3 class="font-extrabold">Campaign workspace</h3><span id="socialCampaignCount" class="text-xs text-gray-500">0 campaigns</span></div><div id="socialCampaignList" class="mt-3 space-y-3"><p class="text-sm text-gray-500">Loading saved campaigns…</p></div></section></div>
+ <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Content rules:</strong> Use genuine stock photos and walkaround footage only. No generated vehicle imagery or retouching. Captions must only state facts present in the vehicle record. Dewsbury and Batley are excluded from local hashtags. Standard reel target: 15–20 seconds. Main admin approval will be required before publishing.</div>
+ </div>
+<div id="adminTabAutoTrader" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Portal connection</p><h2 class="text-2xl font-black text-gray-900">Auto Trader Access</h2><p class="mt-1 text-sm text-gray-600">Daily portal sign-in check with a secure manual 2FA hand-off.</p></div><button onclick="loadAutoTraderAccess()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh status</button></div>
+  <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">CONNECTION STATUS</p><p id="atAccessStatus" class="mt-2 text-lg font-extrabold text-gray-900">Not checked</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST CHECK</p><p id="atAccessChecked" class="mt-2 text-sm font-bold text-gray-900">—</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST SUCCESS</p><p id="atAccessSuccess" class="mt-2 text-sm font-bold text-gray-900">—</p></div></div>
+  <section class="rounded-2xl border bg-white p-5"><h3 class="font-extrabold">Security check &amp; verification</h3><p id="atAccessMessage" class="mt-1 text-sm text-gray-600">ClickCar will distinguish CAPTCHA/security checks from genuine SMS 2FA prompts. CAPTCHA challenges must be completed by you in the live browser.</p><div class="mt-4 flex flex-wrap gap-2"><a id="atLiveViewLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white">Open live browser to complete CAPTCHA</a><button id="atResumeBtn" onclick="resumeAutoTraderLogin()" class="hidden rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">I have completed the CAPTCHA</button></div><div id="atOtpControls" class="mt-4 hidden flex-wrap gap-2"><input id="atTwoFactorCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter SMS 2FA code" class="w-full max-w-xs rounded-xl border border-gray-300 px-3 py-2.5 text-sm"><button onclick="submitAutoTrader2FA()" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Submit 2FA code</button></div><div class="mt-4 flex flex-wrap gap-2"><button onclick="startAutoTraderLogin()" class="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold">Try login now</button></div><p id="atAccessError" class="mt-3 hidden text-sm font-semibold text-red-700"></p></section>
+  <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Human verification:</strong> If Auto Trader presents a CAPTCHA, ClickCar pauses and gives you a secure live-browser link. Complete the challenge yourself, return here and select “I have completed the CAPTCHA”. Only a positively identified verification-code page triggers the SMS 2FA email and push notification. ClickCar does not solve or bypass CAPTCHA.</div>
+</div>
+
+<div id="adminTabValuation" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Stock intelligence</p><h2 class="text-2xl font-black text-gray-900">VRM Valuation</h2><p class="mt-1 text-sm text-gray-600">Enter a registration and mileage to research the vehicle and its market, or use Market check on any vehicle in your stocklist.</p></div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="startAddVehicle()" class="rounded-lg bg-brand-teal px-4 py-2 text-sm font-bold text-white hover:bg-teal-700">+ Add Vehicle</button>
+      <span class="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800">Manual research · API-ready</span>
+    </div>
+  </div>
+  <section class="rounded-2xl border border-gray-200 bg-white p-5">
+    <form id="vrmValuationForm" onsubmit="runVrmValuation(event)" class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle registration</span><input id="vrmValuationReg" name="registration" autocomplete="off" maxlength="10" required placeholder="e.g. AB12 CDE" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-extrabold uppercase tracking-wider text-gray-900"></label>
+      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Current mileage</span><input id="vrmValuationMileage" name="mileage" type="number" min="0" max="500000" required placeholder="e.g. 65000" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-bold text-gray-900"></label>
+      <button id="vrmValuationSubmit" type="submit" class="rounded-xl bg-orange-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-orange-700">Research vehicle</button>
+    </form>
+    <p class="mt-3 text-xs leading-relaxed text-gray-500">Mileage is used to filter comparable listings to within ±10,000 miles. Automatic vehicle identification and official Auto Trader valuations require an authorised vehicle-data / valuation source; ClickCar will not invent missing values.</p>
+    <p id="vrmValuationError" class="mt-3 hidden rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700"></p>
+  </section>
+  <div id="vrmValuationResults" class="hidden space-y-4">
+    <div class="rounded-2xl border border-gray-200 bg-white p-5">
+      <div class="flex flex-wrap items-start justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle identified</p><h3 id="vrmVehicleTitle" class="mt-1 text-xl font-black text-gray-900">—</h3><p id="vrmVehicleMeta" class="mt-1 text-sm text-gray-600">—</p></div><span id="vrmResearchStatus" class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">Research required</span></div>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-3">
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER RETAIL</p><p id="vrmAtRetail" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Requires Auto Trader valuation data / portal result.</p></article>
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER TRADE</p><p id="vrmAtTrade" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Not inferred from advertised prices.</p></article>
+      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">DESIRABILITY</p><p id="vrmDesirability" class="mt-2 text-2xl font-black text-gray-900">Pending</p><p id="vrmDesirabilityNote" class="mt-1 text-xs text-gray-500">Requires comparable-market evidence.</p></article>
+    </div>
+    <section class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wide text-teal-800">ClickCar AI pricing recommendation</p><h3 id="vrmAiRetail" class="mt-1 text-3xl font-black text-gray-950">Awaiting market evidence</h3><p id="vrmAiConfidence" class="mt-1 text-xs font-bold text-teal-900">Confidence not yet assessed</p></div><div class="rounded-xl bg-white/80 px-4 py-3 text-right"><p class="text-[10px] font-bold uppercase tracking-wide text-gray-500">Exact comparables</p><p id="vrmExactCompCount" class="text-2xl font-black text-gray-900">—</p></div></div>
+      <p id="vrmAiSummary" class="mt-3 text-sm leading-relaxed text-gray-800">ClickCar will combine One Auto valuation data with verified same-specification comparables.</p>
+      <div id="vrmAiFactors" class="mt-3 grid gap-3 sm:grid-cols-2"><div><p class="text-xs font-bold uppercase text-teal-900">Market strengths</p><ul id="vrmAiStrengths" class="mt-1 list-disc pl-5 text-xs text-gray-700"><li>Awaiting evidence</li></ul></div><div><p class="text-xs font-bold uppercase text-teal-900">Risks / caveats</p><ul id="vrmAiRisks" class="mt-1 list-disc pl-5 text-xs text-gray-700"><li>Awaiting evidence</li></ul></div></div>
+      <p id="vrmAiMethod" class="mt-3 text-[11px] text-gray-500">Valuation method will be disclosed here.</p>
+    </section>
+    <section class="rounded-2xl border border-gray-200 bg-white p-5"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-extrabold text-gray-900">Comparable vehicles &amp; market evidence</h3><span id="vrmCompCount" class="text-xs font-semibold text-gray-500">0 results</span></div><p class="mt-1 text-xs text-gray-500">Exact matches are same derivative, same year and within ±10,000 miles. Other returned adverts are shown as unverified candidates, not used as exact matches.</p><div id="vrmComparables" class="mt-3 space-y-3"><p class="text-sm text-gray-500">No comparable listings loaded yet.</p></div></section>
+    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-bold text-amber-900">Valuation integrity</p><p class="mt-1 text-xs leading-relaxed text-amber-900">Advertised prices are asking prices, not completed sale prices. Auto Trader recommended retail and trade figures must come from an authorised Auto Trader valuation result; ClickCar will not invent or estimate those figures from listing prices. Comparable matching must use the exact derivative, year and mileage band before a desirability score is calculated.</p></section>
+  </div>
+  <section id="adminVehicleEditorSection" class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div><p class="text-xs font-bold uppercase tracking-wide text-teal-700">Stock management</p><h3 class="text-lg font-extrabold text-gray-900">Add or edit a vehicle</h3><p class="text-xs text-gray-500">Vehicle entry lives alongside VRM research; your stocklist remains a separate full-width page.</p></div>
+      <button type="button" onclick="startAddVehicle()" class="rounded-lg bg-gray-100 px-3 py-2 text-xs font-bold text-gray-700">Clear / New</button>
+    </div>
+    <form id="adminVehicleForm" onsubmit="saveAdminVehicle(event)" class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
             <div class="mb-4 flex items-center justify-between">
               <h3 id="adminFormTitle" class="text-base font-extrabold text-gray-900">Add New Vehicle</h3>
               <button type="button" onclick="startAddVehicle()" class="text-xs font-bold text-brand-teal hover:underline">Clear / New</button>
@@ -1096,50 +1152,7 @@
               Save &amp; Publish Live
             </button>
           </form>
-        </div>
-      </div>
-
-      <!-- Vehicle enquiry inbox -->
-      <div id="adminTabSocial" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
- <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-teal-700">ClickCar marketing</p><h2 class="text-2xl font-black text-gray-900">Social Studio</h2><p class="mt-1 text-sm text-gray-600">Prepare honest, vehicle-specific campaigns for Facebook, Instagram and TikTok.</p></div><button onclick="loadSocialCampaigns()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh campaigns</button></div>
- <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">FACEBOOK</p><p class="mt-1 font-bold">Draft post</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">INSTAGRAM</p><p class="mt-1 font-bold">Reel + carousel</p><span class="text-xs text-amber-700">Account not connected</span></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">TIKTOK</p><p class="mt-1 font-bold">15–20 sec vertical video</p><span class="text-xs text-amber-700">Account not connected</span></div></div>
- <div class="grid gap-4 lg:grid-cols-5"><section class="rounded-2xl border bg-white p-4 lg:col-span-2"><h3 class="font-extrabold">Create campaign draft</h3><p class="mt-1 text-xs text-gray-500">Choose any vehicle already in your current stock list, including vehicles not newly added. Original media is never altered by generative AI.</p><label class="mt-4 block text-xs font-bold">Vehicle</label><select id="socialVehicleSelect" class="mt-1 w-full rounded-xl border p-3 text-sm"><option value="">Select vehicle…</option></select><label class="mt-3 block text-xs font-bold">Walkaround video URL (optional)</label><input id="socialVideoUrl" type="url" placeholder="https://…" class="mt-1 w-full rounded-xl border p-3 text-sm"><label class="mt-3 block text-xs font-bold">Campaign notes (optional)</label><textarea id="socialNotes" rows="3" placeholder="Verified points to emphasise" class="mt-1 w-full rounded-xl border p-3 text-sm"></textarea><button onclick="createSocialDraft()" class="mt-4 w-full rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">Create campaign draft</button><p class="mt-2 text-xs text-gray-500">Generate platform-specific draft captions and a shot-by-shot video plan. AI, video rendering and publishing integrations are separate connections.</p></section>
- <section class="rounded-2xl border bg-white p-4 lg:col-span-3"><div class="flex items-center justify-between"><h3 class="font-extrabold">Campaign workspace</h3><span id="socialCampaignCount" class="text-xs text-gray-500">0 campaigns</span></div><div id="socialCampaignList" class="mt-3 space-y-3"><p class="text-sm text-gray-500">Loading saved campaigns…</p></div></section></div>
- <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Content rules:</strong> Use genuine stock photos and walkaround footage only. No generated vehicle imagery or retouching. Captions must only state facts present in the vehicle record. Dewsbury and Batley are excluded from local hashtags. Standard reel target: 15–20 seconds. Main admin approval will be required before publishing.</div>
- </div>
-<div id="adminTabAutoTrader" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
-  <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Portal connection</p><h2 class="text-2xl font-black text-gray-900">Auto Trader Access</h2><p class="mt-1 text-sm text-gray-600">Daily portal sign-in check with a secure manual 2FA hand-off.</p></div><button onclick="loadAutoTraderAccess()" class="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold">Refresh status</button></div>
-  <div class="grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">CONNECTION STATUS</p><p id="atAccessStatus" class="mt-2 text-lg font-extrabold text-gray-900">Not checked</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST CHECK</p><p id="atAccessChecked" class="mt-2 text-sm font-bold text-gray-900">—</p></div><div class="rounded-2xl border bg-white p-4"><p class="text-xs font-bold text-gray-500">LAST SUCCESS</p><p id="atAccessSuccess" class="mt-2 text-sm font-bold text-gray-900">—</p></div></div>
-  <section class="rounded-2xl border bg-white p-5"><h3 class="font-extrabold">Security check &amp; verification</h3><p id="atAccessMessage" class="mt-1 text-sm text-gray-600">ClickCar will distinguish CAPTCHA/security checks from genuine SMS 2FA prompts. CAPTCHA challenges must be completed by you in the live browser.</p><div class="mt-4 flex flex-wrap gap-2"><a id="atLiveViewLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white">Open live browser to complete CAPTCHA</a><button id="atResumeBtn" onclick="resumeAutoTraderLogin()" class="hidden rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">I have completed the CAPTCHA</button></div><div id="atOtpControls" class="mt-4 hidden flex-wrap gap-2"><input id="atTwoFactorCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter SMS 2FA code" class="w-full max-w-xs rounded-xl border border-gray-300 px-3 py-2.5 text-sm"><button onclick="submitAutoTrader2FA()" class="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white">Submit 2FA code</button></div><div class="mt-4 flex flex-wrap gap-2"><button onclick="startAutoTraderLogin()" class="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold">Try login now</button></div><p id="atAccessError" class="mt-3 hidden text-sm font-semibold text-red-700"></p></section>
-  <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Human verification:</strong> If Auto Trader presents a CAPTCHA, ClickCar pauses and gives you a secure live-browser link. Complete the challenge yourself, return here and select “I have completed the CAPTCHA”. Only a positively identified verification-code page triggers the SMS 2FA email and push notification. ClickCar does not solve or bypass CAPTCHA.</div>
-</div>
-
-<div id="adminTabValuation" class="hidden min-h-0 flex-1 flex-col gap-4 overflow-y-auto bg-gray-50 p-4 sm:p-6">
-  <div class="flex flex-wrap items-start justify-between gap-3">
-    <div><p class="text-xs font-bold uppercase tracking-wider text-orange-700">Stock intelligence</p><h2 class="text-2xl font-black text-gray-900">VRM Valuation</h2><p class="mt-1 text-sm text-gray-600">Enter a registration and mileage to research the vehicle and its market, or use Market check on any vehicle in your stocklist.</p></div>
-    <span class="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-800">Manual research · API-ready</span>
-  </div>
-  <section class="rounded-2xl border border-gray-200 bg-white p-5">
-    <form id="vrmValuationForm" onsubmit="runVrmValuation(event)" class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle registration</span><input id="vrmValuationReg" name="registration" autocomplete="off" maxlength="10" required placeholder="e.g. AB12 CDE" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-extrabold uppercase tracking-wider text-gray-900"></label>
-      <label class="block"><span class="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Current mileage</span><input id="vrmValuationMileage" name="mileage" type="number" min="0" max="500000" required placeholder="e.g. 65000" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-lg font-bold text-gray-900"></label>
-      <button id="vrmValuationSubmit" type="submit" class="rounded-xl bg-orange-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-orange-700">Research vehicle</button>
-    </form>
-    <p class="mt-3 text-xs leading-relaxed text-gray-500">The registration is used to identify the vehicle. Mileage is used to filter comparable listings to within ±10,000 miles. Do not use this as a formal trade valuation.</p>
-    <p id="vrmValuationError" class="mt-3 hidden rounded-lg bg-red-50 p-3 text-sm font-semibold text-red-700"></p>
   </section>
-  <div id="vrmValuationResults" class="hidden space-y-4">
-    <div class="rounded-2xl border border-gray-200 bg-white p-5">
-      <div class="flex flex-wrap items-start justify-between gap-2"><div><p class="text-xs font-bold uppercase tracking-wide text-gray-500">Vehicle identified</p><h3 id="vrmVehicleTitle" class="mt-1 text-xl font-black text-gray-900">—</h3><p id="vrmVehicleMeta" class="mt-1 text-sm text-gray-600">—</p></div><span id="vrmResearchStatus" class="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">Research required</span></div>
-    </div>
-    <div class="grid gap-3 sm:grid-cols-3">
-      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER RETAIL</p><p id="vrmAtRetail" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Requires Auto Trader valuation data / portal result.</p></article>
-      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">AUTOTRADER TRADE</p><p id="vrmAtTrade" class="mt-2 text-2xl font-black text-gray-900">Not available</p><p class="mt-1 text-xs text-gray-500">Not inferred from advertised prices.</p></article>
-      <article class="rounded-2xl border border-gray-200 bg-white p-4"><p class="text-xs font-bold text-gray-500">DESIRABILITY</p><p id="vrmDesirability" class="mt-2 text-2xl font-black text-gray-900">Pending</p><p id="vrmDesirabilityNote" class="mt-1 text-xs text-gray-500">Requires comparable-market evidence.</p></article>
-    </div>
-    <section class="rounded-2xl border border-gray-200 bg-white p-5"><div class="flex items-center justify-between gap-2"><h3 class="font-extrabold text-gray-900">Comparable vehicles &amp; public market evidence</h3><span id="vrmCompCount" class="text-xs font-semibold text-gray-500">0 results</span></div><div id="vrmComparables" class="mt-3 space-y-3"><p class="text-sm text-gray-500">No comparable listings loaded yet.</p></div></section>
-    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-bold text-amber-900">Valuation integrity</p><p class="mt-1 text-xs leading-relaxed text-amber-900">Advertised prices are asking prices, not completed sale prices. Auto Trader recommended retail and trade figures must come from an authorised Auto Trader valuation result; ClickCar will not invent or estimate those figures from listing prices. Comparable matching must use the exact derivative, year and mileage band before a desirability score is calculated.</p></section>
-  </div>
 </div>
 
 <div id="adminTabLeads" class="hidden min-h-0 flex-1 flex-col overflow-y-auto bg-gray-50 p-4 sm:p-6">
@@ -3078,7 +3091,35 @@
       document.getElementById('vrmResearchStatus').textContent='Looking up public evidence…';
       document.getElementById('vrmComparables').innerHTML='<p class="text-sm text-gray-500">Searching public sources…</p>';
       try {
-        const data=await adminApi('/vehicle-valuation/research',{method:'POST',body:JSON.stringify({registration:reg,mileage})});
+        // Identify the VRM with One Auto first. The API key stays in the Worker secret.
+        const identity=await adminApi('/vehicle-lookup',{method:'POST',body:JSON.stringify({reg})});
+        const stockCar=activeStockMarketCheckId
+          ? STOCK.find(item => String(item.id) === String(activeStockMarketCheckId))
+          : null;
+        const vehicleDetails={
+          make:identity.make||stockCar?.make||'',
+          model:identity.model||stockCar?.model||'',
+          trim:stockCar?.trim||identity.trim||'',
+          derivative:stockCar?.trim||identity.trim||'',
+          year:identity.year||stockCar?.year||Number(String(stockCar?.registration_date||stockCar?.registrationDate||'').slice(0,4))||null,
+          fuel:identity.fuel||stockCar?.fuel||'',
+          transmission:identity.transmission||stockCar?.transmission||'',
+          colour:identity.colour||stockCar?.colour||'',
+          body:identity.body||'',
+          engineCapacity:identity.engineCapacity||null,
+          vin:identity.vin||''
+        };
+        if(!vehicleDetails.make||!vehicleDetails.model||!vehicleDetails.year) {
+          throw new Error('One Auto returned incomplete vehicle identity. Check the registration and One Auto API response.');
+        }
+        document.getElementById('vrmVehicleTitle').textContent=[vehicleDetails.year,vehicleDetails.make,vehicleDetails.model,vehicleDetails.trim].filter(Boolean).join(' ');
+        document.getElementById('vrmVehicleMeta').textContent=[reg,vehicleDetails.fuel,vehicleDetails.transmission,`${mileage.toLocaleString('en-GB')} miles`].filter(Boolean).join(' · ');
+        document.getElementById('vrmResearchStatus').textContent='Vehicle identified by One Auto. Searching matching market evidence…';
+        const data=await adminApi('/vehicle-valuation/research',{method:'POST',body:JSON.stringify({
+          registration:reg,
+          mileage,
+          vehicleDetails
+        })});
         const vehicle=data.vehicle||{};
         document.getElementById('vrmVehicleTitle').textContent=vehicle.description||reg;
         document.getElementById('vrmVehicleMeta').textContent=[vehicle.year,vehicle.derivative,`${mileage.toLocaleString('en-GB')} miles`].filter(Boolean).join(' · ')||'Vehicle identity not confirmed';
@@ -3100,16 +3141,25 @@
           if (oldNote) oldNote.remove();
         }
         document.getElementById('vrmResearchStatus').textContent=data.statusLabel||'Research results';
-        document.getElementById('vrmAtRetail').textContent=data.autoTrader?.retail||'Not available';
-        document.getElementById('vrmAtTrade').textContent=data.autoTrader?.trade||'Not available';
+        document.getElementById('vrmAtRetail').textContent=data.autoTrader?.retail?formatGBP(data.autoTrader.retail):'Not available';
+        document.getElementById('vrmAtTrade').textContent=data.autoTrader?.trade?formatGBP(data.autoTrader.trade):'Not available';
         document.getElementById('vrmDesirability').textContent=data.desirability?.score!=null?`${data.desirability.score}/100`:'Pending';
-        document.getElementById('vrmDesirabilityNote').textContent=data.desirability?.explanation||'Insufficient verified comparable evidence to score this vehicle.';
+        document.getElementById('vrmDesirabilityNote').textContent=data.desirability?.explanation||'Insufficient verified market evidence to score this vehicle.';
+        const ai=data.aiValuation||{};
+        document.getElementById('vrmAiRetail').textContent=ai.recommendedRetail?formatGBP(ai.recommendedRetail):'Not enough valuation evidence';
+        document.getElementById('vrmAiConfidence').textContent=ai.confidence?`${ai.confidence} confidence · AI-assisted market recommendation`:'Confidence not available';
+        document.getElementById('vrmAiSummary').textContent=ai.summary||'No AI pricing assessment was returned.';
+        document.getElementById('vrmAiMethod').textContent=`Method: ${ai.method||'Not supplied'}. MarketCheck retail: ${data.marketcheck?.retail?formatGBP(data.marketcheck.retail):'unavailable'} · Average days to sold: ${data.marketcheck?.averageDaysToSold??'—'}.`;
+        document.getElementById('vrmExactCompCount').textContent=String(data.comparableSummary?.exactMatches??0);
+        const renderFactorList=(id,items,empty)=>{const el=document.getElementById(id);if(el)el.innerHTML=(Array.isArray(items)&&items.length?items:[empty]).map(x=>`<li>${escapeHtml(x)}</li>`).join('');};
+        renderFactorList('vrmAiStrengths',ai.strengths,'No strengths confirmed by available evidence.');
+        renderFactorList('vrmAiRisks',ai.risks,'No additional risks reported.');
         const comps=Array.isArray(data.comparables)?data.comparables:[];
-        const links=Array.isArray(data.researchLinks)?data.researchLinks:[];
-        document.getElementById('vrmCompCount').textContent=`${comps.length} public search leads`;
-        const compHtml=comps.map(c=>`<article class="rounded-xl border border-gray-200 p-3"><div class="flex flex-wrap justify-between gap-2"><a class="font-bold text-teal-800 underline" href="${escapeHtml(c.url||'#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title||'Public search result')}</a><strong>${escapeHtml(c.price||'Price not extracted')}</strong></div><p class="mt-1 text-xs text-gray-600">${escapeHtml(c.source||'Public source')} · ${escapeHtml(c.details||'Not verified as an exact-spec comparable')}</p></article>`).join('');
-        const linksHtml=links.length?`<div class="mt-4 border-t pt-3"><p class="mb-2 text-xs font-bold uppercase text-gray-500">Open market searches</p><div class="flex flex-wrap gap-3">${links.map(x=>`<a class="text-sm font-bold text-teal-800 underline" target="_blank" rel="noopener noreferrer" href="${escapeHtml(x.url)}">${escapeHtml(x.source)}</a>`).join('')}</div></div>`:'';
-        document.getElementById('vrmComparables').innerHTML=(compHtml||'<p class="text-sm text-gray-500">No public search results were returned.</p>')+linksHtml;
+        const exactCount=comps.filter(c=>c.exactMatch).length;
+        document.getElementById('vrmCompCount').textContent=`${exactCount} exact matches · ${comps.length-exactCount} candidates`;
+        const compHtml=comps.map(c=>`<article class="rounded-xl border ${c.exactMatch?'border-teal-200 bg-teal-50/40':'border-gray-200 bg-white'} p-3"><div class="flex flex-wrap items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold ${c.exactMatch?'bg-teal-100 text-teal-800':'bg-amber-100 text-amber-800'}">${c.exactMatch?'EXACT MATCH':'CANDIDATE'}</span>${c.url?`<a class="font-bold text-teal-800 underline" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title||'Comparable vehicle')}</a>`:`<strong>${escapeHtml(c.title||'Comparable vehicle')}</strong>`}</div><p class="mt-1 text-xs text-gray-600">${escapeHtml(c.dealer||c.source||'Marketcheck inventory')} · ${c.year?`Year ${escapeHtml(c.year)}`:'Year not supplied'} · ${c.mileage?`${Number(c.mileage).toLocaleString('en-GB')} miles`:'Mileage not supplied'}${c.daysOnMarket?` · ${c.daysOnMarket} days advertised`:''}</p><p class="mt-1 text-[11px] ${c.exactMatch?'text-teal-800':'text-amber-800'}">${escapeHtml(c.matchStatus||'Match status unavailable')}</p></div><strong class="whitespace-nowrap text-lg text-gray-900">${c.price?formatGBP(c.price):'Price unavailable'}</strong></div></article>`).join('');
+        const errors=Array.isArray(data.researchErrors)&&data.researchErrors.length?`<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"><strong>Some data sources were unavailable:</strong> ${data.researchErrors.map(escapeHtml).join(' · ')}</div>`:'';
+        document.getElementById('vrmComparables').innerHTML=(compHtml||'<p class="text-sm text-gray-500">The provider returned no comparable adverts for this registration and mileage.</p>')+errors;
       } catch(err) {
         errorEl.textContent=err.message||'Vehicle research failed.';errorEl.classList.remove('hidden');
         document.getElementById('vrmResearchStatus').textContent='Research unavailable';
@@ -3771,7 +3821,7 @@
       const tradeValue = car => car.tradePrice ?? car.trade_price ?? car.tradeValuation ?? car.trade_value ?? car.autotraderTrade ?? null;
       listEl.innerHTML = `
         <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-          <table class="w-full min-w-[850px] border-collapse text-left text-xs">
+          <table class="w-full min-w-[1120px] table-auto border-collapse text-left text-xs">
             <thead class="sticky top-0 z-10 bg-gray-100 text-[10px] font-extrabold uppercase tracking-wide text-gray-600">
               <tr>
                 <th class="px-2.5 py-3">Vehicle</th>
@@ -4095,17 +4145,20 @@
     }
 
     function startAddVehicle() {
+      switchAdminTab('valuation');
       document.getElementById('adminVehicleForm').reset();
       document.getElementById('editCarId').value = '';
       document.getElementById('adminFormTitle').textContent = 'Add New Vehicle';
       document.getElementById('evShowOnWebsite').checked = true;
       adminImages = [];
       renderAdminImagePreviews();
+      setTimeout(() => document.getElementById('adminVehicleEditorSection')?.scrollIntoView({behavior:'smooth',block:'start'}), 80);
     }
 
     function editAdminVehicle(id) {
-      const car = STOCK.find(c => c.id === id);
+      const car = STOCK.find(c => String(c.id) === String(id));
       if (!car) return;
+      switchAdminTab('valuation');
       document.getElementById('editCarId').value = car.id;
       document.getElementById('evMake').value = car.make || '';
       document.getElementById('evModel').value = car.model || '';
@@ -4126,6 +4179,7 @@
       adminImages = getCarImages(car);
       renderAdminImagePreviews();
       document.getElementById('adminFormTitle').textContent = `Editing: ${car.make} ${car.model} (${car.reg})`;
+      setTimeout(() => document.getElementById('adminVehicleEditorSection')?.scrollIntoView({behavior:'smooth',block:'start'}), 80);
     }
 
     async function saveAdminVehicle(e) {
