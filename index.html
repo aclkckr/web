@@ -275,6 +275,17 @@
 @media(min-width:1024px){#adminPortalModal>div{position:relative!important;padding-left:258px!important}#adminPortalModal>div>div:first-child{position:absolute!important;inset:0 auto 0 0!important;width:258px!important;height:100%!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:18px!important;padding:24px 16px!important;background:#111827!important;border-right:1px solid #263548!important}#adminPortalModal>div>div:first-child>div:first-child{display:block!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;background:transparent!important;padding:0!important;margin-top:22px!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child button{text-align:left!important;padding:12px 13px!important;border-radius:10px!important;font-size:13px!important}#adminPortalModal>div>div:first-child>div:last-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;margin-top:auto!important}#adminPortalModal>div>div:first-child>div:last-child>div{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}#adminPortalModal>div>div:first-child>div:last-child button{width:100%!important;text-align:left!important}#adminPortalModal>div>div:first-child>div:last-child>button{margin:0!important}}
 @media(max-width:1023px){#adminPortalModal>div>div:first-child>div:first-child>div:last-child{overflow-x:auto!important;max-width:100%!important;flex-wrap:nowrap!important}#adminPortalModal>div>div:first-child>div:first-child>div:last-child button{white-space:nowrap!important}}
 </style>
+<style id="clickcar-invoice-panel-display-fix">
+#adminPortalModal>div{position:relative!important;min-width:0;min-height:0}
+#adminTabInvoice.cc-invoice-panel-active{display:flex!important;min-width:0;min-height:0;overflow:hidden!important}
+#adminTabInvoice.cc-invoice-panel-active>#adminInvoiceFrame{display:block!important;visibility:visible!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;flex:1 1 0%!important}
+@media(min-width:1024px){
+  #adminTabInvoice.cc-invoice-panel-active{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:258px!important;width:auto!important;height:auto!important;flex:none!important}
+}
+@media(max-width:1023px){
+  #adminTabInvoice.cc-invoice-panel-active{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;flex:1 1 0%!important}
+}
+</style>
 </head>
 <body class="bg-white text-gray-900 antialiased selection:bg-teal-100 selection:text-teal-900">
 
@@ -2898,20 +2909,53 @@
     let pendingInvoicePrefill = null;
 
     function ensureInvoiceFrame() {
+      const portal = document.getElementById('adminPortalModal');
+      const shell = portal?.firstElementChild;
       const host = document.getElementById('adminTabInvoice');
       const frame = document.getElementById('adminInvoiceFrame');
-      if (!host || !frame) return;
+      if (!portal || !shell || !host || !frame) return;
+
+      // Give the portal shell a positioning context and place the invoice in the
+      // actual content viewport. The desktop admin navigation is a 258px sidebar.
+      shell.style.position = 'relative';
       host.classList.remove('hidden');
       host.classList.add('flex');
+      host.classList.add('cc-invoice-panel-active');
       host.style.display = 'flex';
-      host.style.flex = '1 1 0%';
+      host.style.flexDirection = 'column';
+      host.style.minWidth = '0';
       host.style.minHeight = '0';
-      host.style.height = '100%';
+      host.style.overflow = 'hidden';
+
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        host.style.position = 'absolute';
+        host.style.top = '0';
+        host.style.right = '0';
+        host.style.bottom = '0';
+        host.style.left = '258px';
+        host.style.width = 'auto';
+        host.style.height = 'auto';
+        host.style.flex = 'none';
+      } else {
+        host.style.position = 'relative';
+        host.style.top = 'auto';
+        host.style.right = 'auto';
+        host.style.bottom = 'auto';
+        host.style.left = 'auto';
+        host.style.width = '100%';
+        host.style.height = '100%';
+        host.style.flex = '1 1 0%';
+      }
+
       frame.style.display = 'block';
-      frame.style.flex = '1 1 0%';
+      frame.style.visibility = 'visible';
       frame.style.width = '100%';
       frame.style.height = '100%';
+      frame.style.minWidth = '0';
       frame.style.minHeight = '0';
+      frame.style.flex = '1 1 0%';
+      frame.style.border = '0';
+
       if (invoiceFrameStarted) {
         try {
           if (frame.contentDocument?.body?.childElementCount > 0) {
@@ -2921,6 +2965,7 @@
           }
         } catch (_) {}
       }
+
       frame.onload = () => {
         invoiceFrameLoaded = true;
         if (pendingInvoicePrefill) applyPendingInvoicePrefill();
