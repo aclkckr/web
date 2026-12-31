@@ -962,18 +962,17 @@
                 </select>
               </div>
             </div>
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-100 bg-blue-50/60 px-3 py-2">
-              <div class="text-[11px] text-gray-700"><strong>Google Vehicle Ads:</strong> <span id="googleAdsEligibilitySummary">All vehicles included</span></div>
-              <label class="flex cursor-pointer items-center gap-2 text-[11px] font-bold text-blue-800">
-                <input id="googleAdsAllToggle" type="checkbox" checked onchange="setAllGoogleVehicleAds(this.checked)" class="h-4 w-4 rounded border-blue-300 text-blue-600 focus:ring-blue-500" />
-                Include all vehicles
-              </label>
-            </div>
             <div class="mt-2 flex justify-end">
               <button type="button" onclick="resetAdminStockFilters()" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-gray-500 transition hover:bg-gray-100 hover:text-gray-900">Clear filters</button>
             </div>
           </section>
-          <div id="adminVehicleList" class="w-full min-w-0 space-y-2 overflow-x-auto pr-1"></div>
+          <div class="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 p-3">
+          <span class="mr-auto text-xs font-semibold text-blue-900">Google Vehicle Ads inclusion</span>
+          <button type="button" onclick="setAllGoogleVehicleAds(true)" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-blue-800 ring-1 ring-blue-200">Select all</button>
+          <button type="button" onclick="setAllGoogleVehicleAds(false)" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-gray-700 ring-1 ring-gray-200">Select none</button>
+          <button type="button" onclick="syncGoogleVehicleAds()" class="rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white">Upload selected to Google</button>
+        </div>
+        <div id="adminVehicleList" class="w-full min-w-0 space-y-2 overflow-x-auto pr-1"></div>
         </div>
 
 
@@ -1112,12 +1111,9 @@
                   <span><span class="block text-xs font-extrabold text-gray-900">Show this vehicle on the public website</span>
                   <span class="mt-0.5 block text-[11px] text-gray-600">Turn off to keep it in both admin panels but hide it from website visitors.</span></span>
                 </label>
-              </div>
-              <div class="sm:col-span-2 rounded-xl border border-blue-200 bg-blue-50/70 p-3">
-                <label for="evGoogleVehicleAds" class="flex cursor-pointer items-start gap-2.5">
+                <label for="evGoogleVehicleAds" class="mt-3 flex cursor-pointer items-start gap-2.5">
                   <input type="checkbox" id="evGoogleVehicleAds" checked class="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-                  <span><span class="block text-xs font-extrabold text-gray-900">Include this vehicle in Google Vehicle Ads</span>
-                  <span class="mt-0.5 block text-[11px] text-gray-600">Enabled by default. Turn off to exclude this vehicle from Google uploads without hiding it from the ClickCar website.</span></span>
+                  <span><span class="block text-sm font-semibold text-gray-800">Include this vehicle in Google Vehicle Ads</span><span class="block text-xs text-gray-500">Default ON. Turn off to exclude this vehicle from Google uploads; this is separate from website visibility.</span></span>
                 </label>
               </div>
               <div class="sm:col-span-2">
@@ -1930,7 +1926,7 @@
           if (Array.isArray(data)) {
             return data.map(car => {
               const realImages = getCarImages(car);
-              return { ...car, googleVehicleAdsEnabled: !(car.google_vehicle_ads_enabled === 0 || car.google_vehicle_ads_enabled === false || car.googleVehicleAdsEnabled === false || Number(car.google_vehicle_ads_enabled ?? car.googleVehicleAdsEnabled ?? 1) === 0), reserved: Number(car.reserved) === 1 || car.reserved === true, showOnWebsite: !(car.show_on_website === 0 || car.show_on_website === false || car.showOnWebsite === false || Number(car.show_on_website ?? car.showOnWebsite ?? 1) === 0), images: realImages, image: realImages[0] || '' };
+              return { ...car, google_vehicle_ads: car.google_vehicle_ads === undefined ? 1 : Number(car.google_vehicle_ads), reserved: Number(car.reserved) === 1 || car.reserved === true, showOnWebsite: !(car.show_on_website === 0 || car.show_on_website === false || car.showOnWebsite === false || Number(car.show_on_website ?? car.showOnWebsite ?? 1) === 0), images: realImages, image: realImages[0] || '' };
             });
           }
         }
@@ -1939,7 +1935,7 @@
       }
       return JSON.parse(JSON.stringify(DEFAULT_STOCK)).map(car => {
         const realImages = getCarImages(car);
-        return { ...car, googleVehicleAdsEnabled: !(car.google_vehicle_ads_enabled === 0 || car.google_vehicle_ads_enabled === false || car.googleVehicleAdsEnabled === false || Number(car.google_vehicle_ads_enabled ?? car.googleVehicleAdsEnabled ?? 1) === 0), reserved: Number(car.reserved) === 1 || car.reserved === true, showOnWebsite: !(car.show_on_website === 0 || car.show_on_website === false || car.showOnWebsite === false || Number(car.show_on_website ?? car.showOnWebsite ?? 1) === 0), images: realImages, image: realImages[0] || '' };
+        return { ...car, google_vehicle_ads: car.google_vehicle_ads === undefined ? 1 : Number(car.google_vehicle_ads), reserved: Number(car.reserved) === 1 || car.reserved === true, showOnWebsite: !(car.show_on_website === 0 || car.show_on_website === false || car.showOnWebsite === false || Number(car.show_on_website ?? car.showOnWebsite ?? 1) === 0), images: realImages, image: realImages[0] || '' };
       });
     }
 
@@ -3950,11 +3946,6 @@
           (websiteStatus === 'All' || (websiteStatus === 'Shown' ? car.showOnWebsite !== false : car.showOnWebsite === false));
       });
       const reservedCount = STOCK.filter(car => Number(car.reserved) === 1 || car.reserved === true).length;
-      const googleIncluded = STOCK.filter(car => car.googleVehicleAdsEnabled !== false).length;
-      const googleSummary = document.getElementById('googleAdsEligibilitySummary');
-      if (googleSummary) googleSummary.textContent = `${googleIncluded} of ${STOCK.length} vehicles included`;
-      const googleMaster = document.getElementById('googleAdsAllToggle');
-      if (googleMaster) { googleMaster.checked = googleIncluded === STOCK.length; googleMaster.indeterminate = googleIncluded > 0 && googleIncluded < STOCK.length; }
       document.getElementById('adminStockCount').textContent = filtered.length;
       const summary = document.getElementById('adminStockSummary');
       if (summary) summary.textContent = `${filtered.length} shown · ${STOCK.length} total · ${reservedCount} reserved · ${STOCK.filter(c => c.showOnWebsite !== false).length} website-visible · Retail value ${formatGBP(STOCK.reduce((n,c)=>n+Number(c.price||0),0))}`;
@@ -3982,8 +3973,7 @@
                 <th class="px-2.5 py-3 text-right">Days in stock</th>
                 <th class="px-2.5 py-3 text-right">Retail price</th>
                 <th class="px-2.5 py-3 text-right">Trade price</th>
-                <th class="px-2.5 py-3 text-right">Status</th>
-                <th class="px-2.5 py-3 text-center">Google Ads</th>
+                <th class="px-2.5 py-3 text-right">Status</th><th class="px-2.5 py-3 text-right">Google Ads</th>
                 <th class="px-2.5 py-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -4005,11 +3995,8 @@
                   <td class="whitespace-nowrap px-2.5 py-2 text-right font-bold tabular-nums text-gray-900">${formatGBP(car.price || 0)}</td>
                   <td class="whitespace-nowrap px-2.5 py-2 text-right font-semibold tabular-nums text-gray-700">${trade == null || trade === '' ? '—' : formatGBP(trade)}</td>
                   <td class="whitespace-nowrap px-2.5 py-2 text-right"><span class="rounded-full px-2 py-1 text-[9px] font-bold ${reserved ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-700'}">${reserved ? 'Reserved' : 'Available'}</span></td>
-                  <td class="whitespace-nowrap px-2.5 py-2 text-center">
-                    <label class="inline-flex cursor-pointer items-center gap-1.5 text-[10px] font-bold ${car.googleVehicleAdsEnabled === false ? 'text-gray-500' : 'text-blue-700'}">
-                      <input type="checkbox" ${car.googleVehicleAdsEnabled === false ? '' : 'checked'} onchange="toggleGoogleVehicleAds('${safeId}', this.checked)" class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
-                      ${car.googleVehicleAdsEnabled === false ? 'Excluded' : 'Included'}
-                    </label>
+                  <td class="whitespace-nowrap px-2.5 py-2 text-right">
+                    <button type="button" onclick="toggleVehicleGoogleAds('${safeId}')" class="rounded-md px-2 py-1.5 text-[10px] font-bold ${car.google_vehicle_ads === 0 || car.google_vehicle_ads === false ? 'bg-gray-100 text-gray-600' : 'bg-blue-100 text-blue-800'}">${car.google_vehicle_ads === 0 || car.google_vehicle_ads === false ? 'Excluded' : 'Included'}</button>
                   </td>
                   <td class="whitespace-nowrap px-2.5 py-2 text-right">
                     <div class="flex items-center justify-end gap-1">
@@ -4031,36 +4018,49 @@
 
     }
 
-    async function toggleGoogleVehicleAds(id, enabled) {
+    let activeStockMarketCheckId = null;
+    async function toggleVehicleGoogleAds(id) {
       const car = STOCK.find(item => String(item.id) === String(id));
       if (!car) return;
-      const previousStock = JSON.parse(JSON.stringify(STOCK));
-      car.googleVehicleAdsEnabled = !!enabled;
-      const saved = await persistStock();
-      if (!saved) {
-        STOCK = previousStock;
+      const next = !(car.google_vehicle_ads === 0 || car.google_vehicle_ads === false || car.googleVehicleAds === false);
+      try {
+        await adminApi('/vehicle-google-ads', {
+          method: 'PUT', body: JSON.stringify({ id: car.id, googleVehicleAds: !next })
+        });
+        car.google_vehicle_ads = !next ? 1 : 0;
         renderAdminList();
-        return;
-      }
-      renderAdminList();
-      showToast(`${car.make} ${car.model}: Google Vehicle Ads ${enabled ? 'enabled' : 'disabled'}.`);
+        showToast(!next ? 'Vehicle included in Google Vehicle Ads.' : 'Vehicle excluded from Google Vehicle Ads.');
+      } catch (err) { showToast(err.message || 'Google setting could not be saved.'); }
     }
 
     async function setAllGoogleVehicleAds(enabled) {
-      if (!STOCK.length) return;
-      const previousStock = JSON.parse(JSON.stringify(STOCK));
-      STOCK.forEach(car => { car.googleVehicleAdsEnabled = !!enabled; });
+      const previous = STOCK.map(car => ({ id: car.id, value: car.google_vehicle_ads }));
+      for (const car of STOCK) car.google_vehicle_ads = enabled ? 1 : 0;
+      renderAdminList();
       const saved = await persistStock();
       if (!saved) {
-        STOCK = previousStock;
+        for (const item of previous) {
+          const car = STOCK.find(c => String(c.id) === String(item.id));
+          if (car) car.google_vehicle_ads = item.value ?? 1;
+        }
         renderAdminList();
-        return;
-      }
-      renderAdminList();
-      showToast(enabled ? 'All vehicles included in Google Vehicle Ads.' : 'All vehicles excluded from Google Vehicle Ads.');
+        showToast('Could not save the Google inclusion settings.');
+      } else showToast(enabled ? 'All vehicles selected for Google uploads.' : 'All vehicles excluded from Google uploads.');
     }
 
-    let activeStockMarketCheckId = null;
+    async function syncGoogleVehicleAds() {
+      if (!confirm('Upload all opted-in, website-visible and available vehicles to Google Merchant Center now?')) return;
+      try {
+        showToast('Connecting to Google Merchant Center…');
+        const data = await adminApi('/google-vehicle-ads/sync', {
+          method: 'POST', body: JSON.stringify({})
+        });
+        const details = (data.outcomes || []).filter(x => x.status !== 'uploaded').slice(0, 5)
+          .map(x => `${x.id}: ${x.reason || x.status}`).join('\\n');
+        alert(`Google Vehicle Ads upload finished.\\nUploaded: ${data.uploaded || 0}\\nSkipped: ${data.skipped || 0}\\nErrors: ${data.errors || 0}${details ? '\\n\\nDetails:\\n' + details : ''}`);
+      } catch (err) { alert(err.message || 'Google upload failed.'); }
+    }
+
     function marketCheckStockVehicle(id) {
       const car = STOCK.find(item => String(item.id) === String(id));
       if (!car) { showToast('Vehicle not found in stock.'); return; }
@@ -4134,6 +4134,7 @@
       renderAdminList();
       if (document.getElementById('editCarId').value === id) {
         document.getElementById('evShowOnWebsite').checked = car.showOnWebsite !== false;
+        document.getElementById('evGoogleVehicleAds').checked = !(car.google_vehicle_ads === 0 || car.google_vehicle_ads === false || car.googleVehicleAds === false);
       }
       showToast(car.showOnWebsite ? 'Vehicle is now visible on the website.' : 'Vehicle hidden from the website.');
     }
@@ -4338,7 +4339,6 @@
       document.getElementById('editCarId').value = '';
       document.getElementById('adminFormTitle').textContent = 'Add New Vehicle';
       document.getElementById('evShowOnWebsite').checked = true;
-      document.getElementById('evGoogleVehicleAds').checked = true;
       adminImages = [];
       renderAdminImagePreviews();
       setTimeout(() => document.getElementById('adminVehicleEditorSection')?.scrollIntoView({behavior:'smooth',block:'start'}), 80);
@@ -4362,7 +4362,6 @@
       document.getElementById('evTransmission').value = car.transmission || 'Manual';
       document.getElementById('evReserved').checked = Number(car.reserved) === 1 || car.reserved === true;
       document.getElementById('evShowOnWebsite').checked = car.showOnWebsite !== false;
-      document.getElementById('evGoogleVehicleAds').checked = car.googleVehicleAdsEnabled !== false;
       document.getElementById('evTagline').value = car.tagline || '';
       document.getElementById('evDescription').value = car.description || '';
       document.getElementById('evFeatures').value = (car.features || []).join(', ');
@@ -4399,7 +4398,6 @@
         transmission: document.getElementById('evTransmission').value,
         reserved: document.getElementById('evReserved').checked,
         showOnWebsite: document.getElementById('evShowOnWebsite').checked,
-        googleVehicleAdsEnabled: document.getElementById('evGoogleVehicleAds').checked,
         tagline: document.getElementById('evTagline').value.trim(),
         description: document.getElementById('evDescription').value.trim(),
         image: finalImages[0] || '',
