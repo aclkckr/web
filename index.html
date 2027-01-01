@@ -972,6 +972,7 @@
             <span id="googleVehicleAdsConnectionStatus" class="text-[11px] font-medium text-gray-600">Connection not checked</span>
           </div>
           <button type="button" onclick="checkGoogleVehicleAdsConnection()" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-blue-800 ring-1 ring-blue-200">Test connection</button>
+          <button type="button" onclick="createGoogleVehicleAdsSource()" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-indigo-800 ring-1 ring-indigo-200">Create / verify Vehicle Ads source</button>
           <button type="button" onclick="setAllGoogleVehicleAds(true)" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-blue-800 ring-1 ring-blue-200">Select all</button>
           <button type="button" onclick="setAllGoogleVehicleAds(false)" class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-gray-700 ring-1 ring-gray-200">Select none</button>
           <button type="button" onclick="syncGoogleVehicleAds()" class="rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white">Upload selected to Google</button>
@@ -4041,6 +4042,23 @@
         car.google_vehicle_ads = previous;
         renderAdminList();
         showToast(err.message || 'Google setting could not be saved.');
+      }
+    }
+
+    async function createGoogleVehicleAdsSource() {
+      const status = document.getElementById('googleVehicleAdsConnectionStatus');
+      if (!confirm('Create or verify the dedicated ClickCar Vehicle Ads data source in Merchant Center? This will not upload vehicles or change your stock.')) return;
+      if (status) status.textContent = 'Creating or verifying the Vehicle Ads data source…';
+      try {
+        const result = await adminApi('/google-vehicle-ads/create-source', {
+          method: 'POST', body: JSON.stringify({})
+        });
+        if (!result.success || !result.dataSourceId) throw new Error(result.error || 'Google did not return a data source ID.');
+        if (status) status.textContent = `Vehicle Ads source ${result.dataSourceId} ${result.created ? 'created' : 'verified/reused'}. Set GOOGLE_VEHICLE_DATA_SOURCE_ID to this ID in Cloudflare, then redeploy.`;
+        alert(`Vehicle Ads data source ${result.created ? 'created' : 'already configured'} successfully.\n\nMerchant Center account: ${result.accountId}\nData source ID: ${result.dataSourceId}\nFeed label: ${result.feedLabel}\nlegacyLocal: ${result.legacyLocal}\nVEHICLE_ADS enabled: ${result.vehicleAdsEnabled}\n\nNext: in Cloudflare Worker Variables, set GOOGLE_VEHICLE_DATA_SOURCE_ID to ${result.dataSourceId}, save and redeploy. Then return here and select Test connection.`);
+      } catch (err) {
+        if (status) status.textContent = `Source setup failed: ${err.message || 'Unknown error'}`;
+        alert(err.message || 'Could not create or verify the Google Vehicle Ads data source.');
       }
     }
 
