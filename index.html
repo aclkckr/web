@@ -4082,9 +4082,13 @@
         const data = await adminApi('/google-vehicle-ads/sync', {
           method: 'POST', body: JSON.stringify({})
         });
-        const details = (data.outcomes || []).filter(x => x.status !== 'uploaded').slice(0, 5)
-          .map(x => `${x.id}: ${x.reason || x.status}`).join('\\n');
-        alert(`Google Vehicle Ads upload finished.\\nUploaded: ${data.uploaded || 0}\\nSkipped: ${data.skipped || 0}\\nErrors: ${data.errors || 0}${details ? '\\n\\nDetails:\\n' + details : ''}`);
+        const details = (data.outcomes || []).filter(x => x.status !== 'uploaded' || (x.issues || []).length || x.vehicleAdsStatus)
+          .slice(0, 8).map(x => {
+            const issueText = (x.issues || []).slice(0, 3).map(i => `${i.code || i.title || 'Issue'}: ${i.detail || i.title || i.severity || ''}`).join('; ');
+            const approval = x.vehicleAdsStatus ? `Vehicle Ads status: ${x.vehicleAdsStatus}` : '';
+            return `${x.id}: ${x.reason || approval || x.status}${issueText ? `\n  ${issueText}` : ''}${x.productName ? `\n  Google product: ${x.productName}` : ''}`;
+          }).join('\n');
+        alert(`Google Vehicle Ads sync finished.\nVerified products: ${data.uploaded || 0}\nAccepted but still processing: ${data.pending || 0}\nSkipped: ${data.skipped || 0}\nErrors: ${data.errors || 0}${data.error ? `\n\nData source: ${data.error}` : ''}${details ? '\n\nDetails:\n' + details : ''}`);
       } catch (err) { alert(err.message || 'Google upload failed.'); }
     }
 
